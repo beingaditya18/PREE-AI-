@@ -1,0 +1,146 @@
+/**
+ * No Data Fallback Styles
+ * Styling for empty state messages
+ */
+
+.no-data-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  min-height: 300px;
+}
+
+.no-data-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+}
+
+.no-data-message {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.no-data-description {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 400px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.no-data-action {
+  margin-top: 8px;
+}
+
+/* Inline variant for tables and smaller containers */
+.no-data-fallback-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+}
+
+.no-data-icon-small {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.no-data-message-small {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Float animation for icon */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Compact variant for cards */
+.no-data-fallback-compact {
+  padding: 40px 20px;
+  min-height: 200px;
+}
+
+.no-data-fallback-compact .no-data-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.no-data-fallback-compact .no-data-message {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.no-data-fallback-compact .no-data-description {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .no-data-message {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .no-data-description,
+  .no-data-message-small {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .no-data-fallback {
+    padding: 40px 20px;
+    min-height: 250px;
+  }
+  
+  .no-data-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  
+  .no-data-message {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  
+  .no-data-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+}
+
+/* Table row variant */
+.no-data-row td {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Chart container variant */
+.chart-container .no-data-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  z-index: 10;
+}

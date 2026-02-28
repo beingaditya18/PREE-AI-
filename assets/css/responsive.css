@@ -1,0 +1,738 @@
+/* ============================================
+   PREE AI - Responsive Design System
+   ============================================ */
+
+/* ============================================
+   Mobile Breakpoints (< 768px)
+   ============================================ */
+
+@media (max-width: 767px) {
+    /* Typography Adjustments */
+    body {
+        font-size: 0.875rem;
+    }
+    
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.125rem; }
+    h5 { font-size: 1rem; }
+    h6 { font-size: 0.875rem; }
+    
+    /* Container Adjustments */
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    /* Stacked Layouts */
+    .row {
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+    }
+    
+    .row > * {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    /* Cards - Full Width on Mobile */
+    .glass-card,
+    .stat-card,
+    .alert-card,
+    .room-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Buttons - Full Width on Mobile */
+    .btn-mobile-full {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .btn-group-mobile-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .btn-group-mobile-stack .btn {
+        width: 100%;
+    }
+    
+    /* Touch-Friendly Controls */
+    .btn,
+    .glass-btn,
+    .btn-primary-glass,
+    .btn-secondary-glass,
+    .btn-success-glass {
+        min-height: 44px;
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+    }
+    
+    .form-control,
+    .form-control-glass,
+    .glass-input {
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+    
+    /* Navigation - Mobile Hamburger */
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+    
+    .sidebar.active {
+        left: 0;
+    }
+    
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .hamburger-menu {
+        display: block;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+    
+    .hamburger-menu span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--text-primary);
+        margin: 6px 0;
+        transition: all 0.3s ease;
+    }
+    
+    /* Main Content Adjustment */
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    /* Header - Mobile */
+    .header,
+    .glass-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .header-title {
+        font-size: 1.25rem;
+    }
+    
+    /* Dashboard Grid - Stacked */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    /* Stat Cards - Stacked */
+    .stat-card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+    
+    /* Tables - Horizontal Scroll */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .table-glass {
+        min-width: 600px;
+    }
+    
+    /* Modals - Full Screen on Mobile */
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100vh;
+    }
+    
+    .modal-content {
+        height: 100%;
+        border-radius: 0;
+    }
+    
+    /* Forms - Stacked Labels */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-label {
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Progress Bars */
+    .progress-glass {
+        height: 8px;
+    }
+    
+    /* Badges - Smaller */
+    .badge-glass {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* Charts - Responsive Height */
+    .chart-container {
+        height: 250px;
+    }
+    
+    /* Safe Rooms - Mobile Chat */
+    .chat-container {
+        height: calc(100vh - 200px);
+    }
+    
+    .chat-messages {
+        height: calc(100% - 80px);
+    }
+    
+    .chat-input-area {
+        padding: 0.75rem;
+    }
+    
+    /* Participant List - Collapsible */
+    .participants-sidebar {
+        position: fixed;
+        right: -280px;
+        top: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: right 0.3s ease;
+    }
+    
+    .participants-sidebar.active {
+        right: 0;
+    }
+    
+    /* Scholarship Cards - Stacked */
+    .scholarship-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Calendar - Mobile View */
+    .calendar-view {
+        font-size: 0.875rem;
+    }
+    
+    .calendar-day {
+        min-height: 60px;
+    }
+    
+    /* Study Planner - Stacked */
+    .study-plan-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Mastery Tracking - Stacked */
+    .mastery-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Intervention Queue - Stacked */
+    .intervention-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Audit Trail - Compact */
+    .audit-event {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    /* Parent Dashboard - Stacked */
+    .milestone-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Dropdown Menus - Full Width */
+    .dropdown-menu-glass {
+        min-width: 100%;
+    }
+    
+    /* Spacing Adjustments */
+    .mb-mobile-2 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .mb-mobile-3 {
+        margin-bottom: 1rem;
+    }
+    
+    .p-mobile-2 {
+        padding: 0.5rem;
+    }
+    
+    .p-mobile-3 {
+        padding: 1rem;
+    }
+    
+    /* Hide on Mobile */
+    .hide-mobile {
+        display: none !important;
+    }
+    
+    /* Show on Mobile Only */
+    .show-mobile {
+        display: block !important;
+    }
+}
+
+/* ============================================
+   Tablet Breakpoints (768px - 1023px)
+   ============================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Typography Adjustments */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    
+    /* Container Adjustments */
+    .container {
+        max-width: 720px;
+    }
+    
+    /* Adaptive Grid - 2 Columns */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Sidebar - Collapsible */
+    .sidebar {
+        width: 240px;
+    }
+    
+    .sidebar.collapsed {
+        width: 80px;
+    }
+    
+    .sidebar.collapsed .sidebar-text {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 240px;
+        transition: margin-left 0.3s ease;
+    }
+    
+    .main-content.expanded {
+        margin-left: 80px;
+    }
+    
+    /* Cards - 2 Column Grid */
+    .card-grid-tablet {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    /* Tables - Responsive */
+    .table-responsive {
+        overflow-x: auto;
+    }
+    
+    /* Modals - Centered */
+    .modal-dialog {
+        max-width: 600px;
+        margin: 1.75rem auto;
+    }
+    
+    /* Forms - 2 Column Layout */
+    .form-row-tablet {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    /* Charts - Medium Height */
+    .chart-container {
+        height: 300px;
+    }
+    
+    /* Safe Rooms - Split View */
+    .chat-container {
+        display: grid;
+        grid-template-columns: 1fr 240px;
+        gap: 1rem;
+    }
+    
+    /* Scholarship Cards - 2 Columns */
+    .scholarship-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    /* Calendar - Tablet View */
+    .calendar-view {
+        font-size: 0.9rem;
+    }
+    
+    .calendar-day {
+        min-height: 80px;
+    }
+    
+    /* Touch-Friendly Controls */
+    .btn,
+    .glass-btn {
+        min-height: 40px;
+    }
+    
+    .form-control,
+    .form-control-glass {
+        min-height: 40px;
+    }
+    
+    /* Hide on Tablet */
+    .hide-tablet {
+        display: none !important;
+    }
+    
+    /* Show on Tablet Only */
+    .show-tablet {
+        display: block !important;
+    }
+}
+
+/* ============================================
+   Desktop Breakpoints (>= 1024px)
+   ============================================ */
+
+@media (min-width: 1024px) {
+    /* Container Adjustments */
+    .container {
+        max-width: 1200px;
+    }
+    
+    /* Full Layout - 3+ Columns */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    .dashboard-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Sidebar - Full Width */
+    .sidebar {
+        width: 280px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+    }
+    
+    .main-content {
+        margin-left: 280px;
+        padding: 2rem;
+    }
+    
+    /* Cards - Multi-Column Grid */
+    .card-grid-desktop {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Modals - Large */
+    .modal-dialog {
+        max-width: 800px;
+    }
+    
+    .modal-dialog-lg {
+        max-width: 1000px;
+    }
+    
+    .modal-dialog-xl {
+        max-width: 1200px;
+    }
+    
+    /* Forms - Multi-Column Layout */
+    .form-row-desktop {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Charts - Full Height */
+    .chart-container {
+        height: 400px;
+    }
+    
+    /* Safe Rooms - Full Layout */
+    .chat-container {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 1.5rem;
+    }
+    
+    /* Scholarship Cards - 3 Columns */
+    .scholarship-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Calendar - Desktop View */
+    .calendar-view {
+        font-size: 1rem;
+    }
+    
+    .calendar-day {
+        min-height: 100px;
+    }
+    
+    /* Tables - Full Width */
+    .table-glass {
+        width: 100%;
+    }
+    
+    /* Hover Effects - Desktop Only */
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    /* Hide on Desktop */
+    .hide-desktop {
+        display: none !important;
+    }
+    
+    /* Show on Desktop Only */
+    .show-desktop {
+        display: block !important;
+    }
+    
+    /* Hamburger Menu - Hide on Desktop */
+    .hamburger-menu {
+        display: none;
+    }
+}
+
+/* ============================================
+   Large Desktop (>= 1440px)
+   ============================================ */
+
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .dashboard-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .card-grid-desktop {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ============================================
+   Touch Device Optimizations
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Touch-Friendly Sizes */
+    .btn,
+    .glass-btn,
+    a,
+    button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Remove Hover Effects on Touch */
+    .glass-card:hover,
+    .stat-card:hover,
+    .btn:hover {
+        transform: none;
+    }
+    
+    /* Tap Highlight */
+    * {
+        -webkit-tap-highlight-color: rgba(99, 102, 241, 0.2);
+    }
+    
+    /* Larger Touch Targets */
+    .dropdown-item,
+    .dropdown-item-glass {
+        padding: 1rem;
+    }
+    
+    /* Swipe Gestures */
+    .swipeable {
+        touch-action: pan-y;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    /* Hide Navigation */
+    .sidebar,
+    .header,
+    .hamburger-menu,
+    .btn,
+    .glass-btn {
+        display: none !important;
+    }
+    
+    /* Full Width Content */
+    .main-content {
+        margin-left: 0;
+        padding: 0;
+    }
+    
+    /* Remove Backgrounds */
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .glass-card,
+    .stat-card {
+        background: white;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+    
+    /* Page Breaks */
+    .page-break {
+        page-break-after: always;
+    }
+}
+
+/* ============================================
+   Utility Classes for Responsive Design
+   ============================================ */
+
+/* Display Utilities */
+.d-mobile-none { display: none; }
+.d-tablet-none { display: none; }
+.d-desktop-none { display: none; }
+
+@media (max-width: 767px) {
+    .d-mobile-block { display: block !important; }
+    .d-mobile-flex { display: flex !important; }
+    .d-mobile-grid { display: grid !important; }
+    .d-mobile-none { display: none !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .d-tablet-block { display: block !important; }
+    .d-tablet-flex { display: flex !important; }
+    .d-tablet-grid { display: grid !important; }
+    .d-tablet-none { display: none !important; }
+}
+
+@media (min-width: 1024px) {
+    .d-desktop-block { display: block !important; }
+    .d-desktop-flex { display: flex !important; }
+    .d-desktop-grid { display: grid !important; }
+    .d-desktop-none { display: none !important; }
+}
+
+/* Flex Direction Utilities */
+@media (max-width: 767px) {
+    .flex-mobile-column { flex-direction: column !important; }
+    .flex-mobile-row { flex-direction: row !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .flex-tablet-column { flex-direction: column !important; }
+    .flex-tablet-row { flex-direction: row !important; }
+}
+
+/* Text Alignment Utilities */
+@media (max-width: 767px) {
+    .text-mobile-center { text-align: center !important; }
+    .text-mobile-left { text-align: left !important; }
+    .text-mobile-right { text-align: right !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .text-tablet-center { text-align: center !important; }
+    .text-tablet-left { text-align: left !important; }
+    .text-tablet-right { text-align: right !important; }
+}
+
+/* Width Utilities */
+@media (max-width: 767px) {
+    .w-mobile-100 { width: 100% !important; }
+    .w-mobile-75 { width: 75% !important; }
+    .w-mobile-50 { width: 50% !important; }
+}
+
+/* Spacing Utilities */
+@media (max-width: 767px) {
+    .p-mobile-0 { padding: 0 !important; }
+    .p-mobile-1 { padding: 0.25rem !important; }
+    .p-mobile-2 { padding: 0.5rem !important; }
+    .p-mobile-3 { padding: 1rem !important; }
+    
+    .m-mobile-0 { margin: 0 !important; }
+    .m-mobile-1 { margin: 0.25rem !important; }
+    .m-mobile-2 { margin: 0.5rem !important; }
+    .m-mobile-3 { margin: 1rem !important; }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================
+   Dark Mode Support (System Preference)
+   ============================================ */
+
+@media (prefers-color-scheme: light) {
+    /* Light mode overrides if needed */
+    /* Currently using dark theme by default */
+}

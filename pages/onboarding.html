@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Onboarding">
+    <title>Onboarding - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+    <link rel="stylesheet" href="/assets/css/loader.css">
+    <link rel="stylesheet" href="/assets/css/no-data-fallback.css">
+</head>
+<body class="dark-theme">
+<!-- PREE AI - Onboarding Flow -->
+<div class="onboarding-page">
+    <div class="container">
+        <div class="row justify-content-center min-vh-100 py-5">
+            <div class="col-lg-8">
+                <!-- Progress Indicator -->
+                <div class="onboarding-progress mb-5">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-circle">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <span class="step-label">Profile</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-circle">
+                                <i class="bi bi-gear-fill"></i>
+                            </div>
+                            <span class="step-label">Preferences</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-circle">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <span class="step-label">Privacy</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-circle">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                            <span class="step-label">Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onboarding Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <!-- Step 1: Profile Setup -->
+                    <div class="onboarding-step active" id="step1">
+                        <div class="text-center mb-4">
+                            <h3 class="mb-2">Complete Your Profile</h3>
+                            <p class="text-secondary">Tell us a bit about yourself</p>
+                        </div>
+
+                        <form id="profileForm">
+                            <!-- Profile Picture -->
+                            <div class="text-center mb-4">
+                                <div class="profile-avatar-upload">
+                                    <img id="avatarPreview" src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=128" 
+                                         alt="Profile" class="rounded-circle mb-3" width="128" height="128">
+                                    <div>
+                                        <label for="avatarUpload" class="btn btn-secondary-glass btn-sm">
+                                            <i class="bi bi-camera me-2"></i>Upload Photo
+                                        </label>
+                                        <input type="file" id="avatarUpload" accept="image/*" class="d-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bio/About -->
+                            <div class="mb-4">
+                                <label for="bio" class="form-label-glass">
+                                    <i class="bi bi-chat-text me-2"></i>About You (Optional)
+                                </label>
+                                <textarea 
+                                    class="form-control form-control-glass" 
+                                    id="bio" 
+                                    rows="3"
+                                    placeholder="Tell us about your learning goals..."></textarea>
+                            </div>
+
+                            <!-- Grade Level (for students) -->
+                            <div class="mb-4" id="gradeLevelField">
+                                <label for="gradeLevel" class="form-label-glass">
+                                    <i class="bi bi-mortarboard me-2"></i>Grade Level
+                                </label>
+                                <select class="form-control form-control-glass" id="gradeLevel">
+                                    <option value="">Select grade level</option>
+                                    <option value="6">6th Grade</option>
+                                    <option value="7">7th Grade</option>
+                                    <option value="8">8th Grade</option>
+                                    <option value="9">9th Grade</option>
+                                    <option value="10">10th Grade</option>
+                                    <option value="11">11th Grade</option>
+                                    <option value="12">12th Grade</option>
+                                    <option value="college">College</option>
+                                </select>
+                            </div>
+
+                            <!-- Subjects of Interest -->
+                            <div class="mb-4">
+                                <label class="form-label-glass">
+                                    <i class="bi bi-book me-2"></i>Subjects of Interest
+                                </label>
+                                <div class="row g-2">
+                                    <div class="col-6 col-md-4">
+                                        <input type="checkbox" class="btn-check" id="subjectMath" value="Mathematics">
+                                        <label class="btn btn-secondary-glass w-100" for="subjectMath">Mathematics</label>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <input type="checkbox" class="btn-check" id="subjectScience" value="Science">
+                                        <label class="btn btn-secondary-glass w-100" for="subjectScience">Science</label>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <input type="checkbox" class="btn-check" id="subjectEnglish" value="English">
+                                        <label class="btn btn-secondary-glass w-100" for="subjectEnglish">English</label>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <input type="checkbox" class="btn-check" id="subjectHistory" value="History">
+                                        <label class="btn btn-secondary-glass w-100" for="subjectHistory">History</label>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <input type="checkbox" class="btn-check" id="subjectArts" value="Arts">
+                                        <label class="btn btn-secondary-glass w-100" for="subjectArts">Arts</label>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <input type="checkbox" class="btn-check" id="subjectCS" value="Computer Science">
+                                        <label class="btn btn-secondary-glass w-100" for="subjectCS">CS</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-primary-glass" onclick="nextStep(2)">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 2: Preferences -->
+                    <div class="onboarding-step" id="step2">
+                        <div class="text-center mb-4">
+                            <h3 class="mb-2">Set Your Preferences</h3>
+                            <p class="text-secondary">Customize your learning experience</p>
+                        </div>
+
+                        <form id="preferencesForm">
+                            <!-- Language Selection -->
+                            <div class="mb-4">
+                                <label for="language" class="form-label-glass">
+                                    <i class="bi bi-translate me-2"></i>Preferred Language
+                                </label>
+                                <select class="form-control form-control-glass" id="language">
+                                    <option value="en">English</option>
+                                    <option value="hi">Hindi (हिन्दी)</option>
+                                    <option value="ta">Tamil (தமிழ்)</option>
+                                    <option value="te">Telugu (తెలుగు)</option>
+                                    <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                                    <option value="bn">Bengali (বাংলা)</option>
+                                    <option value="mr">Marathi (मराठी)</option>
+                                    <option value="gu">Gujarati (ગુજરાતી)</option>
+                                </select>
+                            </div>
+
+                            <!-- Voice Interface -->
+                            <div class="mb-4">
+                                <div class="glass-card-sm p-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">
+                                                <i class="bi bi-mic-fill me-2 text-primary"></i>Voice Interface
+                                            </h6>
+                                            <p class="text-muted small mb-0">Enable voice commands and responses</p>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="voiceEnabled" checked>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notifications -->
+                            <div class="mb-4">
+                                <div class="glass-card-sm p-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">
+                                                <i class="bi bi-bell-fill me-2 text-warning"></i>Notifications
+                                            </h6>
+                                            <p class="text-muted small mb-0">Receive updates and reminders</p>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="notificationsEnabled" checked>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme -->
+                            <div class="mb-4">
+                                <label class="form-label-glass">
+                                    <i class="bi bi-palette me-2"></i>Theme
+                                </label>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="theme" id="themeDark" value="DARK" checked>
+                                        <label class="btn btn-secondary-glass w-100" for="themeDark">
+                                            <i class="bi bi-moon-stars-fill d-block mb-2"></i>
+                                            Dark
+                                        </label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="theme" id="themeLight" value="LIGHT">
+                                        <label class="btn btn-secondary-glass w-100" for="themeLight">
+                                            <i class="bi bi-sun-fill d-block mb-2"></i>
+                                            Light
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary-glass" onclick="prevStep(1)">
+                                    <i class="bi bi-arrow-left me-2"></i>Back
+                                </button>
+                                <button type="button" class="btn btn-primary-glass" onclick="nextStep(3)">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 3: Privacy & Consent -->
+                    <div class="onboarding-step" id="step3">
+                        <div class="text-center mb-4">
+                            <h3 class="mb-2">Privacy & Consent Settings</h3>
+                            <p class="text-secondary">Control how your data is used</p>
+                        </div>
+
+                        <form id="consentForm">
+                            <!-- Data Privacy Notice -->
+                            <div class="alert alert-info glass-card-sm mb-4">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <strong>Your Privacy Matters:</strong> PREE AI never uses your data for LLM training. 
+                                All data is encrypted and stored securely.
+                            </div>
+
+                            <!-- Consent Options (for Students) -->
+                            <div id="studentConsentOptions">
+                                <div class="mb-4">
+                                    <div class="glass-card-sm p-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1 me-3">
+                                                <h6 class="mb-1">
+                                                    <i class="bi bi-people-fill me-2 text-success"></i>Share Progress with Parents
+                                                </h6>
+                                                <p class="text-muted small mb-0">
+                                                    Allow parents to view your mastery levels and milestones
+                                                </p>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="allowProgressSharing" checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="glass-card-sm p-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1 me-3">
+                                                <h6 class="mb-1">
+                                                    <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>Risk Alerts
+                                                </h6>
+                                                <p class="text-muted small mb-0">
+                                                    Notify parents if dropout risk score is high
+                                                </p>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="allowRiskAlerts" checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="glass-card-sm p-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1 me-3">
+                                                <h6 class="mb-1">
+                                                    <i class="bi bi-trophy-fill me-2 text-primary"></i>Milestone Notifications
+                                                </h6>
+                                                <p class="text-muted small mb-0">
+                                                    Send milestone achievements to parents
+                                                </p>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="allowMilestoneNotifications" checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="glass-card-sm p-3 border-danger">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1 me-3">
+                                                <h6 class="mb-1">
+                                                    <i class="bi bi-shield-fill-exclamation me-2 text-danger"></i>Emergency Escalation
+                                                </h6>
+                                                <p class="text-muted small mb-0">
+                                                    Allow counselor to contact parents in critical situations (recommended)
+                                                </p>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="emergencyEscalation" checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Data Usage Agreement -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="dataUsageAgreement" required>
+                                    <label class="form-check-label text-secondary" for="dataUsageAgreement">
+                                        I understand and agree to the <a href="#" class="text-primary">Data Usage Policy</a> 
+                                        and <a href="#" class="text-primary">Privacy Policy</a>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary-glass" onclick="prevStep(2)">
+                                    <i class="bi bi-arrow-left me-2"></i>Back
+                                </button>
+                                <button type="button" class="btn btn-primary-glass" onclick="nextStep(4)">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 4: Complete -->
+                    <div class="onboarding-step" id="step4">
+                        <div class="text-center">
+                            <div class="stat-card-icon success mx-auto mb-4" style="width: 80px; height: 80px;">
+                                <i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i>
+                            </div>
+                            <h3 class="mb-3">You're All Set!</h3>
+                            <p class="text-secondary mb-4">
+                                Welcome to PREE AI. Your account is ready and you can start learning right away.
+                            </p>
+
+                            <!-- Quick Tips -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="glass-card-sm p-3 h-100">
+                                        <i class="bi bi-lightbulb-fill text-warning d-block mb-2" style="font-size: 2rem;"></i>
+                                        <h6 class="mb-1">Ask Questions</h6>
+                                        <p class="text-muted small mb-0">Get stepwise hints, not direct answers</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="glass-card-sm p-3 h-100">
+                                        <i class="bi bi-chat-dots-fill text-primary d-block mb-2" style="font-size: 2rem;"></i>
+                                        <h6 class="mb-1">Join Safe Rooms</h6>
+                                        <p class="text-muted small mb-0">Collaborate with peers safely</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="glass-card-sm p-3 h-100">
+                                        <i class="bi bi-graph-up-arrow text-success d-block mb-2" style="font-size: 2rem;"></i>
+                                        <h6 class="mb-1">Track Progress</h6>
+                                        <p class="text-muted small mb-0">Monitor your mastery levels</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary-glass btn-lg" onclick="completeOnboarding()">
+                                <i class="bi bi-rocket-takeoff me-2"></i>
+                                Go to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Onboarding flow logic
+let currentStep = 1;
+
+function nextStep(step) {
+    // Validate current step
+    if (!validateStep(currentStep)) {
+        return;
+    }
+
+    // Hide current step
+    document.getElementById(`step${currentStep}`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('completed');
+
+    // Show next step
+    currentStep = step;
+    document.getElementById(`step${currentStep}`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('active');
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevStep(step) {
+    // Hide current step
+    document.getElementById(`step${currentStep}`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+
+    // Show previous step
+    currentStep = step;
+    document.getElementById(`step${currentStep}`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('completed');
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateStep(step) {
+    if (step === 3) {
+        const dataUsageAgreement = document.getElementById('dataUsageAgreement');
+        if (!dataUsageAgreement.checked) {
+            Notifications.error('Please agree to the Data Usage Policy to continue');
+            return false;
+        }
+    }
+    return true;
+}
+
+function completeOnboarding() {
+    // Collect all onboarding data
+    const onboardingData = {
+        profile: {
+            bio: document.getElementById('bio')?.value,
+            gradeLevel: document.getElementById('gradeLevel')?.value,
+            subjects: Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+                .map(cb => cb.value)
+        },
+        preferences: {
+            language: document.getElementById('language').value,
+            voiceEnabled: document.getElementById('voiceEnabled').checked,
+            notificationsEnabled: document.getElementById('notificationsEnabled').checked,
+            theme: document.querySelector('input[name="theme"]:checked').value
+        },
+        consent: {
+            allowProgressSharing: document.getElementById('allowProgressSharing')?.checked || false,
+            allowRiskAlerts: document.getElementById('allowRiskAlerts')?.checked || false,
+            allowMilestoneNotifications: document.getElementById('allowMilestoneNotifications')?.checked || false,
+            emergencyEscalation: document.getElementById('emergencyEscalation')?.checked || false
+        }
+    };
+
+    // Save to storage
+    const currentUser = Utils.getStorage('currentUser') || {};
+    currentUser.onboardingComplete = true;
+    currentUser.onboardingData = onboardingData;
+    Utils.setStorage('currentUser', currentUser);
+
+    Notifications.success('Onboarding complete! Welcome to PREE AI.');
+
+    // Redirect to dashboard based on role
+    setTimeout(() => {
+        const role = currentUser.role || 'STUDENT';
+        if (role === 'STUDENT') {
+            Navigation.navigateTo('student-dashboard');
+        } else if (role === 'TEACHER') {
+            Navigation.navigateTo('teacher-dashboard');
+        } else if (role === 'PARENT') {
+            Navigation.navigateTo('parent-dashboard');
+        }
+    }, 1000);
+}
+
+// Avatar upload preview
+document.addEventListener('DOMContentLoaded', () => {
+    const avatarUpload = document.getElementById('avatarUpload');
+    const avatarPreview = document.getElementById('avatarPreview');
+
+    if (avatarUpload) {
+        avatarUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    avatarPreview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+});
+</script>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Common JS -->
+<script src="/assets/js/navigation.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/loader.js"></script>
+<script src="/assets/js/no-data-fallback.js"></script>
+<script src="/assets/js/session-handler.js"></script>
+
+</body>
+</html>

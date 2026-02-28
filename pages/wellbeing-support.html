@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellbeing Support - PREE AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/wellbeing-support.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark glass-card sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../pages/student-dashboard.html">
+                <i class="bi bi-shield-check"></i> PREE AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../pages/student-dashboard.html">
+                            <i class="bi bi-house"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link" id="userProfile">
+                            <i class="bi bi-person-circle"></i> <span id="userName">Student</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar glass-card">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading px-3 mt-4 mb-1 text-muted">
+                        <span>MindShield Support</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="mood-tracker">
+                                <i class="bi bi-emoji-smile"></i> Mood Tracker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="support-request">
+                                <i class="bi bi-chat-dots"></i> Request Support
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="escalation-demo">
+                                <i class="bi bi-exclamation-triangle"></i> Escalation Flow
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="coping-strategies">
+                                <i class="bi bi-book"></i> Coping Strategies
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="stress-tools">
+                                <i class="bi bi-heart-pulse"></i> Stress Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="support-history">
+                                <i class="bi bi-clock-history"></i> Support History
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <h1 class="h2">
+                        <i class="bi bi-heart"></i> Wellbeing Support
+                    </h1>
+                </div>
+
+                <!-- Confidentiality Notice -->
+                <div class="alert alert-info glass-card mb-4">
+                    <i class="bi bi-shield-lock"></i>
+                    <strong>Your Privacy Matters:</strong> All conversations are confidential. We're here to support you with study stress and academic challenges. 
+                    In critical situations, we may need to involve a counselor for your safety.
+                </div>
+
+                <!-- MindShield Disclaimer -->
+                <div class="alert alert-warning glass-card mb-4">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Important Notice:</strong> MindShield is not a therapy tool or mental health diagnosis system. 
+                    For emergencies, please contact your local crisis helpline or emergency services immediately.
+                    <div class="mt-2">
+                        <strong>Crisis Resources:</strong>
+                        <ul class="mb-0 mt-1">
+                            <li>National Crisis Hotline: 988 (US)</li>
+                            <li>Crisis Text Line: Text HOME to 741741</li>
+                            <li>International: <a href="https://findahelpline.com" target="_blank" class="text-white">findahelpline.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mood Tracker Section -->
+                <section id="mood-tracker-section" class="content-section">
+                    <div class="glass-card p-4 mb-4">
+                        <h3 class="mb-3">
+                            <i class="bi bi-emoji-smile"></i> How are you feeling today?
+                        </h3>
+                        <div class="mood-selector mb-4">
+                            <button class="mood-btn" data-mood="great" title="Great">
+                                <i class="bi bi-emoji-laughing"></i>
+                                <span>Great</span>
+                            </button>
+                            <button class="mood-btn" data-mood="good" title="Good">
+                                <i class="bi bi-emoji-smile"></i>
+                                <span>Good</span>
+                            </button>
+                            <button class="mood-btn" data-mood="okay" title="Okay">
+                                <i class="bi bi-emoji-neutral"></i>
+                                <span>Okay</span>
+                            </button>
+                            <button class="mood-btn" data-mood="stressed" title="Stressed">
+                                <i class="bi bi-emoji-frown"></i>
+                                <span>Stressed</span>
+                            </button>
+                            <button class="mood-btn" data-mood="overwhelmed" title="Overwhelmed">
+                                <i class="bi bi-emoji-dizzy"></i>
+                                <span>Overwhelmed</span>
+                            </button>
+                        </div>
+                        <div id="mood-note-container" class="d-none">
+                            <label for="mood-note" class="form-label">Want to share more? (Optional)</label>
+                            <textarea class="form-control mb-3" id="mood-note" rows="3" placeholder="What's on your mind?"></textarea>
+                            <button class="btn btn-primary" id="save-mood-btn">
+                                <i class="bi bi-check-circle"></i> Save Mood Entry
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mood History Chart -->
+                    <div class="glass-card p-4 mb-4">
+                        <h4 class="mb-3">Your Mood Trend (Last 7 Days)</h4>
+                        <canvas id="mood-chart" height="80"></canvas>
+                    </div>
+                </section>
+
+                <!-- Support Request Section -->
+                <section id="support-request-section" class="content-section d-none">
+                    <div class="glass-card p-4 mb-4">
+                        <h3 class="mb-3">
+                            <i class="bi bi-chat-dots"></i> Request Confidential Support
+                        </h3>
+                        <p class="text-muted mb-4">
+                            Share what's on your mind. We're here to help with study stress, academic challenges, and wellbeing concerns.
+                        </p>
+                        
+                        <div class="mb-3">
+                            <label for="support-category" class="form-label">What do you need help with?</label>
+                            <select class="form-select" id="support-category">
+                                <option value="">Select a category...</option>
+                                <option value="study-stress">Study Stress</option>
+                                <option value="exam-anxiety">Exam Anxiety</option>
+                                <option value="time-management">Time Management</option>
+                                <option value="motivation">Motivation & Focus</option>
+                                <option value="academic-pressure">Academic Pressure</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="support-message" class="form-label">Tell us more</label>
+                            <textarea class="form-control" id="support-message" rows="6" 
+                                placeholder="Describe what you're experiencing and how we can help..."></textarea>
+                            <div class="form-text text-muted">
+                                <i class="bi bi-info-circle"></i> Your message is analyzed for crisis keywords to ensure you get appropriate support.
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="urgent-support">
+                            <label class="form-check-label" for="urgent-support">
+                                This is urgent and I need immediate support
+                            </label>
+                        </div>
+
+                        <button class="btn btn-primary" id="submit-support-btn">
+                            <i class="bi bi-send"></i> Submit Support Request
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Escalation Demo Section -->
+                <section id="escalation-demo-section" class="content-section d-none">
+                    <div class="glass-card p-4 mb-4">
+                        <h3 class="mb-3">
+                            <i class="bi bi-exclamation-triangle"></i> Understanding Escalation Flow
+                        </h3>
+                        <p class="text-muted mb-4">
+                            This demo shows how MindShield detects crisis situations and escalates them appropriately to ensure student safety.
+                        </p>
+
+                        <!-- Escalation Flow Visualization -->
+                        <div class="escalation-flow mb-4">
+                            <div class="flow-step glass-card p-3 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="flow-number">1</div>
+                                    <div class="ms-3">
+                                        <h5 class="mb-1">Crisis Detection</h5>
+                                        <p class="text-muted mb-0">MindShield analyzes messages for crisis keywords and sentiment patterns</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-arrow text-center mb-3">
+                                <i class="bi bi-arrow-down" style="font-size: 2rem; color: var(--primary-color);"></i>
+                            </div>
+
+                            <div class="flow-step glass-card p-3 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="flow-number">2</div>
+                                    <div class="ms-3">
+                                        <h5 class="mb-1">Risk Assessment</h5>
+                                        <p class="text-muted mb-0">System evaluates severity level: Medium, High, or Critical</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-arrow text-center mb-3">
+                                <i class="bi bi-arrow-down" style="font-size: 2rem; color: var(--primary-color);"></i>
+                            </div>
+
+                            <div class="flow-step glass-card p-3 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="flow-number">3</div>
+                                    <div class="ms-3">
+                                        <h5 class="mb-1">Consent Check</h5>
+                                        <p class="text-muted mb-0">For non-critical cases, student consent is requested before notifying parents</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-arrow text-center mb-3">
+                                <i class="bi bi-arrow-down" style="font-size: 2rem; color: var(--primary-color);"></i>
+                            </div>
+
+                            <div class="flow-step glass-card p-3 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="flow-number">4</div>
+                                    <div class="ms-3">
+                                        <h5 class="mb-1">Counselor Notification</h5>
+                                        <p class="text-muted mb-0">Assigned counselor receives alert with context and conversation history</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-arrow text-center mb-3">
+                                <i class="bi bi-arrow-down" style="font-size: 2rem; color: var(--primary-color);"></i>
+                            </div>
+
+                            <div class="flow-step glass-card p-3 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="flow-number">5</div>
+                                    <div class="ms-3">
+                                        <h5 class="mb-1">Parent Notification (if consented)</h5>
+                                        <p class="text-muted mb-0">Parents are notified through the Parent Dashboard with appropriate context</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Demo -->
+                        <div class="glass-card p-4 bg-dark">
+                            <h4 class="mb-3">Try the Demo</h4>
+                            <p class="text-muted mb-3">Type a message below to see how crisis detection works:</p>
+                            
+                            <div class="mb-3">
+                                <textarea class="form-control" id="escalation-demo-input" rows="3" 
+                                    placeholder="Try typing phrases like 'I can't handle this anymore' or 'I feel hopeless'..."></textarea>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="test-escalation-btn">
+                                <i class="bi bi-search"></i> Test Crisis Detection
+                            </button>
+                            
+                            <div id="escalation-result" class="mt-3 d-none">
+                                <!-- Results will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Coping Strategies Section -->
+                <section id="coping-strategies-section" class="content-section d-none">
+                    <div class="glass-card p-4 mb-4">
+                        <h3 class="mb-3">
+                            <i class="bi bi-book"></i> Coping Strategies Library
+                        </h3>
+                        <p class="text-muted mb-4">
+                            Evidence-based strategies to help you manage stress and build resilience.
+                        </p>
+
+                        <!-- Strategy Categories -->
+                        <div class="row g-3" id="strategies-container">
+                            <!-- Strategies will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stress Management Tools Section -->
+                <section id="stress-tools-section" class="content-section d-none">
+                    <div class="row g-4">
+                        <!-- Breathing Exercise -->
+                        <div class="col-md-6">
+                            <div class="glass-card p-4 h-100">
+                                <h4 class="mb-3">
+                                    <i class="bi bi-wind"></i> Breathing Exercise
+                                </h4>
+                                <p class="text-muted">
+                                    Take a moment to calm your mind with guided breathing.
+                                </p>
+                                <div id="breathing-circle" class="breathing-circle mb-3">
+                                    <div class="breathing-text">Breathe</div>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-primary" id="start-breathing-btn">
+                                        <i class="bi bi-play-circle"></i> Start Exercise
+                                    </button>
+                                    <button class="btn btn-secondary d-none" id="stop-breathing-btn">
+                                        <i class="bi bi-stop-circle"></i> Stop
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Study Tips -->
+                        <div class="col-md-6">
+                            <div class="glass-card p-4 h-100">
+                                <h4 class="mb-3">
+                                    <i class="bi bi-lightbulb"></i> Study Stress Tips
+                                </h4>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success"></i>
+                                        Break study sessions into 25-minute chunks (Pomodoro)
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success"></i>
+                                        Take regular breaks to recharge your mind
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success"></i>
+                                        Create a dedicated study space free from distractions
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success"></i>
+                                        Practice self-compassion when things feel difficult
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success"></i>
+                                        Reach out for help early rather than waiting
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Support History Section -->
+                <section id="support-history-section" class="content-section d-none">
+                    <div class="glass-card p-4 mb-4">
+                        <h3 class="mb-3">
+                            <i class="bi bi-clock-history"></i> Your Support History
+                        </h3>
+                        <p class="text-muted mb-4">
+                            Private timeline of your wellbeing support interactions.
+                        </p>
+                        <div id="support-history-timeline">
+                            <!-- Timeline will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Strategy Detail Modal -->
+    <div class="modal fade" id="strategyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="strategyModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="strategyModalBody">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crisis Warning Modal -->
+    <div class="modal fade" id="crisisWarningModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-danger">
+                <div class="modal-header bg-danger">
+                    <h5 class="modal-title">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Crisis Support Available
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">We detected that you may be experiencing a crisis. Your safety is our priority.</p>
+                    
+                    <div class="alert alert-danger mb-3">
+                        <strong>If you're in immediate danger, please:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Call emergency services (911 in US)</li>
+                            <li>Go to your nearest emergency room</li>
+                            <li>Call the National Crisis Hotline: 988</li>
+                            <li>Text HOME to 741741 (Crisis Text Line)</li>
+                        </ul>
+                    </div>
+
+                    <p class="mb-2"><strong>What happens next:</strong></p>
+                    <ul>
+                        <li>A counselor will be notified immediately</li>
+                        <li>You'll receive support within 24 hours</li>
+                        <li>Your message will be reviewed with care and confidentiality</li>
+                    </ul>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="crisis-consent-check">
+                        <label class="form-check-label" for="crisis-consent-check">
+                            I understand and want to proceed with my support request
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="crisis-cancel-btn">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="crisis-proceed-btn" disabled>
+                        <i class="bi bi-send"></i> Proceed with Request
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/wellbeing-support.js"></script>
+</body>
+</html>

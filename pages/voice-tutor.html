@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Multilingual Voice Tutor</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .voice-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-record {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-record:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.6);
+        }
+        
+        .btn-record.recording {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .recording-indicator {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+        
+        .recording-indicator.active {
+            display: block;
+        }
+        
+        .response-card {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .response-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .response-text {
+            color: #1e293b;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .language-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .language-option {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-option:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+        
+        .language-option.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .language-option input[type="radio"] {
+            display: none;
+        }
+        
+        .language-flag {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .language-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .record-controls {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .or-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .or-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+        }
+        
+        .or-divider span {
+            background: white;
+            padding: 0 1rem;
+            position: relative;
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        .text-input-section {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-mic-fill"></i> Multilingual Voice Tutor</h1>
+            <p class="subtitle">Ask questions using your voice in your preferred language</p>
+        </div>
+        
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+        
+        <!-- Voice Tutor Form -->
+        <div class="voice-card">
+            <h3 class="mb-4"><i class="bi bi-chat-dots-fill"></i> Voice Query</h3>
+            
+            <form action="/api/pree/voice-tutor/query" method="POST" id="voiceForm">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="student_id" class="form-label">Student ID</label>
+                        <input type="number" class="form-control" id="student_id" name="student_id" required>
+                    </div>
+                    
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Select Language</label>
+                        <div class="language-selector">
+                            <label class="language-option selected">
+                                <input type="radio" name="language" value="en" checked>
+                                <div class="language-flag">🇬🇧</div>
+                                <div class="language-name">English</div>
+                            </label>
+                            <label class="language-option">
+                                <input type="radio" name="language" value="hi">
+                                <div class="language-flag">🇮🇳</div>
+                                <div class="language-name">Hindi</div>
+                            </label>
+                            <label class="language-option">
+                                <input type="radio" name="language" value="ta">
+                                <div class="language-flag">🇮🇳</div>
+                                <div class="language-name">Tamil</div>
+                            </label>
+                            <label class="language-option">
+                                <input type="radio" name="language" value="te">
+                                <div class="language-flag">🇮🇳</div>
+                                <div class="language-name">Telugu</div>
+                            </label>
+                            <label class="language-option">
+                                <input type="radio" name="language" value="bn">
+                                <div class="language-flag">🇮🇳</div>
+                                <div class="language-name">Bengali</div>
+                            </label>
+                            <label class="language-option">
+                                <input type="radio" name="language" value="mr">
+                                <div class="language-flag">🇮🇳</div>
+                                <div class="language-name">Marathi</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Audio Recording Section -->
+                <div class="record-controls">
+                    <button type="button" class="btn-record" id="recordBtn">
+                        <i class="bi bi-mic-fill"></i>
+                    </button>
+                    <div class="recording-indicator" id="recordingIndicator">
+                        <i class="bi bi-record-circle-fill"></i> Recording...
+                    </div>
+                    <p class="mt-3 text-muted">Click the microphone to start recording your question</p>
+                </div>
+                
+                <input type="hidden" name="audio_data" id="audio_data">
+                
+                <!-- OR Divider -->
+                <div class="or-divider">
+                    <span>OR</span>
+                </div>
+                
+                <!-- Text Input Alternative -->
+                <div class="text-input-section">
+                    <label for="query_text" class="form-label">Type Your Question (for testing)</label>
+                    <textarea class="form-control" id="query_text" name="query_text" rows="4" 
+                              placeholder="Type your question here..."></textarea>
+                    <small class="text-muted">Note: Audio recording is a placeholder. Use text input for testing.</small>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-submit">
+                        <i class="bi bi-send-fill"></i> Submit Query
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Response Display -->
+            <div id="responseSection" style="display: none;">
+                <div class="response-card">
+                    <div class="response-header">
+                        <i class="bi bi-robot"></i>
+                        <span>AI Tutor Response</span>
+                    </div>
+                    <div class="response-text" id="responseText"></div>
+                    
+                    <!-- Audio Playback (Placeholder) -->
+                    <div id="audioPlayback" style="display: none;">
+                        <label class="form-label">Audio Response:</label>
+                        <audio controls class="audio-player" id="audioPlayer">
+                            <source id="audioSource" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="text-muted mt-2"><small>Note: Audio playback is a placeholder. In production, this would play the TTS-generated audio.</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        // Language selector handling
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.language-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+        
+        // Audio recording (Placeholder implementation)
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        
+        const recordBtn = document.getElementById('recordBtn');
+        const recordingIndicator = document.getElementById('recordingIndicator');
+        const audioDataInput = document.getElementById('audio_data');
+        
+        recordBtn.addEventListener('click', async function() {
+            if (!isRecording) {
+                // Start recording
+                try {
+                    // Note: This is a placeholder. In production, you would:
+                    // 1. Request microphone permission
+                    // 2. Use MediaRecorder API to capture audio
+                    // 3. Convert to appropriate format
+                    // 4. Encode as base64 or upload to server
+                    
+                    // Placeholder: Just set a flag
+                    isRecording = true;
+                    recordBtn.classList.add('recording');
+                    recordingIndicator.classList.add('active');
+                    recordBtn.innerHTML = '<i class="bi bi-stop-fill"></i>';
+                    
+                    // Simulate recording
+                    audioChunks = [];
+                    
+                    showAlert('Recording started (placeholder mode)', 'info');
+                    
+                } catch (error) {
+                    console.error('Error starting recording:', error);
+                    showAlert('Failed to start recording. Please use text input instead.', 'warning');
+                }
+            } else {
+                // Stop recording
+                isRecording = false;
+                recordBtn.classList.remove('recording');
+                recordingIndicator.classList.remove('active');
+                recordBtn.innerHTML = '<i class="bi bi-mic-fill"></i>';
+                
+                // Placeholder: Set dummy audio data
+                audioDataInput.value = 'placeholder_audio_data_base64';
+                
+                showAlert('Recording stopped (placeholder mode). Please use text input for testing.', 'info');
+            }
+        });
+        
+        // Check for URL parameters (session_id from redirect)
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        const status = urlParams.get('status');
+        const message = urlParams.get('message');
+        
+        // Display alert messages
+        if (status === 'error' && message) {
+            showAlert(decodeURIComponent(message), 'danger');
+        } else if (sessionId) {
+            // Load session data
+            loadVoiceSession(sessionId);
+        }
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alert);
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+        
+        function loadVoiceSession(sessionId) {
+            // Load voice session script
+            const script = document.createElement('script');
+            script.src = `/api/pree/voice-session/${sessionId}.js`;
+            script.onload = function() {
+                if (window.__VOICE_TUTOR_SESSION) {
+                    if (window.__VOICE_TUTOR_SESSION.error) {
+                        showAlert('Error loading session: ' + window.__VOICE_TUTOR_SESSION.error, 'danger');
+                    } else {
+                        displayVoiceResponse(window.__VOICE_TUTOR_SESSION);
+                        showAlert('Voice query processed successfully!', 'success');
+                    }
+                }
+            };
+            script.onerror = function() {
+                showAlert('Failed to load voice session data', 'danger');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayVoiceResponse(sessionData) {
+            const responseSection = document.getElementById('responseSection');
+            const responseText = document.getElementById('responseText');
+            const audioPlayback = document.getElementById('audioPlayback');
+            
+            // Display response text
+            responseText.textContent = sessionData.response_text;
+            responseSection.style.display = 'block';
+            
+            // Show audio playback section (placeholder)
+            if (sessionData.audio_response_data) {
+                audioPlayback.style.display = 'block';
+                // In production, set audio source to actual audio file/blob
+                // audioPlayer.src = sessionData.audio_response_data;
+            }
+            
+            // Scroll to response
+            responseSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Form validation
+        document.getElementById('voiceForm').addEventListener('submit', function(e) {
+            const audioData = document.getElementById('audio_data').value;
+            const queryText = document.getElementById('query_text').value;
+            
+            if (!audioData && !queryText.trim()) {
+                e.preventDefault();
+                showAlert('Please either record audio or type your question', 'warning');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

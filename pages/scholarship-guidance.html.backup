@@ -1,0 +1,497 @@
+<!-- Scholarship Guidance Interface -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link" href="#submit-assignment" data-navigate="submit-assignment">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#study-planner" data-navigate="study-planner">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#safe-rooms-lobby" data-navigate="safe-rooms-lobby">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#scholarship-tracker" data-navigate="scholarship-tracker">
+                    <i class="bi bi-list-check me-2"></i> Application Tracker
+                </a>
+                <a class="nav-link active" href="#scholarship-guidance" data-navigate="scholarship-guidance">
+                    <i class="bi bi-lightbulb me-2"></i> Application Guidance
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Scholarship Application Guidance</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="row g-4">
+            <!-- Left Column: Application Tips & Progress -->
+            <div class="col-lg-4">
+                <!-- Application Progress -->
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="mb-3">
+                        <i class="bi bi-clipboard-check me-2 text-primary"></i>Application Progress
+                    </h5>
+                    <div id="applicationProgress">
+                        <!-- Progress will be dynamically inserted -->
+                    </div>
+                </div>
+
+                <!-- Application Tips Panel -->
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">
+                        <i class="bi bi-lightbulb me-2 text-primary"></i>Application Tips
+                    </h5>
+                    <div id="applicationTips">
+                        <!-- Tips will be dynamically inserted -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Essay Feedback & Document Upload -->
+            <div class="col-lg-8">
+                <!-- Document Upload Area -->
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="mb-3">
+                        <i class="bi bi-cloud-upload me-2 text-primary"></i>Upload Application Materials
+                    </h5>
+                    <div id="documentUploadArea">
+                        <!-- Upload area will be dynamically inserted -->
+                    </div>
+                </div>
+
+                <!-- Essay Feedback Viewer -->
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">
+                        <i class="bi bi-file-text me-2 text-primary"></i>Essay Feedback
+                    </h5>
+                    <div id="essayFeedbackViewer">
+                        <!-- Feedback will be dynamically inserted -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Request Guidance Button (Fixed) -->
+        <div class="guidance-request-fab">
+            <button class="btn btn-primary btn-lg rounded-circle" id="requestGuidanceBtn" data-bs-toggle="modal" data-bs-target="#guidanceRequestModal">
+                <i class="bi bi-chat-dots" style="font-size: 1.5rem;"></i>
+            </button>
+        </div>
+    </main>
+</div>
+
+<!-- Guidance Request Modal -->
+<div class="modal fade" id="guidanceRequestModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-glass">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">
+                    <i class="bi bi-chat-dots me-2 text-primary"></i>Request Guidance
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">What do you need help with?</p>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary text-start" data-guidance-type="essay">
+                        <i class="bi bi-file-text me-2"></i>Essay Writing & Review
+                    </button>
+                    <button class="btn btn-outline-primary text-start" data-guidance-type="application">
+                        <i class="bi bi-clipboard-check me-2"></i>Application Strategy
+                    </button>
+                    <button class="btn btn-outline-primary text-start" data-guidance-type="documents">
+                        <i class="bi bi-folder me-2"></i>Document Preparation
+                    </button>
+                    <button class="btn btn-outline-primary text-start" data-guidance-type="general">
+                        <i class="bi bi-question-circle me-2"></i>General Questions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .guidance-request-fab {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 1000;
+    }
+
+    .guidance-request-fab .btn {
+        width: 60px;
+        height: 60px;
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        transition: all var(--transition-normal);
+    }
+
+    .guidance-request-fab .btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(99, 102, 241, 0.6);
+    }
+
+    .progress-tracker {
+        margin-bottom: 1.5rem;
+    }
+
+    .progress-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+        background: rgba(30, 41, 59, 0.3);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+    }
+
+    .progress-item:hover {
+        background: rgba(30, 41, 59, 0.5);
+    }
+
+    .progress-item.completed {
+        border-left: 3px solid #10b981;
+    }
+
+    .progress-item.in-progress {
+        border-left: 3px solid #3b82f6;
+    }
+
+    .progress-item.pending {
+        border-left: 3px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .progress-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-right: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .progress-icon.completed {
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+    }
+
+    .progress-icon.in-progress {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+    }
+
+    .progress-icon.pending {
+        background: rgba(148, 163, 184, 0.1);
+        color: var(--text-secondary);
+    }
+
+    .progress-content {
+        flex: 1;
+    }
+
+    .progress-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+
+    .progress-subtitle {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+    }
+
+    .tip-card {
+        padding: 1rem;
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: var(--radius-md);
+        margin-bottom: 0.75rem;
+        transition: all var(--transition-fast);
+    }
+
+    .tip-card:hover {
+        background: rgba(99, 102, 241, 0.15);
+        border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .tip-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background: rgba(99, 102, 241, 0.2);
+        border-radius: 50%;
+        margin-right: 0.5rem;
+        color: var(--primary-light);
+    }
+
+    .tip-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .tip-content {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+    }
+
+    .upload-zone {
+        border: 2px dashed rgba(148, 163, 184, 0.3);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        text-align: center;
+        transition: all var(--transition-fast);
+        cursor: pointer;
+        background: rgba(30, 41, 59, 0.3);
+    }
+
+    .upload-zone:hover {
+        border-color: var(--primary-color);
+        background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-zone.drag-over {
+        border-color: var(--primary-color);
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .uploaded-files {
+        margin-top: 1.5rem;
+    }
+
+    .file-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        background: rgba(30, 41, 59, 0.3);
+        border-radius: var(--radius-md);
+        margin-bottom: 0.5rem;
+    }
+
+    .file-info {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+
+    .file-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(99, 102, 241, 0.2);
+        border-radius: var(--radius-md);
+        margin-right: 0.75rem;
+        color: var(--primary-light);
+    }
+
+    .file-details {
+        flex: 1;
+    }
+
+    .file-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+
+    .file-meta {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+    }
+
+    .file-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .feedback-section {
+        margin-bottom: 2rem;
+    }
+
+    .feedback-header {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .feedback-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .feedback-score {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .score-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--radius-full);
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    .score-badge.excellent {
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .score-badge.good {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .score-badge.needs-improvement {
+        background: rgba(245, 158, 11, 0.2);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .feedback-content {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .feedback-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .feedback-list li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+    }
+
+    .feedback-list li:before {
+        content: "•";
+        position: absolute;
+        left: 0.5rem;
+        color: var(--primary-color);
+        font-weight: bold;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        color: var(--text-secondary);
+        opacity: 0.5;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state-text {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 991px) {
+        .guidance-request-fab {
+            bottom: 1rem;
+            right: 1rem;
+        }
+
+        .guidance-request-fab .btn {
+            width: 50px;
+            height: 50px;
+        }
+    }
+</style>
+
+<script src="../assets/js/scholarship-guidance.js"></script>

@@ -1,0 +1,67 @@
+<!-- Reusable Sidebar Component -->
+<aside class="dashboard-sidebar" id="dashboardSidebar">
+    <div class="p-4">
+        <div class="d-flex align-items-center mb-4">
+            <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+            <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+        </div>
+        
+        <nav class="nav flex-column" id="sidebarNav">
+            <!-- Navigation links will be dynamically inserted based on role -->
+        </nav>
+    </div>
+</aside>
+
+<style>
+    .dashboard-sidebar {
+        width: 280px;
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid rgba(148, 163, 184, 0.1);
+        overflow-y: auto;
+        z-index: 1000;
+        transition: transform var(--transition-normal);
+    }
+    
+    .nav-link {
+        color: var(--text-secondary);
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+    }
+    
+    .nav-link:hover {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--text-primary);
+        transform: translateX(4px);
+    }
+    
+    .nav-link.active {
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary-light);
+        border-left: 3px solid var(--primary-color);
+    }
+    
+    .nav-link i {
+        font-size: 1.1rem;
+        margin-right: 0.75rem;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 991px) {
+        .dashboard-sidebar {
+            transform: translateX(-100%);
+        }
+        
+        .dashboard-sidebar.mobile-open {
+            transform: translateX(0);
+        }
+    }
+</style>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Parent Risk Consent">
+    <title>Parent Risk Consent - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+    <link rel="stylesheet" href="/assets/css/loader.css">
+    <link rel="stylesheet" href="/assets/css/no-data-fallback.css">
+</head>
+<body class="dark-theme">
+<!-- Parent Risk Alert and Consent Management -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="parentSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="parent-dashboard.html" data-navigate="parent-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#progress" data-navigate="progress">
+                    <i class="bi bi-graph-up me-2"></i> Progress
+                </a>
+                <a class="nav-link" href="parent-milestones.html" data-navigate="milestones">
+                    <i class="bi bi-trophy me-2"></i> Milestones
+                </a>
+                <a class="nav-link active" href="parent-risk-consent.html" data-navigate="risk-consent">
+                    <i class="bi bi-shield-exclamation me-2"></i> Risk & Privacy
+                </a>
+                <a class="nav-link" href="#communication" data-navigate="communication">
+                    <i class="bi bi-chat-dots me-2"></i> Communication
+                </a>
+                <a class="nav-link" href="#settings" data-navigate="settings">
+                    <i class="bi bi-gear me-2"></i> Settings
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="parentSidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Risk Alerts & Privacy Settings</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Child Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-glass dropdown-toggle" data-bs-toggle="dropdown" id="childSelector">
+                        <i class="bi bi-person me-2"></i>
+                        <span id="selectedChildName">Select Child</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass" id="childDropdown">
+                        <!-- Children will be populated here -->
+                    </ul>
+                </div>
+                
+                <!-- Profile -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Parent" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Parent</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Risk Alerts Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">Risk Alerts</h5>
+                            <p class="text-muted mb-0 small">Monitor wellbeing and academic risk indicators</p>
+                        </div>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-glass active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-glass" data-filter="critical">Critical</button>
+                            <button type="button" class="btn btn-glass" data-filter="high">High</button>
+                            <button type="button" class="btn btn-glass" data-filter="medium">Medium</button>
+                        </div>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="riskAlertsList">
+                            <!-- Risk alerts will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consent Settings Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-1">Privacy & Consent Settings</h5>
+                        <p class="text-muted mb-0 small">Control what information you receive and how data is shared</p>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="consentSettingsPanel">
+                            <!-- Consent settings will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Escalation Settings -->
+            <div class="col-lg-4">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-1">Emergency Settings</h5>
+                        <p class="text-muted mb-0 small">Critical risk escalation</p>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="emergencySettingsPanel">
+                            <!-- Emergency settings will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consent History Log -->
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">Consent History</h5>
+                            <p class="text-muted mb-0 small">Track all privacy setting changes</p>
+                        </div>
+                        <button class="btn btn-sm btn-glass" id="exportConsentHistoryBtn">
+                            <i class="bi bi-download me-2"></i>Export
+                        </button>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="consentHistoryLog">
+                            <!-- Consent history will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Risk Alert Detail Modal -->
+<div class="modal fade" id="riskAlertDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content modal-glass">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="riskAlertDetailTitle">Risk Alert Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="riskAlertDetailBody">
+                <!-- Alert details will be populated here -->
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="acknowledgeAlertBtn">Acknowledge</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/parent-risk-consent.js"></script>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Common JS -->
+<script src="/assets/js/navigation.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/loader.js"></script>
+<script src="/assets/js/no-data-fallback.js"></script>
+<script src="/assets/js/session-handler.js"></script>
+
+</body>
+</html>

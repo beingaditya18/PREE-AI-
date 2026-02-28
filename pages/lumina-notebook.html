@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Lumina Notebook">
+    <title>Lumina Notebook - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+    <link rel="stylesheet" href="/assets/css/loader.css">
+    <link rel="stylesheet" href="/assets/css/no-data-fallback.css">
+</head>
+<body class="dark-theme">
+<!-- Lumina Notebook Detail View -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link active" href="#lumina-dashboard" data-navigate="lumina-dashboard">
+                    <i class="bi bi-lightbulb me-2"></i> Lumina
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link" href="#submit-assignment" data-navigate="submit-assignment">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#feedback-grades" data-navigate="feedback-grades">
+                    <i class="bi bi-star me-2"></i> Feedback & Grades
+                </a>
+                <a class="nav-link" href="#study-planner" data-navigate="study-planner">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#safe-rooms-lobby" data-navigate="safe-rooms-lobby">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#wellbeing-support" data-navigate="wellbeing-support">
+                    <i class="bi bi-heart-pulse me-2"></i> MindShield™
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <button class="btn btn-link text-white me-3" onclick="Navigation.navigateTo('lumina-dashboard')">
+                    <i class="bi bi-arrow-left" style="font-size: 1.25rem;"></i>
+                </button>
+                <h4 class="mb-0" id="notebookTitle">Notebook</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Actions -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" onclick="Navigation.navigateTo('lumina-upload')">
+                    <div class="action-card-icon primary">
+                        <i class="bi bi-cloud-upload"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Upload Sources</div>
+                        <div class="action-card-subtitle">Add study materials</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" onclick="Navigation.navigateTo('lumina-chat')">
+                    <div class="action-card-icon success">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Ask Questions</div>
+                        <div class="action-card-subtitle">RAG Q&A chat</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" onclick="Navigation.navigateTo('lumina-tools')">
+                    <div class="action-card-icon warning">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Learning Tools</div>
+                        <div class="action-card-subtitle">Generate study aids</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" id="renameNotebookBtn">
+                    <div class="action-card-icon danger">
+                        <i class="bi bi-pencil"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Rename</div>
+                        <div class="action-card-subtitle">Edit notebook name</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Notebook Overview -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">Notebook Overview</h5>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="notebook-overview-stat">
+                        <i class="bi bi-file-earmark-text text-primary"></i>
+                        <div>
+                            <div class="notebook-overview-label">Sources</div>
+                            <div class="notebook-overview-value" id="notebookSourceCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="notebook-overview-stat">
+                        <i class="bi bi-chat-left-quote text-success"></i>
+                        <div>
+                            <div class="notebook-overview-label">Queries</div>
+                            <div class="notebook-overview-value" id="notebookQueryCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="notebook-overview-stat">
+                        <i class="bi bi-calendar text-warning"></i>
+                        <div>
+                            <div class="notebook-overview-label">Created</div>
+                            <div class="notebook-overview-value" id="notebookCreatedDate">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sources List -->
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Sources</h5>
+                <button class="btn btn-primary btn-sm" onclick="Navigation.navigateTo('lumina-upload')">
+                    <i class="bi bi-plus-circle me-1"></i> Add Source
+                </button>
+            </div>
+            
+            <div id="sourcesList">
+                <!-- Sources will be rendered here -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .notebook-overview-stat {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--radius-md);
+    }
+    
+    .notebook-overview-stat i {
+        font-size: 2rem;
+    }
+    
+    .notebook-overview-label {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.25rem;
+    }
+    
+    .notebook-overview-value {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    
+    .source-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--radius-md);
+        margin-bottom: 0.75rem;
+        transition: all var(--transition-fast);
+    }
+    
+    .source-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .source-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex: 1;
+    }
+    
+    .source-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-color);
+        border-radius: var(--radius-sm);
+        font-size: 1.25rem;
+    }
+    
+    .source-details {
+        flex: 1;
+    }
+    
+    .source-name {
+        font-weight: 500;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+    
+    .source-meta {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+    
+    .source-status {
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .source-status.uploaded {
+        background: rgba(59, 130, 246, 0.2);
+        color: #60a5fa;
+    }
+    
+    .source-status.processing {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+    }
+    
+    .source-status.indexed {
+        background: rgba(168, 85, 247, 0.2);
+        color: #c084fc;
+    }
+    
+    .source-status.ready {
+        background: rgba(34, 197, 94, 0.2);
+        color: #4ade80;
+    }
+</style>
+
+<script src="../assets/js/lumina.js"></script>
+<script>
+    // Initialize Notebook Detail View
+    (function() {
+        // Setup sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+        
+        // Initialize Lumina notebook view when module is loaded
+        if (typeof Lumina !== 'undefined') {
+            Lumina.initNotebookView();
+        }
+
+        // Handle query result display from URL parameters (Requirement 7.16)
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const answer = urlParams.get('answer');
+        const citations = urlParams.get('citations');
+
+        if (status === 'success' && answer) {
+            displayQueryResult(answer, citations);
+        } else if (status === 'error') {
+            const message = urlParams.get('message');
+            showNotification('error', message || 'An error occurred');
+        } else if (status === 'warning') {
+            const message = urlParams.get('message');
+            showNotification('warning', message || 'Warning');
+        }
+
+        function displayQueryResult(answer, citationsJson) {
+            // Parse citations
+            let citations = [];
+            if (citationsJson) {
+                try {
+                    citations = JSON.parse(decodeURIComponent(citationsJson));
+                } catch (e) {
+                    console.error('Failed to parse citations:', e);
+                }
+            }
+
+            // Create result display modal or section
+            const resultHtml = `
+                <div class="glass-card p-4 mb-4" id="queryResultDisplay">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5><i class="bi bi-lightbulb me-2"></i>Query Result</h5>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('queryResultDisplay').remove()">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-success mb-2">Answer:</h6>
+                        <p class="mb-0">${formatAnswerWithCitations(answer)}</p>
+                    </div>
+                    ${citations.length > 0 ? `
+                        <div>
+                            <h6 class="text-primary mb-2">Citations:</h6>
+                            <div class="citations-list">
+                                ${citations.map(c => `
+                                    <div class="citation-item-small mb-2">
+                                        <span class="badge bg-primary">${c.number}</span>
+                                        <span class="text-muted">${c.source} (Page ${c.page})</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Insert result at the top of main content
+            const mainContent = document.querySelector('.dashboard-main');
+            const header = mainContent.querySelector('.dashboard-header');
+            header.insertAdjacentHTML('afterend', resultHtml);
+        }
+
+        function formatAnswerWithCitations(answer) {
+            // Replace [1][2][3] with styled citation markers
+            return answer.replace(/\[(\d+)\]/g, '<span class="citation-marker">[$1]</span>');
+        }
+
+        function showNotification(type, message) {
+            const alertClass = type === 'error' ? 'alert-danger' : 
+                              type === 'warning' ? 'alert-warning' : 'alert-info';
+            
+            const alertHtml = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+
+            const mainContent = document.querySelector('.dashboard-main');
+            const header = mainContent.querySelector('.dashboard-header');
+            header.insertAdjacentHTML('afterend', alertHtml);
+        }
+    })();
+</script>
+
+<style>
+    .citation-marker {
+        color: var(--primary-color);
+        font-weight: 600;
+        padding: 0 2px;
+    }
+
+    .citation-item-small {
+        padding: 0.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--radius-sm);
+    }
+
+    .citations-list {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+</style>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Common JS -->
+<script src="/assets/js/navigation.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/loader.js"></script>
+<script src="/assets/js/no-data-fallback.js"></script>
+<script src="/assets/js/session-handler.js"></script>
+
+</body>
+</html>

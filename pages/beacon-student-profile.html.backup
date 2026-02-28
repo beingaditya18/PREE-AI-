@@ -1,0 +1,793 @@
+<!-- Beacon Student Profile -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#teacher-dashboard" data-navigate="teacher-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#beacon-dashboard" data-navigate="beacon-dashboard">
+                    <i class="bi bi-radar me-2"></i> Beacon
+                </a>
+                <a class="nav-link" href="#beacon-risk-analytics" data-navigate="beacon-risk-analytics">
+                    <i class="bi bi-graph-up-arrow me-2"></i> Risk Analytics
+                </a>
+                <a class="nav-link" href="#beacon-intervention-queue" data-navigate="beacon-intervention-queue">
+                    <i class="bi bi-list-check me-2"></i> Intervention Queue
+                </a>
+                <a class="nav-link active" href="#beacon-student-profile" data-navigate="beacon-student-profile">
+                    <i class="bi bi-person me-2"></i> Student Profile
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main beacon-dark-theme">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <button class="btn btn-link text-white me-3" onclick="history.back()">
+                    <i class="bi bi-arrow-left" style="font-size: 1.25rem;"></i>
+                </button>
+                <div>
+                    <h4 class="mb-0" id="studentName">Student Profile</h4>
+                    <p class="mb-0 text-muted" style="font-size: 0.9rem;">Detailed risk analysis and intervention history</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-primary btn-sm" id="exportProfileBtn">
+                    <i class="bi bi-download me-1"></i> Export
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Teacher</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Student Overview Card -->
+        <div class="glass-card p-4 mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <img id="studentAvatar" 
+                         src="https://ui-avatars.com/api/?name=Student" 
+                         class="rounded-circle mb-2" 
+                         width="100" 
+                         height="100" 
+                         alt="Student">
+                    <h6 id="studentNameDisplay" class="mb-0">Student Name</h6>
+                    <p class="text-muted mb-0" style="font-size: 0.85rem;" id="studentGrade">Grade 10</p>
+                </div>
+                <div class="col-md-10">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="profile-metric">
+                                <span class="profile-metric-label">Risk Level</span>
+                                <div id="profileRiskBadge" class="risk-badge risk-medium mt-2">
+                                    Medium <span class="confidence-score">(85%)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="profile-metric">
+                                <span class="profile-metric-label">Attendance</span>
+                                <h4 class="mb-0 mt-2" id="profileAttendance">85%</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="profile-metric">
+                                <span class="profile-metric-label">Mastery Score</span>
+                                <h4 class="mb-0 mt-2" id="profileMastery">72%</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="profile-metric">
+                                <span class="profile-metric-label">Assignments</span>
+                                <h4 class="mb-0 mt-2" id="profileAssignments">18/22</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Drivers -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">
+                <i class="bi bi-speedometer me-2"></i> Risk Drivers
+            </h5>
+            <div id="riskDrivers" class="risk-drivers-container">
+                <!-- Risk drivers will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Trend Graphs -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-12">
+                <div class="glass-card p-4">
+                    <h5 class="mb-4">
+                        <i class="bi bi-graph-up me-2"></i> Weekly Risk Score Trend
+                    </h5>
+                    <div style="height: 250px;">
+                        <canvas id="weeklyRiskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="glass-card p-4">
+                    <h5 class="mb-4">
+                        <i class="bi bi-calendar-check me-2"></i> Attendance Trend
+                    </h5>
+                    <div style="height: 200px;">
+                        <canvas id="attendanceTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="glass-card p-4">
+                    <h5 class="mb-4">
+                        <i class="bi bi-trophy me-2"></i> Mastery Progress
+                    </h5>
+                    <div style="height: 200px;">
+                        <canvas id="masteryProgressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Alert System -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-3">
+                <i class="bi bi-envelope me-2"></i> Parent Alert System
+            </h5>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               id="parentConsentToggle">
+                        <label class="form-check-label" for="parentConsentToggle">
+                            Parent consent enabled for risk alerts
+                        </label>
+                    </div>
+                    <div id="alertPreview" class="alert alert-info mt-3" style="display: none;">
+                        <strong>Alert Preview:</strong>
+                        <p class="mb-0 mt-2" id="alertPreviewText"></p>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-primary" id="sendParentAlertBtn" disabled>
+                        <i class="bi bi-send me-2"></i> Send Parent Alert
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Counselor Escalation -->
+        <div class="glass-card p-4 mb-4" id="escalationSection" style="display: none;">
+            <h5 class="mb-3">
+                <i class="bi bi-arrow-up-circle me-2"></i> Counselor Escalation
+            </h5>
+            <p class="text-muted mb-3">This student's risk level qualifies for counselor intervention.</p>
+            <button class="btn btn-warning" id="escalateToCounselorBtn">
+                <i class="bi bi-arrow-up-circle me-2"></i> Send to Counselor
+            </button>
+        </div>
+
+        <!-- Intervention Plans -->
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">
+                    <i class="bi bi-clipboard-check me-2"></i> Intervention Plans
+                </h5>
+                <button class="btn btn-primary btn-sm" id="createInterventionBtn">
+                    <i class="bi bi-plus-circle me-1"></i> Create Plan
+                </button>
+            </div>
+            <div id="interventionPlans" class="intervention-plans-list">
+                <!-- Intervention plans will be rendered here -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .beacon-dark-theme {
+        background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(31, 41, 55, 0.95) 100%);
+    }
+    
+    .profile-metric {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .profile-metric-label {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    .risk-drivers-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .risk-driver-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .risk-driver-label {
+        min-width: 200px;
+        font-size: 0.9rem;
+        color: var(--text-primary);
+    }
+    
+    .risk-driver-bar-container {
+        flex: 1;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .risk-driver-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        transition: width var(--transition-normal);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 0.5rem;
+    }
+    
+    .risk-driver-percentage {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: white;
+    }
+    
+    .intervention-plans-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .intervention-plan-item {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+    }
+    
+    .intervention-plan-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 0.75rem;
+    }
+    
+    .intervention-plan-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+    
+    .intervention-plan-meta {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+    
+    .intervention-plan-body {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--glass-border);
+    }
+    
+    .intervention-plan-notes {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+    }
+    
+    .intervention-plan-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="../assets/js/beacon.js"></script>
+
+<!-- Load Beacon student report data from backend -->
+<script>
+    // Get student ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const studentId = urlParams.get('id') || urlParams.get('student_id') || '1';
+    
+    // Dynamically load the report.js script with the student ID
+    const reportScript = document.createElement('script');
+    reportScript.src = `/api/beacon/student/${studentId}/report.js`;
+    reportScript.onerror = function() {
+        console.error('Failed to load Beacon student report data');
+    };
+    document.head.appendChild(reportScript);
+</script>
+
+<script>
+    // Initialize Student Profile
+    (function() {
+        // Setup sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+        
+        // Get student ID from URL or use default
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('id') || urlParams.get('student_id') || '1';
+        
+        // Initialize components
+        let trendVisualizer;
+        let interventionBuilder;
+        let parentAlertSystem;
+        let studentData;
+        
+        // Load student profile data
+        async function loadStudentProfile() {
+            try {
+                // Check if report data is loaded from backend
+                if (typeof window.__BEACON_STUDENT_REPORT === 'undefined') {
+                    console.error('Beacon student report data not loaded');
+                    return;
+                }
+                
+                const reportData = window.__BEACON_STUDENT_REPORT;
+                
+                // Check for error in report data
+                if (reportData.error) {
+                    console.error('Error loading report:', reportData.error);
+                    return;
+                }
+                
+                // Create student data object from report
+                studentData = {
+                    studentId: studentId,
+                    studentName: `Student ${studentId}`,
+                    grade: 10,
+                    riskScore: {
+                        level: reportData.risk_level.charAt(0).toUpperCase() + reportData.risk_level.slice(1),
+                        score: reportData.risk_score,
+                        confidence: reportData.risk_score / 100
+                    },
+                    attendance: 85,
+                    mastery: 72,
+                    assignments: {
+                        completed: 18,
+                        total: 22
+                    },
+                    drivers: {}
+                };
+                
+                // Convert SHAP values to drivers format
+                if (reportData.shap_values && reportData.shap_values.length > 0) {
+                    reportData.shap_values.forEach(shap => {
+                        // Convert feature names to camelCase driver keys
+                        const driverKey = shap.feature.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
+                        // Use absolute importance as percentage (scale to 0-100)
+                        const percentage = Math.min(100, Math.abs(shap.importance) * 100);
+                        studentData.drivers[driverKey] = Math.round(percentage);
+                    });
+                }
+                
+                // Update profile header
+                document.getElementById('studentName').textContent = studentData.studentName;
+                document.getElementById('studentNameDisplay').textContent = studentData.studentName;
+                document.getElementById('studentAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(studentData.studentName)}`;
+                document.getElementById('studentGrade').textContent = `Grade ${studentData.grade || '10'}`;
+                
+                // Update metrics
+                const riskBadge = document.getElementById('profileRiskBadge');
+                const riskColorClass = getRiskColorClass(studentData.riskScore.level);
+                riskBadge.className = `risk-badge ${riskColorClass} mt-2`;
+                riskBadge.innerHTML = `${studentData.riskScore.level} <span class="confidence-score">(${Math.round(studentData.riskScore.score)})</span>`;
+                
+                document.getElementById('profileAttendance').textContent = `${studentData.attendance || 85}%`;
+                document.getElementById('profileMastery').textContent = `${studentData.mastery || 72}%`;
+                document.getElementById('profileAssignments').textContent = studentData.assignments 
+                    ? `${studentData.assignments.completed}/${studentData.assignments.total}`
+                    : '18/22';
+                
+                // Render risk drivers (SHAP values)
+                renderRiskDrivers(reportData.shap_values, reportData.recommendations);
+                
+                // Load and render trend graphs
+                await loadTrendGraphs(reportData.trend_data);
+                
+                // Initialize parent alert system
+                initializeParentAlertSystem();
+                
+                // Show escalation section for High/Critical risk
+                if (studentData.riskScore.level === 'High' || studentData.riskScore.level === 'Critical') {
+                    document.getElementById('escalationSection').style.display = 'block';
+                }
+                
+                // Load intervention plans (use recommendations as basis)
+                await loadInterventionPlans(reportData.recommendations);
+                
+            } catch (error) {
+                console.error('Error loading student profile:', error);
+            }
+        }
+        
+        // Helper function to get risk color class
+        function getRiskColorClass(level) {
+            const levelLower = level.toLowerCase();
+            if (levelLower === 'low') return 'risk-low';
+            if (levelLower === 'medium') return 'risk-medium';
+            if (levelLower === 'high') return 'risk-high';
+            return 'risk-medium';
+        }
+        
+        // Render risk drivers (SHAP values)
+        function renderRiskDrivers(shapValues, recommendations) {
+            const container = document.getElementById('riskDrivers');
+            
+            if (!shapValues || shapValues.length === 0) {
+                container.innerHTML = '<p class="text-muted">No risk drivers available</p>';
+                return;
+            }
+            
+            // Create driver items from SHAP values
+            const driverHTML = shapValues.map((shap, index) => {
+                // Format feature name for display
+                const featureName = shap.feature
+                    .replace(/_/g, ' ')
+                    .replace(/\b\w/g, l => l.toUpperCase());
+                
+                // Calculate percentage (scale importance to 0-100)
+                const percentage = Math.min(100, Math.abs(shap.importance) * 100);
+                
+                // Get recommendation for this feature if available
+                const recommendation = recommendations && recommendations[index] 
+                    ? `<div class="text-muted mt-1" style="font-size: 0.85rem;">${recommendations[index]}</div>`
+                    : '';
+                
+                return `
+                    <div class="risk-driver-item">
+                        <div class="risk-driver-label">
+                            ${featureName}
+                            <div class="text-muted" style="font-size: 0.75rem;">Value: ${shap.value}</div>
+                        </div>
+                        <div class="risk-driver-bar-container">
+                            <div class="risk-driver-bar" style="width: ${percentage}%;">
+                                <span class="risk-driver-percentage">${Math.round(percentage)}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    ${recommendation}
+                `;
+            }).join('');
+            
+            container.innerHTML = driverHTML;
+        }
+        
+        // Load and render trend graphs
+        async function loadTrendGraphs(trendData) {
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js not loaded');
+                return;
+            }
+            
+            if (!trendData || trendData.length === 0) {
+                console.warn('No trend data available');
+                return;
+            }
+            
+            // Extract dates and scores from trend data
+            const dates = trendData.map(item => item.date);
+            const scores = trendData.map(item => item.risk_score);
+            
+            // Render weekly risk graph
+            const weeklyRiskCanvas = document.getElementById('weeklyRiskChart');
+            if (weeklyRiskCanvas) {
+                renderWeeklyRiskGraph(weeklyRiskCanvas, dates, scores);
+            }
+            
+            // Render attendance chart (placeholder data for now)
+            const attendanceCanvas = document.getElementById('attendanceTrendChart');
+            if (attendanceCanvas) {
+                renderAttendanceChart(attendanceCanvas, dates);
+            }
+            
+            // Render mastery chart (placeholder data for now)
+            const masteryCanvas = document.getElementById('masteryProgressChart');
+            if (masteryCanvas) {
+                renderMasteryChart(masteryCanvas, dates);
+            }
+        }
+        
+        // Render weekly risk score graph
+        function renderWeeklyRiskGraph(canvas, dates, scores) {
+            new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Risk Score',
+                        data: scores,
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: '#fff'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#fff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#fff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Render attendance chart
+        function renderAttendanceChart(canvas, dates) {
+            // Generate sample attendance data
+            const attendanceData = dates.map(() => Math.floor(Math.random() * 20) + 80);
+            
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Attendance %',
+                        data: attendanceData,
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        borderColor: 'rgb(54, 162, 235)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: '#fff'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#fff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#fff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Render mastery chart
+        function renderMasteryChart(canvas, dates) {
+            // Generate sample mastery data
+            const masteryData = dates.map(() => Math.floor(Math.random() * 30) + 60);
+            
+            new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Mastery Score',
+                        data: masteryData,
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: '#fff'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#fff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#fff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Initialize parent alert system
+        function initializeParentAlertSystem() {
+            // Parent consent toggle handler
+            document.getElementById('parentConsentToggle').addEventListener('change', (e) => {
+                const alertPreview = document.getElementById('alertPreview');
+                const sendBtn = document.getElementById('sendParentAlertBtn');
+                
+                if (e.target.checked) {
+                    showAlertPreview();
+                    alertPreview.style.display = 'block';
+                    sendBtn.disabled = false;
+                } else {
+                    alertPreview.style.display = 'none';
+                    sendBtn.disabled = true;
+                }
+            });
+            
+            // Send alert button handler
+            document.getElementById('sendParentAlertBtn').addEventListener('click', () => {
+                alert('Parent alert sent successfully');
+                document.getElementById('sendParentAlertBtn').disabled = true;
+            });
+        }
+        
+        // Show alert preview
+        function showAlertPreview() {
+            if (!studentData) return;
+            
+            const preview = `Dear Parent, we wanted to inform you about ${studentData.studentName}'s academic progress. ` +
+                `Current risk level: ${studentData.riskScore.level}. ` +
+                `We recommend scheduling a meeting to discuss support strategies.`;
+            
+            document.getElementById('alertPreviewText').textContent = preview;
+        }
+        
+        // Load intervention plans (based on recommendations)
+        async function loadInterventionPlans(recommendations) {
+            const container = document.getElementById('interventionPlans');
+            
+            if (!recommendations || recommendations.length === 0) {
+                container.innerHTML = '<p class="text-muted">No intervention recommendations available</p>';
+                return;
+            }
+            
+            // Create intervention plan items from recommendations
+            const plansHTML = recommendations.map((recommendation, index) => `
+                <div class="intervention-plan-item">
+                    <div class="intervention-plan-header">
+                        <div>
+                            <div class="intervention-plan-title">Recommendation ${index + 1}</div>
+                            <div class="intervention-plan-meta">
+                                <span class="badge bg-primary">Active</span>
+                                <span class="ms-2 text-muted">Generated today</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="intervention-plan-body">
+                        <div class="intervention-plan-notes">${recommendation}</div>
+                        <div class="intervention-plan-actions">
+                            <button class="btn btn-sm btn-outline-primary">Mark as Complete</button>
+                            <button class="btn btn-sm btn-outline-secondary">Add Note</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = plansHTML;
+        }
+        
+        // Create intervention button handler
+        document.getElementById('createInterventionBtn').addEventListener('click', () => {
+            // This would open a modal for creating intervention plan
+            // For now, just show a placeholder
+            if (typeof showToast !== 'undefined') {
+                showToast('Intervention plan creation modal would open here', 'info');
+            } else {
+                alert('Intervention plan creation modal would open here');
+            }
+        });
+        
+        // Escalate to counselor button handler
+        const escalateBtn = document.getElementById('escalateToCounselorBtn');
+        if (escalateBtn) {
+            escalateBtn.addEventListener('click', () => {
+                alert('Student escalated to counselor successfully');
+                escalateBtn.disabled = true;
+                escalateBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i> Escalated';
+            });
+        }
+        
+        // Initialize profile when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadStudentProfile);
+        } else {
+            loadStudentProfile();
+        }
+    })();
+</script>

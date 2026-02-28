@@ -1,0 +1,170 @@
+<!-- Beacon Risk Analytics -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#teacher-dashboard" data-navigate="teacher-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#beacon-dashboard" data-navigate="beacon-dashboard">
+                    <i class="bi bi-radar me-2"></i> Beacon
+                </a>
+                <a class="nav-link active" href="#beacon-risk-analytics" data-navigate="beacon-risk-analytics">
+                    <i class="bi bi-graph-up-arrow me-2"></i> Risk Analytics
+                </a>
+                <a class="nav-link" href="#beacon-intervention-queue" data-navigate="beacon-intervention-queue">
+                    <i class="bi bi-list-check me-2"></i> Intervention Queue
+                </a>
+                <a class="nav-link" href="#assignment-management" data-navigate="assignment-management">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#class-analytics" data-navigate="class-analytics">
+                    <i class="bi bi-graph-up me-2"></i> Analytics
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main beacon-dark-theme">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div>
+                    <h4 class="mb-0">Risk Analytics</h4>
+                    <p class="mb-0 text-muted" style="font-size: 0.9rem;">Detailed risk trends and patterns</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download me-1"></i> Export Report
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Teacher</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Critical Risk</h6>
+                    <h3 class="mb-0" id="criticalCount">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon warning">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">High Risk</h6>
+                    <h3 class="mb-0" id="highCount">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon primary">
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Medium Risk</h6>
+                    <h3 class="mb-0" id="mediumCount">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Low Risk</h6>
+                    <h3 class="mb-0" id="lowCount">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Class-Wide Risk Trend -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">
+                <i class="bi bi-graph-up me-2"></i> Class-Wide Risk Trend (12 Weeks)
+            </h5>
+            <div style="height: 300px;">
+                <canvas id="classRiskTrendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Risk Driver Analysis -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">
+                <i class="bi bi-pie-chart me-2"></i> Top Risk Drivers
+            </h5>
+            <div style="height: 300px;">
+                <canvas id="riskDriversChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Attendance vs Performance Correlation -->
+        <div class="glass-card p-4">
+            <h5 class="mb-4">
+                <i class="bi bi-scatter-chart me-2"></i> Attendance vs Performance Correlation
+            </h5>
+            <div style="height: 300px;">
+                <canvas id="attendancePerformanceChart"></canvas>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .beacon-dark-theme {
+        background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(31, 41, 55, 0.95) 100%);
+    }
+</style>
+
+<script src="../assets/js/beacon.js"></script>
+<script>
+    // Initialize Risk Analytics
+    (function() {
+        // Setup sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+        
+        // Initialize charts when Beacon module is available
+        if (typeof Beacon !== 'undefined') {
+            console.log('Beacon Risk Analytics loaded');
+        }
+    })();
+</script>

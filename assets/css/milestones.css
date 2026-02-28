@@ -1,0 +1,369 @@
+/* Milestone Notification Display Styles */
+
+/* Milestone Feed */
+.milestone-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Milestone Card */
+.milestone-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.milestone-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.milestone-card.success::before {
+    background: var(--success-color);
+}
+
+.milestone-card.primary::before {
+    background: var(--primary-color);
+}
+
+.milestone-card.warning::before {
+    background: var(--warning-color);
+}
+
+.milestone-card.info::before {
+    background: var(--info-color);
+}
+
+.milestone-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.milestone-card:hover::before {
+    width: 8px;
+}
+
+/* Milestone Card Icon */
+.milestone-card-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.milestone-card.success .milestone-card-icon {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: rgba(76, 175, 80, 0.4);
+    color: var(--success-color);
+}
+
+.milestone-card.primary .milestone-card-icon {
+    background: rgba(33, 150, 243, 0.2);
+    border-color: rgba(33, 150, 243, 0.4);
+    color: var(--primary-color);
+}
+
+.milestone-card.warning .milestone-card-icon {
+    background: rgba(255, 152, 0, 0.2);
+    border-color: rgba(255, 152, 0, 0.4);
+    color: var(--warning-color);
+}
+
+.milestone-card.info .milestone-card-icon {
+    background: rgba(0, 188, 212, 0.2);
+    border-color: rgba(0, 188, 212, 0.4);
+    color: var(--info-color);
+}
+
+/* Milestone Card Content */
+.milestone-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.milestone-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.milestone-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+    color: #ffffff;
+}
+
+.milestone-card-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.badge-mastery {
+    background: rgba(76, 175, 80, 0.2);
+    color: var(--success-color);
+    border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.badge-streak {
+    background: rgba(255, 152, 0, 0.2);
+    color: var(--warning-color);
+    border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+.badge-achievement {
+    background: rgba(33, 150, 243, 0.2);
+    color: var(--primary-color);
+    border: 1px solid rgba(33, 150, 243, 0.4);
+}
+
+.milestone-card-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.milestone-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.milestone-card-subject,
+.milestone-card-date {
+    display: flex;
+    align-items: center;
+}
+
+/* Milestone Card Action Button */
+.milestone-card-action {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.milestone-card-action:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Celebration Animation */
+.celebration-animation {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.celebration-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.celebration-icon.success {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: var(--success-color);
+    color: var(--success-color);
+}
+
+.celebration-icon.primary {
+    background: rgba(33, 150, 243, 0.2);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.celebration-icon.warning {
+    background: rgba(255, 152, 0, 0.2);
+    border-color: var(--warning-color);
+    color: var(--warning-color);
+}
+
+.celebration-icon.info {
+    background: rgba(0, 188, 212, 0.2);
+    border-color: var(--info-color);
+    color: var(--info-color);
+}
+
+.celebration-icon.celebrating {
+    animation: celebrate 1s ease-in-out;
+}
+
+@keyframes celebrate {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.2) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(10deg);
+    }
+    75% {
+        transform: scale(1.2) rotate(-5deg);
+    }
+}
+
+/* Confetti Container */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    opacity: 0;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        top: -10px;
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 200px;
+        opacity: 0;
+        transform: translateX(calc(var(--random-x, 0) * 100px)) rotate(720deg);
+    }
+}
+
+/* Milestone Detail Info */
+.milestone-detail-info {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9375rem;
+}
+
+/* Share Achievement */
+.share-achievement h6 {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.share-achievement .btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .milestone-card {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .milestone-card-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .milestone-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .milestone-card-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .milestone-card-action {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+    
+    .celebration-icon {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+    }
+}
+
+/* Sort buttons active state */
+.btn-glass.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}

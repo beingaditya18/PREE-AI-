@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Hybrid Doubt Engine</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doubt-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-ask {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-ask:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .answer-card {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .answer-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .answer-text {
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .confidence-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .confidence-high {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .confidence-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .confidence-low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .escalation-notice {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning-color);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .history-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .doubt-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .doubt-item:hover {
+            border-left-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .doubt-item.escalated {
+            border-left-color: var(--warning-color);
+        }
+        
+        .doubt-question {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doubt-answer {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doubt-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 0.75rem;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .stats-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-question-circle-fill"></i> Hybrid Doubt Engine</h1>
+            <p class="subtitle">Ask your doubts and get instant AI responses or teacher assistance</p>
+        </div>
+        
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+        
+        <!-- Ask Doubt Form -->
+        <div class="doubt-card">
+            <h3 class="mb-4"><i class="bi bi-chat-dots-fill"></i> Ask Your Doubt</h3>
+            
+            <form action="/api/pree/doubt/ask" method="POST">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="student_id" class="form-label">Student ID</label>
+                        <input type="number" class="form-control" id="student_id" name="student_id" required>
+                    </div>
+                    
+                    <div class="col-md-12 mb-3">
+                        <label for="doubt_text" class="form-label">Your Doubt</label>
+                        <textarea class="form-control" id="doubt_text" name="doubt_text" rows="5" 
+                                  placeholder="Type your question or doubt here..." required></textarea>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-ask">
+                        <i class="bi bi-send-fill"></i> Ask Doubt
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Answer Display -->
+            <div id="answerSection" style="display: none;">
+                <div class="answer-card">
+                    <div class="answer-header">
+                        <i class="bi bi-robot"></i>
+                        <span>AI Response</span>
+                        <span id="confidenceBadge" class="confidence-badge"></span>
+                    </div>
+                    <div class="answer-text" id="answerText"></div>
+                </div>
+                
+                <div id="escalationNotice" class="escalation-notice" style="display: none;">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <strong>Teacher Escalation:</strong> This doubt has been forwarded to your teacher for additional assistance due to low AI confidence.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Doubt History -->
+        <div class="history-card">
+            <h3 class="mb-4"><i class="bi bi-clock-history"></i> Your Doubt History</h3>
+            
+            <!-- Statistics -->
+            <div class="stats-row" id="statsRow" style="display: none;">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalDoubts">0</div>
+                    <div class="stat-label">Total Doubts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="escalatedCount">0</div>
+                    <div class="stat-label">Escalated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="resolvedCount">0</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+            </div>
+            
+            <div id="historyContainer">
+                <p class="text-muted text-center">Enter your Student ID and ask a doubt to see your history</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        // Check for URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const message = urlParams.get('message');
+        const answer = urlParams.get('answer');
+        const escalated = urlParams.get('escalated');
+        const confidence = urlParams.get('confidence');
+        
+        // Display alert messages
+        if (status === 'error' && message) {
+            showAlert(decodeURIComponent(message), 'danger');
+        } else if (status === 'success' && answer) {
+            displayAnswer(decodeURIComponent(answer), escalated === 'true', parseFloat(confidence));
+            showAlert('Your doubt has been answered!', 'success');
+        }
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alert);
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+        
+        function displayAnswer(answerText, isEscalated, confidenceScore) {
+            const answerSection = document.getElementById('answerSection');
+            const answerTextEl = document.getElementById('answerText');
+            const confidenceBadge = document.getElementById('confidenceBadge');
+            const escalationNotice = document.getElementById('escalationNotice');
+            
+            answerTextEl.textContent = answerText;
+            answerSection.style.display = 'block';
+            
+            // Set confidence badge
+            if (confidenceScore >= 0.7) {
+                confidenceBadge.className = 'confidence-badge confidence-high';
+                confidenceBadge.textContent = `High Confidence (${(confidenceScore * 100).toFixed(0)}%)`;
+            } else if (confidenceScore >= 0.5) {
+                confidenceBadge.className = 'confidence-badge confidence-medium';
+                confidenceBadge.textContent = `Medium Confidence (${(confidenceScore * 100).toFixed(0)}%)`;
+            } else {
+                confidenceBadge.className = 'confidence-badge confidence-low';
+                confidenceBadge.textContent = `Low Confidence (${(confidenceScore * 100).toFixed(0)}%)`;
+            }
+            
+            // Show escalation notice if applicable
+            if (isEscalated) {
+                escalationNotice.style.display = 'block';
+            }
+        }
+        
+        // Load doubt history when student ID is entered
+        document.getElementById('student_id').addEventListener('change', function() {
+            const studentId = this.value;
+            if (studentId) {
+                loadDoubtHistory(studentId);
+            }
+        });
+        
+        function loadDoubtHistory(studentId) {
+            // Load doubt history script
+            const script = document.createElement('script');
+            script.src = `/api/pree/doubts/${studentId}.js`;
+            script.onload = function() {
+                if (window.__STUDENT_DOUBTS_DATA) {
+                    if (window.__STUDENT_DOUBTS_DATA.error) {
+                        console.error('Error loading doubt history:', window.__STUDENT_DOUBTS_DATA.error);
+                    } else {
+                        displayDoubtHistory(window.__STUDENT_DOUBTS_DATA);
+                    }
+                }
+            };
+            script.onerror = function() {
+                console.error('Failed to load doubt history');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayDoubtHistory(data) {
+            const historyContainer = document.getElementById('historyContainer');
+            const statsRow = document.getElementById('statsRow');
+            
+            // Update statistics
+            document.getElementById('totalDoubts').textContent = data.total_doubts;
+            document.getElementById('escalatedCount').textContent = data.escalated_count;
+            document.getElementById('resolvedCount').textContent = data.resolved_count;
+            statsRow.style.display = 'flex';
+            
+            // Display doubts
+            if (data.doubts && data.doubts.length > 0) {
+                historyContainer.innerHTML = '';
+                
+                data.doubts.forEach(doubt => {
+                    const doubtItem = document.createElement('div');
+                    doubtItem.className = `doubt-item ${doubt.escalated ? 'escalated' : ''}`;
+                    
+                    let escalationInfo = '';
+                    if (doubt.escalated && doubt.escalation) {
+                        const status = doubt.escalation.status;
+                        const statusBadge = status === 'resolved' 
+                            ? '<span class="badge bg-success">Resolved</span>'
+                            : '<span class="badge bg-warning">Pending</span>';
+                        
+                        escalationInfo = `
+                            <div class="mt-2">
+                                <small><i class="bi bi-person-fill"></i> Teacher Escalation: ${statusBadge}</small>
+                                ${doubt.escalation.teacher_response ? `<div class="mt-1"><small><strong>Teacher:</strong> ${doubt.escalation.teacher_response}</small></div>` : ''}
+                            </div>
+                        `;
+                    }
+                    
+                    doubtItem.innerHTML = `
+                        <div class="doubt-question">
+                            <i class="bi bi-question-circle"></i> ${doubt.doubt_text}
+                        </div>
+                        <div class="doubt-answer">
+                            <i class="bi bi-robot"></i> ${doubt.ai_answer}
+                        </div>
+                        ${escalationInfo}
+                        <div class="doubt-meta">
+                            <span><i class="bi bi-calendar"></i> ${doubt.timestamp}</span>
+                            <span>Confidence: ${(doubt.confidence_score * 100).toFixed(0)}%</span>
+                        </div>
+                    `;
+                    
+                    historyContainer.appendChild(doubtItem);
+                });
+            } else {
+                historyContainer.innerHTML = '<p class="text-muted text-center">No doubts asked yet</p>';
+            }
+        }
+    </script>
+</body>
+</html>

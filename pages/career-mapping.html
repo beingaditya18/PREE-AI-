@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Career Mapping</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #3b82f6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .input-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-analyze {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .career-card {
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e5e7eb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .career-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .career-card.high-match {
+            border-left-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, #ffffff 100%);
+        }
+        
+        .career-card.medium-match {
+            border-left-color: var(--info-color);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, #ffffff 100%);
+        }
+        
+        .career-card.low-match {
+            border-left-color: var(--warning-color);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, #ffffff 100%);
+        }
+        
+        .career-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .career-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.2rem;
+        }
+        
+        .match-badge {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .match-badge.high {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .match-badge.medium {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .match-badge.low {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .career-details {
+            margin-top: 0.75rem;
+        }
+        
+        .career-detail-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .career-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .skill-tag {
+            display: inline-block;
+            background: #f3f4f6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            margin: 0.25rem;
+            font-size: 0.75rem;
+            color: #374151;
+        }
+        
+        .progress-bar-custom {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-fill.high {
+            background: linear-gradient(90deg, var(--success-color), #34d399);
+        }
+        
+        .progress-fill.medium {
+            background: linear-gradient(90deg, var(--info-color), #60a5fa);
+        }
+        
+        .progress-fill.low {
+            background: linear-gradient(90deg, var(--warning-color), #fbbf24);
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .skill-gap-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-gap-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .priority-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .priority-badge.high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .priority-badge.medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .priority-badge.low {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .pathway-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pathway-title {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .pathway-step {
+            position: relative;
+            padding-left: 2rem;
+            padding-bottom: 1.5rem;
+            border-left: 2px solid #e5e7eb;
+        }
+        
+        .pathway-step:last-child {
+            border-left: none;
+            padding-bottom: 0;
+        }
+        
+        .pathway-step::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+        }
+        
+        .step-stage {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-top: 0.25rem;
+        }
+        
+        .step-duration {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .step-description {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .salary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .salary-career {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .salary-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .salary-level {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .salary-level-name {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .salary-amount {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .recommendation-card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .recommendation-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .recommendation-list li i {
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-compass-fill"></i> Career Mapping</h1>
+            <p class="subtitle">AI-powered career guidance and pathway recommendations</p>
+        </div>
+        
+        <!-- Input Form -->
+        <div class="input-section">
+            <form id="careerMappingForm">
+                <div class="mb-3">
+                    <label for="student_id" class="form-label">Student ID</label>
+                    <input type="number" class="form-control" id="student_id" name="student_id" required>
+                    <small class="text-muted">Enter your student ID to get personalized career recommendations</small>
+                </div>
+                
+                <button type="submit" class="btn btn-analyze w-100">
+                    <i class="bi bi-graph-up-arrow"></i> Analyze Career Options
+                </button>
+            </form>
+        </div>
+        
+        <!-- Results Area -->
+        <div id="resultsArea" style="display: none;">
+            <!-- Statistics -->
+            <div class="stats-row" id="statsRow"></div>
+            
+            <!-- Recommendations -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-lightbulb-fill"></i>
+                    Key Recommendations
+                </h3>
+                <div id="recommendationsContainer"></div>
+            </div>
+            
+            <!-- Top Career Matches -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-star-fill"></i>
+                    Top Career Matches
+                </h3>
+                <div id="topCareersContainer"></div>
+            </div>
+            
+            <!-- Skills Gap Analysis -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    Skills Gap Analysis
+                </h3>
+                <div id="skillsGapContainer"></div>
+            </div>
+            
+            <!-- Career Pathways -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-signpost-fill"></i>
+                    Educational Pathways
+                </h3>
+                <div id="careerPathwaysContainer"></div>
+            </div>
+            
+            <!-- Salary Projections -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-currency-rupee"></i>
+                    Salary Projections
+                </h3>
+                <div id="salaryProjectionsContainer"></div>
+            </div>
+            
+            <!-- All Careers -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-list-ul"></i>
+                    All Career Options
+                </h3>
+                <div id="allCareersContainer"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        // Handle form submission
+        document.getElementById('careerMappingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('student_id').value;
+            
+            if (!studentId) {
+                alert('Please enter a student ID');
+                return;
+            }
+            
+            loadCareerMapping(studentId);
+        });
+        
+        // Check for student_id in URL on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('student_id');
+            
+            if (studentId) {
+                document.getElementById('student_id').value = studentId;
+                loadCareerMapping(studentId);
+            }
+        });
+        
+        function loadCareerMapping(studentId) {
+            // Load career mapping data script
+            const script = document.createElement('script');
+            script.src = `/api/pree/career-mapping/${studentId}.js`;
+            script.onload = function() {
+                if (window.__CAREER_MAPPING_DATA) {
+                    if (window.__CAREER_MAPPING_DATA.error) {
+                        alert('Error: ' + window.__CAREER_MAPPING_DATA.error);
+                    } else {
+                        displayCareerMapping(window.__CAREER_MAPPING_DATA);
+                    }
+                }
+            };
+            script.onerror = function() {
+                alert('Failed to load career mapping data');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayCareerMapping(data) {
+            document.getElementById('resultsArea').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth' });
+            
+            // Display statistics
+            displayStatistics(data.statistics);
+            
+            // Display recommendations
+            displayRecommendations(data.recommendations);
+            
+            // Display top careers
+            displayTopCareers(data.recommended_careers.slice(0, 5));
+            
+            // Display skills gap
+            displaySkillsGap(data.skills_gap);
+            
+            // Display career pathways
+            displayCareerPathways(data.career_paths);
+            
+            // Display salary projections
+            displaySalaryProjections(data.salary_projections, data.recommended_careers.slice(0, 5));
+            
+            // Display all careers
+            displayAllCareers(data.recommended_careers);
+        }
+        
+        function displayStatistics(stats) {
+            const statsRow = document.getElementById('statsRow');
+            statsRow.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.total_careers_analyzed}</div>
+                    <div class="stat-label">Careers Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.high_match_careers}</div>
+                    <div class="stat-label">High Match Careers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.skills_gap_count}</div>
+                    <div class="stat-label">Skills to Develop</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.pathways_available}</div>
+                    <div class="stat-label">Pathways Available</div>
+                </div>
+            `;
+        }
+        
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendationsContainer');
+            
+            const html = `
+                <div class="recommendation-card">
+                    <ul class="recommendation-list">
+                        ${recommendations.map(rec => `
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>${rec}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        function displayTopCareers(careers) {
+            const container = document.getElementById('topCareersContainer');
+            container.innerHTML = careers.map(career => createCareerCard(career, true)).join('');
+        }
+        
+        function displayAllCareers(careers) {
+            const container = document.getElementById('allCareersContainer');
+            container.innerHTML = careers.map(career => createCareerCard(career, false)).join('');
+        }
+        
+        function createCareerCard(career, showDetails) {
+            const matchScore = career.match_score;
+            let matchClass, progressClass;
+            
+            if (matchScore >= 80) {
+                matchClass = 'high';
+                progressClass = 'high';
+            } else if (matchScore >= 60) {
+                matchClass = 'medium';
+                progressClass = 'medium';
+            } else {
+                matchClass = 'low';
+                progressClass = 'low';
+            }
+            
+            return `
+                <div class="career-card ${matchClass}-match">
+                    <div class="career-header">
+                        <div class="career-name">${career.name}</div>
+                        <div class="match-badge ${matchClass}">${matchScore.toFixed(1)}%</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill ${progressClass}" style="width: ${matchScore}%"></div>
+                    </div>
+                    ${showDetails ? `
+                        <div class="career-details">
+                            <div class="career-detail-row">
+                                <div class="career-detail">
+                                    <i class="bi bi-tag-fill"></i>
+                                    <span>${career.category}</span>
+                                </div>
+                                <div class="career-detail">
+                                    <i class="bi bi-graph-up"></i>
+                                    <span>${career.growth_potential} Growth</span>
+                                </div>
+                                <div class="career-detail">
+                                    <i class="bi bi-briefcase-fill"></i>
+                                    <span>${career.job_availability} Jobs</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 0.75rem;">
+                                <strong style="font-size: 0.875rem; color: #64748b;">Required Skills:</strong><br>
+                                ${career.required_skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        
+        function displaySkillsGap(skillsGap) {
+            const container = document.getElementById('skillsGapContainer');
+            
+            if (skillsGap.skills_to_develop.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Great! You have mastered all the key skills for your top career choices.
+                    </div>
+                `;
+                return;
+            }
+            
+            const html = skillsGap.skills_to_develop.map(skill => `
+                <div class="skill-gap-card">
+                    <div class="skill-gap-header">
+                        <div class="skill-name">${skill.skill}</div>
+                        <div class="priority-badge ${skill.priority.toLowerCase()}">${skill.priority} Priority</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill ${skill.priority.toLowerCase() === 'high' ? 'low' : 'medium'}" 
+                             style="width: ${skill.current_level}%"></div>
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem; color: #64748b;">
+                        Current: ${skill.current_level}% | Target: ${skill.target_level}% | Gap: ${skill.gap}%
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem; color: #1e293b;">
+                        <i class="bi bi-lightbulb"></i> ${skill.recommended_action}
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+        
+        function displayCareerPathways(pathways) {
+            const container = document.getElementById('careerPathwaysContainer');
+            
+            const html = pathways.map(pathway => `
+                <div class="pathway-card">
+                    <div class="pathway-title">
+                        <i class="bi bi-signpost-2-fill"></i> ${pathway.career}
+                    </div>
+                    ${pathway.steps.map(step => `
+                        <div class="pathway-step">
+                            <div class="step-stage">${step.stage}</div>
+                            <div class="step-title">${step.title}</div>
+                            <div class="step-duration"><i class="bi bi-clock"></i> ${step.duration}</div>
+                            <div class="step-description">${step.description}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+        
+        function displaySalaryProjections(salaryProjections, topCareers) {
+            const container = document.getElementById('salaryProjectionsContainer');
+            
+            const html = topCareers.map(career => {
+                const salary = salaryProjections[career.name];
+                if (!salary) return '';
+                
+                return `
+                    <div class="salary-card">
+                        <div class="salary-career">${career.name}</div>
+                        <div class="salary-levels">
+                            <div class="salary-level">
+                                <div class="salary-level-name">Entry Level</div>
+                                <div class="salary-amount">₹${(salary.entry_level.average / 100000).toFixed(1)}L</div>
+                            </div>
+                            <div class="salary-level">
+                                <div class="salary-level-name">Mid Level</div>
+                                <div class="salary-amount">₹${(salary.mid_level.average / 100000).toFixed(1)}L</div>
+                            </div>
+                            <div class="salary-level">
+                                <div class="salary-level-name">Senior Level</div>
+                                <div class="salary-amount">₹${(salary.senior_level.average / 100000).toFixed(1)}L</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.875rem; opacity: 0.9;">
+                            <i class="bi bi-info-circle"></i> Time to mid-level: ${salary.time_to_mid_level}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

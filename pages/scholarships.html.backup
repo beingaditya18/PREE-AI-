@@ -1,0 +1,546 @@
+<!-- Scholarship Discovery Interface -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link" href="#submit-assignment" data-navigate="submit-assignment">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#study-planner" data-navigate="study-planner">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#safe-rooms-lobby" data-navigate="safe-rooms-lobby">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link active" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#scholarship-tracker" data-navigate="scholarship-tracker">
+                    <i class="bi bi-list-check me-2"></i> Application Tracker
+                </a>
+                <a class="nav-link" href="#scholarship-guidance" data-navigate="scholarship-guidance">
+                    <i class="bi bi-lightbulb me-2"></i> Application Guidance
+                </a>
+                <a class="nav-link" href="#scholarship-tracker" data-navigate="scholarship-tracker">
+                    <i class="bi bi-list-check me-2"></i> Application Tracker
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Scholarship Navigator</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="glass-card p-3 mb-4">
+            <div class="scholarship-search-container">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input type="text" 
+                           class="form-control bg-transparent border-0" 
+                           id="scholarshipSearch"
+                           placeholder="Search scholarships by name, category, or keyword..."
+                           autocomplete="off">
+                    <button class="btn btn-primary" id="searchBtn">
+                        <i class="bi bi-search me-2"></i>Search
+                    </button>
+                </div>
+                <div id="searchSuggestions" class="search-suggestions"></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Filter Sidebar -->
+            <div class="col-lg-3">
+                <div class="glass-card p-4 scholarship-filters">
+                    <h5 class="mb-4">
+                        <i class="bi bi-funnel me-2"></i>Filters
+                    </h5>
+
+                    <!-- Amount Filter -->
+                    <div class="filter-section mb-4">
+                        <h6 class="filter-title">Award Amount</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="0-1000" id="amount1">
+                            <label class="form-check-label" for="amount1">
+                                Under $1,000
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="1000-5000" id="amount2">
+                            <label class="form-check-label" for="amount2">
+                                $1,000 - $5,000
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="5000-10000" id="amount3">
+                            <label class="form-check-label" for="amount3">
+                                $5,000 - $10,000
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="10000+" id="amount4">
+                            <label class="form-check-label" for="amount4">
+                                Over $10,000
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Deadline Filter -->
+                    <div class="filter-section mb-4">
+                        <h6 class="filter-title">Deadline</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="7" id="deadline1">
+                            <label class="form-check-label" for="deadline1">
+                                Within 7 days
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="30" id="deadline2">
+                            <label class="form-check-label" for="deadline2">
+                                Within 30 days
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="90" id="deadline3">
+                            <label class="form-check-label" for="deadline3">
+                                Within 90 days
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="365" id="deadline4">
+                            <label class="form-check-label" for="deadline4">
+                                Within 1 year
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Filter -->
+                    <div class="filter-section mb-4">
+                        <h6 class="filter-title">Eligibility Score</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="90-100" id="eligibility1">
+                            <label class="form-check-label" for="eligibility1">
+                                Excellent Match (90-100%)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="75-89" id="eligibility2">
+                            <label class="form-check-label" for="eligibility2">
+                                Good Match (75-89%)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="60-74" id="eligibility3">
+                            <label class="form-check-label" for="eligibility3">
+                                Fair Match (60-74%)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-section mb-4">
+                        <h6 class="filter-title">Category</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="academic" id="cat1">
+                            <label class="form-check-label" for="cat1">
+                                Academic Excellence
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="stem" id="cat2">
+                            <label class="form-check-label" for="cat2">
+                                STEM
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="arts" id="cat3">
+                            <label class="form-check-label" for="cat3">
+                                Arts & Humanities
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="community" id="cat4">
+                            <label class="form-check-label" for="cat4">
+                                Community Service
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="athletics" id="cat5">
+                            <label class="form-check-label" for="cat5">
+                                Athletics
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="need-based" id="cat6">
+                            <label class="form-check-label" for="cat6">
+                                Need-Based
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filter Actions -->
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary flex-fill" id="applyFilters">
+                            Apply Filters
+                        </button>
+                        <button class="btn btn-outline-secondary" id="clearFilters">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scholarship Cards -->
+            <div class="col-lg-9">
+                <!-- Results Header -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="text-muted" id="resultsCount">Loading scholarships...</span>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="bi bi-sort-down me-2"></i>Sort By
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                            <li><a class="dropdown-item-glass" href="#" data-sort="eligibility">Eligibility Score</a></li>
+                            <li><a class="dropdown-item-glass" href="#" data-sort="amount">Award Amount</a></li>
+                            <li><a class="dropdown-item-glass" href="#" data-sort="deadline">Deadline</a></li>
+                            <li><a class="dropdown-item-glass" href="#" data-sort="name">Name</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Scholarship Cards Container -->
+                <div id="scholarshipCards">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="d-flex justify-content-center mt-4" id="pagination">
+                    <!-- Pagination will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .scholarship-search-container {
+        position: relative;
+    }
+
+    .scholarship-search-container .input-group {
+        background: rgba(30, 41, 59, 0.5);
+        border-radius: var(--radius-lg);
+        padding: 0.5rem;
+    }
+
+    .scholarship-search-container .form-control:focus {
+        box-shadow: none;
+    }
+
+    .search-suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border-radius: var(--radius-md);
+        margin-top: 0.5rem;
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+    }
+
+    .search-suggestions.show {
+        display: block;
+    }
+
+    .suggestion-item {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .suggestion-item:hover {
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    .suggestion-item:last-child {
+        border-bottom: none;
+    }
+
+    .scholarship-filters {
+        position: sticky;
+        top: 1rem;
+    }
+
+    .filter-section {
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        padding-bottom: 1rem;
+    }
+
+    .filter-section:last-child {
+        border-bottom: none;
+    }
+
+    .filter-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+    }
+
+    .form-check {
+        margin-bottom: 0.5rem;
+    }
+
+    .form-check-input {
+        background-color: rgba(30, 41, 59, 0.5);
+        border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .form-check-input:checked {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .form-check-label {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+    }
+
+    .scholarship-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all var(--transition-normal);
+        cursor: pointer;
+    }
+
+    .scholarship-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2);
+        border-color: var(--primary-color);
+    }
+
+    .scholarship-header {
+        display: flex;
+        justify-content: space-between;
+        align-items-start;
+        margin-bottom: 1rem;
+    }
+
+    .scholarship-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+
+    .scholarship-organization {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .eligibility-badge {
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-full);
+        font-weight: 600;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .eligibility-badge.excellent {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2));
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .eligibility-badge.good {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(96, 165, 250, 0.2));
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .eligibility-badge.fair {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 191, 36, 0.2));
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .scholarship-details {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .scholarship-detail-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .scholarship-detail-item i {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+    }
+
+    .scholarship-detail-label {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .scholarship-detail-value {
+        font-size: 0.875rem;
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .scholarship-description {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .scholarship-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .scholarship-tag {
+        padding: 0.25rem 0.75rem;
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: var(--radius-full);
+        font-size: 0.75rem;
+        color: var(--primary-light);
+    }
+
+    .scholarship-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .btn-save {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: #3b82f6;
+    }
+
+    .btn-save:hover {
+        background: rgba(59, 130, 246, 0.2);
+        border-color: #3b82f6;
+        color: #3b82f6;
+    }
+
+    .btn-save.saved {
+        background: rgba(16, 185, 129, 0.2);
+        border-color: rgba(16, 185, 129, 0.3);
+        color: #10b981;
+    }
+
+    .btn-apply {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+        border: none;
+        color: white;
+    }
+
+    .btn-apply:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .deadline-warning {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.5rem;
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+        color: #ef4444;
+        margin-left: 0.5rem;
+    }
+
+    @media (max-width: 991px) {
+        .scholarship-filters {
+            position: static;
+            margin-bottom: 1.5rem;
+        }
+    }
+</style>
+
+<script src="../assets/js/scholarships.js"></script>

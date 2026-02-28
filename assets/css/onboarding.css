@@ -1,0 +1,190 @@
+/* ============================================
+   PREE AI - Onboarding Styles
+   ============================================ */
+
+.onboarding-page {
+    min-height: 100vh;
+}
+
+/* Progress Indicator */
+.onboarding-progress {
+    position: relative;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.6);
+    border: 2px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    transition: all var(--transition-normal);
+    margin-bottom: var(--spacing-sm);
+}
+
+.progress-step.active .step-circle {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    transform: scale(1.1);
+}
+
+.progress-step.completed .step-circle {
+    background: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+}
+
+.step-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-align: center;
+    transition: color var(--transition-fast);
+}
+
+.progress-step.active .step-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.progress-step.completed .step-label {
+    color: var(--success-color);
+}
+
+.progress-line {
+    flex: 1;
+    height: 2px;
+    background: var(--glass-border);
+    margin: 0 1rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Onboarding Steps */
+.onboarding-step {
+    display: none;
+}
+
+.onboarding-step.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Profile Avatar Upload */
+.profile-avatar-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-avatar-upload img {
+    border: 4px solid var(--glass-border);
+    transition: all var(--transition-normal);
+}
+
+.profile-avatar-upload img:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+/* Subject Selection */
+.btn-check:checked + .btn-secondary-glass {
+    background: rgba(99, 102, 241, 0.3);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+
+/* Consent Cards */
+.glass-card-sm.border-danger {
+    border-left: 4px solid var(--danger-color);
+}
+
+/* Form Switches */
+.form-switch .form-check-input {
+    width: 3rem;
+    height: 1.5rem;
+    cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+/* Alert */
+.alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    color: var(--info-light);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+    .onboarding-progress {
+        overflow-x: auto;
+        padding-bottom: 1rem;
+    }
+
+    .onboarding-progress > div {
+        min-width: 600px;
+    }
+
+    .step-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .step-label {
+        font-size: 0.75rem;
+    }
+
+    .progress-line {
+        margin: 0 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Completion Animation */
+.stat-card-icon.success {
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Adaptive Test Generator</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .test-generator-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .test-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .test-info-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .timer {
+            background: var(--warning-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .question-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .question-number {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 0.75rem;
+        }
+        
+        .option label {
+            cursor: pointer;
+            margin: 0;
+            width: 100%;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-generate {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        
+        #testSection {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-clipboard-check"></i> Adaptive Test Generator</h1>
+            <p class="subtitle">Generate personalized tests based on your performance and difficulty level</p>
+        </div>
+        
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+        
+        <!-- Test Generator Form -->
+        <div id="generatorSection" class="test-generator-card">
+            <h3 class="mb-4"><i class="bi bi-gear-fill"></i> Generate New Test</h3>
+            
+            <form action="/api/pree/generate-test" method="POST">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="student_id" class="form-label">Student ID</label>
+                        <input type="number" class="form-control" id="student_id" name="student_id" required>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <select class="form-select" id="subject" name="subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Biology">Biology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <label for="difficulty" class="form-label">Difficulty Level</label>
+                        <select class="form-select" id="difficulty" name="difficulty" required>
+                            <option value="">Select Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-generate">
+                        <i class="bi bi-lightning-fill"></i> Generate Test
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Test Display Section -->
+        <div id="testSection" class="test-card">
+            <div class="test-header">
+                <div class="test-info">
+                    <div>
+                        <h3 id="testTitle">Adaptive Test</h3>
+                        <div class="d-flex gap-3 mt-2">
+                            <div class="test-info-item">
+                                <i class="bi bi-book"></i>
+                                <span id="testSubject">Subject</span>
+                            </div>
+                            <div class="test-info-item">
+                                <i class="bi bi-speedometer2"></i>
+                                <span id="testDifficulty">Difficulty</span>
+                            </div>
+                            <div class="test-info-item">
+                                <i class="bi bi-question-circle"></i>
+                                <span id="testQuestionCount">0 Questions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timer" id="timer">
+                        <i class="bi bi-clock"></i> <span id="timeRemaining">00:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="testForm">
+                <div id="questionsContainer"></div>
+                
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-submit">
+                        <i class="bi bi-check-circle"></i> Submit Test
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        // Check for URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const message = urlParams.get('message');
+        const testId = urlParams.get('test_id');
+        
+        // Display alert messages
+        if (status === 'error' && message) {
+            showAlert(decodeURIComponent(message), 'danger');
+        }
+        
+        // Load test data if test_id is present
+        if (testId) {
+            loadTestData(testId);
+        }
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alert);
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+        
+        function loadTestData(testId) {
+            // Load test data script
+            const script = document.createElement('script');
+            script.src = `/api/pree/test/${testId}.js`;
+            script.onload = function() {
+                if (window.__ADAPTIVE_TEST_DATA) {
+                    if (window.__ADAPTIVE_TEST_DATA.error) {
+                        showAlert(window.__ADAPTIVE_TEST_DATA.error, 'danger');
+                    } else {
+                        displayTest(window.__ADAPTIVE_TEST_DATA);
+                    }
+                }
+            };
+            script.onerror = function() {
+                showAlert('Failed to load test data', 'danger');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayTest(testData) {
+            // Hide generator, show test
+            document.getElementById('generatorSection').style.display = 'none';
+            document.getElementById('testSection').style.display = 'block';
+            
+            // Set test info
+            document.getElementById('testSubject').textContent = testData.subject;
+            document.getElementById('testDifficulty').textContent = testData.difficulty.charAt(0).toUpperCase() + testData.difficulty.slice(1);
+            document.getElementById('testQuestionCount').textContent = `${testData.questions.length} Questions`;
+            
+            // Start timer
+            startTimer(testData.time_limit);
+            
+            // Display questions
+            const questionsContainer = document.getElementById('questionsContainer');
+            questionsContainer.innerHTML = '';
+            
+            testData.questions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                let optionsHtml = '';
+                question.options.forEach(option => {
+                    optionsHtml += `
+                        <div class="option">
+                            <input type="radio" name="question_${question.question_number}" 
+                                   id="q${question.question_number}_${option.id}" 
+                                   value="${option.id}">
+                            <label for="q${question.question_number}_${option.id}">
+                                ${option.text}
+                            </label>
+                        </div>
+                    `;
+                });
+                
+                questionCard.innerHTML = `
+                    <div class="question-number">Question ${question.question_number} (${question.marks} mark${question.marks > 1 ? 's' : ''})</div>
+                    <div class="question-text">${question.question_text}</div>
+                    ${optionsHtml}
+                `;
+                
+                questionsContainer.appendChild(questionCard);
+            });
+        }
+        
+        function startTimer(minutes) {
+            let timeLeft = minutes * 60; // Convert to seconds
+            
+            const timerInterval = setInterval(() => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                
+                document.getElementById('timeRemaining').textContent = 
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showAlert('Time is up! Submitting test...', 'warning');
+                    setTimeout(() => {
+                        document.getElementById('testForm').submit();
+                    }, 2000);
+                }
+                
+                timeLeft--;
+            }, 1000);
+        }
+        
+        // Handle test submission
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect answers
+            const formData = new FormData(this);
+            const answers = {};
+            
+            for (let [key, value] of formData.entries()) {
+                answers[key] = value;
+            }
+            
+            // In a real implementation, this would submit to a backend endpoint
+            console.log('Test submitted:', answers);
+            showAlert('Test submitted successfully!', 'success');
+            
+            // Redirect back to generator after 2 seconds
+            setTimeout(() => {
+                window.location.href = '/pages/adaptive-test.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

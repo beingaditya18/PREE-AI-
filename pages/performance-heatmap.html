@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Performance Heatmap</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .heatmap-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        
+        .heatmap-table {
+            border-collapse: separate;
+            border-spacing: 4px;
+            width: 100%;
+            min-width: 800px;
+        }
+        
+        .heatmap-table th {
+            background: #f9fafb;
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.875rem;
+        }
+        
+        .heatmap-table td {
+            padding: 0;
+            text-align: center;
+        }
+        
+        .heatmap-cell {
+            padding: 1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .heatmap-cell:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        
+        .topic-label {
+            background: #f9fafb;
+            padding: 0.75rem;
+            font-weight: 600;
+            color: #1e293b;
+            text-align: left;
+            border-radius: 6px;
+        }
+        
+        .color-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .legend-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .insight-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #e5e7eb;
+        }
+        
+        .insight-card.success {
+            border-left-color: var(--success-color);
+        }
+        
+        .insight-card.warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        .insight-card.danger {
+            border-left-color: var(--danger-color);
+        }
+        
+        .insight-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .insight-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .insight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .insight-list li {
+            padding: 0.25rem 0;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .input-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-load {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-load:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .tooltip-content {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-grid-3x3-gap-fill"></i> Performance Heatmap</h1>
+            <p class="subtitle">Visualize your performance across topics and time periods</p>
+        </div>
+        
+        <!-- Student ID Input -->
+        <div class="input-section">
+            <div class="row align-items-end">
+                <div class="col-md-8">
+                    <label for="student_id" class="form-label">Student ID</label>
+                    <input type="number" class="form-control" id="student_id" placeholder="Enter your student ID">
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-load w-100" onclick="loadHeatmapData()">
+                        <i class="bi bi-bar-chart-fill"></i> Load Performance Heatmap
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Area -->
+        <div id="contentArea" style="display: none;">
+            <!-- Statistics -->
+            <div class="stats-row" id="statsRow"></div>
+            
+            <!-- Heatmap Visualization -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-grid-3x3-gap"></i>
+                    Performance Heatmap
+                </h3>
+                <div class="heatmap-container">
+                    <table class="heatmap-table" id="heatmapTable"></table>
+                </div>
+                <div class="color-legend" id="colorLegend"></div>
+            </div>
+            
+            <!-- Insights -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-lightbulb-fill"></i>
+                    Performance Insights
+                </h3>
+                <div class="insights-grid" id="insightsGrid"></div>
+            </div>
+            
+            <!-- Trend Chart -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-graph-up"></i>
+                    Performance Trends
+                </h3>
+                <div style="position: relative; height: 400px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        let trendChart = null;
+        
+        function loadHeatmapData() {
+            const studentId = document.getElementById('student_id').value;
+            
+            if (!studentId) {
+                alert('Please enter a student ID');
+                return;
+            }
+            
+            // Load performance heatmap script
+            const script = document.createElement('script');
+            script.src = `/api/pree/heatmap/${studentId}.js`;
+            script.onload = function() {
+                if (window.__PERFORMANCE_HEATMAP_DATA) {
+                    if (window.__PERFORMANCE_HEATMAP_DATA.error) {
+                        alert('Error: ' + window.__PERFORMANCE_HEATMAP_DATA.error);
+                    } else {
+                        displayHeatmapData(window.__PERFORMANCE_HEATMAP_DATA);
+                    }
+                }
+            };
+            script.onerror = function() {
+                alert('Failed to load performance heatmap data');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayHeatmapData(data) {
+            document.getElementById('contentArea').style.display = 'block';
+            
+            // Display statistics
+            displayStatistics(data.statistics);
+            
+            // Display heatmap
+            displayHeatmap(data);
+            
+            // Display color legend
+            displayColorLegend(data.color_scale);
+            
+            // Display insights
+            displayInsights(data);
+            
+            // Display trend chart
+            displayTrendChart(data);
+        }
+        
+        function displayStatistics(stats) {
+            const statsRow = document.getElementById('statsRow');
+            statsRow.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.average_performance}%</div>
+                    <div class="stat-label">Average Performance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.total_topics}</div>
+                    <div class="stat-label">Topics Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.total_weeks}</div>
+                    <div class="stat-label">Weeks Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.data_points}</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+            `;
+        }
+        
+        function getColorForScore(score, colorScale) {
+            for (const range of colorScale.ranges) {
+                if (score >= range.min && score <= range.max) {
+                    return range.color;
+                }
+            }
+            return '#94a3b8'; // Default gray
+        }
+        
+        function displayHeatmap(data) {
+            const table = document.getElementById('heatmapTable');
+            
+            // Create header row
+            let headerHtml = '<thead><tr><th>Topic</th>';
+            data.week_labels.forEach(week => {
+                headerHtml += `<th>${week}</th>`;
+            });
+            headerHtml += '</tr></thead>';
+            
+            // Create body rows
+            let bodyHtml = '<tbody>';
+            data.topic_labels.forEach((topic, topicIdx) => {
+                bodyHtml += `<tr><td class="topic-label">${topic}</td>`;
+                
+                data.heatmap_matrix[topicIdx].forEach((score, weekIdx) => {
+                    const color = getColorForScore(score, data.color_scale);
+                    bodyHtml += `
+                        <td>
+                            <div class="heatmap-cell" 
+                                 style="background-color: ${color};"
+                                 onmouseover="showTooltip(event, '${topic}', '${data.week_labels[weekIdx]}', ${score})"
+                                 onmouseout="hideTooltip()">
+                                ${score}
+                            </div>
+                        </td>
+                    `;
+                });
+                
+                bodyHtml += '</tr>';
+            });
+            bodyHtml += '</tbody>';
+            
+            table.innerHTML = headerHtml + bodyHtml;
+        }
+        
+        function displayColorLegend(colorScale) {
+            const legend = document.getElementById('colorLegend');
+            
+            legend.innerHTML = colorScale.ranges.map(range => `
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: ${range.color};"></div>
+                    <span class="legend-label">${range.label} (${range.min}-${range.max})</span>
+                </div>
+            `).join('');
+        }
+        
+        function displayInsights(data) {
+            const grid = document.getElementById('insightsGrid');
+            const stats = data.statistics;
+            const insights = data.insights;
+            
+            grid.innerHTML = `
+                <div class="insight-card success">
+                    <div class="insight-title"><i class="bi bi-trophy-fill"></i> Strongest Topics</div>
+                    <ul class="insight-list">
+                        ${stats.strongest_topics.map(topic => `<li>• ${topic}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="insight-card danger">
+                    <div class="insight-title"><i class="bi bi-exclamation-triangle-fill"></i> Focus Areas</div>
+                    <ul class="insight-list">
+                        ${stats.weakest_topics.map(topic => `<li>• ${topic}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="insight-card success">
+                    <div class="insight-title"><i class="bi bi-calendar-check-fill"></i> Best Week</div>
+                    <div class="insight-value">${stats.best_week.average}%</div>
+                    <div style="font-size: 0.875rem; color: #64748b;">${stats.best_week.week}</div>
+                </div>
+                
+                <div class="insight-card warning">
+                    <div class="insight-title"><i class="bi bi-calendar-x-fill"></i> Needs Improvement</div>
+                    <div class="insight-value">${stats.worst_week.average}%</div>
+                    <div style="font-size: 0.875rem; color: #64748b;">${stats.worst_week.week}</div>
+                </div>
+                
+                <div class="insight-card ${insights.trend === 'improving' ? 'success' : 'warning'}">
+                    <div class="insight-title"><i class="bi bi-graph-up-arrow"></i> Overall Trend</div>
+                    <div class="insight-value">${insights.trend.charAt(0).toUpperCase() + insights.trend.slice(1)}</div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-title"><i class="bi bi-speedometer2"></i> Consistency</div>
+                    <div class="insight-value">${insights.consistency.charAt(0).toUpperCase() + insights.consistency.slice(1)}</div>
+                </div>
+            `;
+        }
+        
+        function displayTrendChart(data) {
+            const ctx = document.getElementById('trendChart');
+            
+            if (trendChart) {
+                trendChart.destroy();
+            }
+            
+            // Calculate average score per week
+            const weekAverages = [];
+            for (let weekIdx = 0; weekIdx < data.week_labels.length; weekIdx++) {
+                let sum = 0;
+                for (let topicIdx = 0; topicIdx < data.topic_labels.length; topicIdx++) {
+                    sum += data.heatmap_matrix[topicIdx][weekIdx];
+                }
+                weekAverages.push((sum / data.topic_labels.length).toFixed(1));
+            }
+            
+            // Create datasets for top 5 topics
+            const datasets = [];
+            const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
+            
+            for (let i = 0; i < Math.min(5, data.topic_labels.length); i++) {
+                datasets.push({
+                    label: data.topic_labels[i],
+                    data: data.heatmap_matrix[i],
+                    borderColor: colors[i],
+                    backgroundColor: colors[i] + '20',
+                    tension: 0.4,
+                    fill: false
+                });
+            }
+            
+            // Add average line
+            datasets.push({
+                label: 'Average',
+                data: weekAverages,
+                borderColor: '#1e293b',
+                backgroundColor: 'rgba(30, 41, 59, 0.1)',
+                borderWidth: 3,
+                borderDash: [5, 5],
+                tension: 0.4,
+                fill: false
+            });
+            
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.week_labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Performance Score'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Week'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        let tooltipElement = null;
+        
+        function showTooltip(event, topic, week, score) {
+            if (!tooltipElement) {
+                tooltipElement = document.createElement('div');
+                tooltipElement.className = 'tooltip-content';
+                document.body.appendChild(tooltipElement);
+            }
+            
+            tooltipElement.innerHTML = `
+                <strong>${topic}</strong><br>
+                ${week}: ${score}%
+            `;
+            
+            tooltipElement.style.display = 'block';
+            tooltipElement.style.left = (event.pageX + 10) + 'px';
+            tooltipElement.style.top = (event.pageY - 30) + 'px';
+        }
+        
+        function hideTooltip() {
+            if (tooltipElement) {
+                tooltipElement.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

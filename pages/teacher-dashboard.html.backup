@@ -1,0 +1,590 @@
+<!-- Teacher Dashboard -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="teacherSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#teacher-dashboard" data-navigate="teacher-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#class-analytics" data-navigate="class-analytics">
+                    <i class="bi bi-graph-up me-2"></i> Analytics
+                </a>
+                <a class="nav-link" href="#interventions" data-navigate="interventions">
+                    <i class="bi bi-heart-pulse me-2"></i> Interventions
+                </a>
+                <a class="nav-link" href="#assignment-management" data-navigate="assignment-management">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#integrity-alerts" data-navigate="integrity-alerts">
+                    <i class="bi bi-shield-exclamation me-2"></i> Integrity Alerts
+                </a>
+                <a class="nav-link" href="#lumina-dashboard" data-navigate="lumina-dashboard">
+                    <i class="bi bi-lightbulb me-2"></i> Lumina
+                </a>
+                <a class="nav-link" href="#beacon-dashboard" data-navigate="beacon-dashboard">
+                    <i class="bi bi-radar me-2"></i> Beacon
+                </a>
+                <a class="nav-link" href="#safe-rooms-monitor" data-navigate="safe-rooms-monitor">
+                    <i class="bi bi-chat-square-dots me-2"></i> Safe Rooms Monitor
+                </a>
+                <a class="nav-link" href="#student-interaction-history" data-navigate="student-interaction-history">
+                    <i class="bi bi-clock-history me-2"></i> Student History
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="teacherSidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Teacher Dashboard</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Class Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-glass dropdown-toggle" data-bs-toggle="dropdown" id="classSelector">
+                        <i class="bi bi-mortarboard me-2"></i>
+                        <span id="selectedClassName">Select Class</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass" id="classDropdown">
+                        <!-- Classes will be populated here -->
+                    </ul>
+                </div>
+                
+                <!-- Language Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Notification Center -->
+                <button class="btn btn-link text-white position-relative" id="notificationBtn">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationBadge">
+                        0
+                    </span>
+                </button>
+                
+                <!-- Profile -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Teacher</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Action Buttons -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" id="createAssignmentBtn">
+                    <div class="action-card-icon primary">
+                        <i class="bi bi-plus-circle"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Create Assignment</div>
+                        <div class="action-card-subtitle">New assignment</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" id="viewAlertsBtn">
+                    <div class="action-card-icon danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">View Alerts</div>
+                        <div class="action-card-subtitle" id="alertCount">0 pending</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" id="approveSolutionsBtn">
+                    <div class="action-card-icon success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Approve Solutions</div>
+                        <div class="action-card-subtitle" id="approvalCount">0 pending</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <button class="btn btn-action-card w-100" id="interventionQueueBtn">
+                    <div class="action-card-icon warning">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Interventions</div>
+                        <div class="action-card-subtitle" id="interventionCount">0 students</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Class Overview Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Students</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Avg Mastery</div>
+                        <div class="stat-value" id="avgMastery">0%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">At Risk</div>
+                        <div class="stat-value" id="atRiskStudents">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Integrity Flags</div>
+                        <div class="stat-value" id="integrityFlags">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="row g-4">
+            <!-- Mastery Distribution Chart -->
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0">Class Mastery Distribution</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <canvas id="masteryDistributionChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Alerts -->
+            <div class="col-lg-4">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0">Recent Alerts</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="recentAlertsList" class="alert-list">
+                            <!-- Alerts will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student List -->
+            <div class="col-12">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Student Overview</h5>
+                        <div class="d-flex gap-2">
+                            <input type="text" class="form-control form-control-sm" placeholder="Search students..." id="studentSearch" style="width: 200px;">
+                            <select class="form-select form-select-sm" id="studentFilter" style="width: 150px;">
+                                <option value="all">All Students</option>
+                                <option value="at-risk">At Risk</option>
+                                <option value="low-mastery">Low Mastery</option>
+                                <option value="high-mastery">High Mastery</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body-glass">
+                        <div class="table-responsive">
+                            <table class="table table-glass" id="studentTable">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Mastery Level</th>
+                                        <th>Risk Score</th>
+                                        <th>Engagement</th>
+                                        <th>Last Active</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentTableBody">
+                                    <!-- Students will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Safe Rooms -->
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0"><i class="bi bi-chat-square-dots me-2"></i>Active Safe Rooms</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="safeRoomsList">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects Overview -->
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0"><i class="bi bi-book me-2"></i>Subjects</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="subjectsList">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Doubts/Questions -->
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-question-circle me-2"></i>Recent Doubts & Questions</h5>
+                        <button class="btn btn-sm btn-glass">View All</button>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="doubtsList">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="col-lg-4">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Frequently Asked Questions</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="faqList">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Notification Panel -->
+<div class="notification-panel" id="notificationPanel">
+    <div class="notification-panel-header">
+        <h5 class="mb-0">Notifications</h5>
+        <button class="btn btn-link text-white" id="closeNotificationPanel">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+    <div class="notification-panel-body" id="notificationPanelBody">
+        <!-- Notifications will be populated here -->
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/session-handler.js"></script>
+<script src="../assets/js/dashboard-loader.js"></script>
+<script src="../assets/js/teacher-dashboard.js"></script>
+<script>
+// Get teacher ID from URL parameters
+function getTeacherIdFromURL() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('teacher_id') || '1'; // Default to 1 for demo
+}
+
+// Load teacher dashboard data from server endpoint
+function loadTeacherDashboardData() {
+    const teacherId = getTeacherIdFromURL();
+    
+    // Create script element to load data.js endpoint
+    const script = document.createElement('script');
+    script.src = `/api/teacher/dashboard/${teacherId}/data.js`;
+    script.onload = function() {
+        // Data loaded, now render dashboard using DashboardLoader
+        if (typeof DashboardLoader !== 'undefined') {
+            DashboardLoader.loadTeacherDashboard();
+        }
+        // Also update the stat cards
+        updateTeacherStats();
+    };
+    script.onerror = function() {
+        console.error('Failed to load teacher dashboard data');
+    };
+    document.head.appendChild(script);
+}
+
+// Update teacher statistics from loaded data
+function updateTeacherStats() {
+    if (!window.__TEACHER_DASHBOARD_DATA) return;
+    
+    const data = window.__TEACHER_DASHBOARD_DATA;
+    
+    // Update stat cards
+    const totalStudentsEl = document.getElementById('totalStudents');
+    if (totalStudentsEl) {
+        totalStudentsEl.textContent = data.student_count || 0;
+    }
+    
+    const avgMasteryEl = document.getElementById('avgMastery');
+    if (avgMasteryEl) {
+        avgMasteryEl.textContent = (data.class_average || 0).toFixed(1) + '%';
+    }
+    
+    const atRiskEl = document.getElementById('atRiskStudents');
+    if (atRiskEl) {
+        atRiskEl.textContent = data.at_risk_count || 0;
+    }
+    
+    // Update intervention count
+    const interventionCountEl = document.getElementById('interventionCount');
+    if (interventionCountEl && data.interventions) {
+        interventionCountEl.textContent = data.interventions.length + ' students';
+    }
+}
+
+// Load dashboard data when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadTeacherDashboardData();
+    loadSafeRooms();
+    loadSubjects();
+    loadDoubts();
+    loadFAQ();
+});
+
+
+async function loadSafeRooms() {
+    const container = document.getElementById('safeRoomsList');
+    if (!container) return;
+    
+    try {
+        const teacherId = getTeacherIdFromURL();
+        const response = await fetch(`/api/safe-rooms/teacher/${teacherId}/active`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const activeRooms = await response.json();
+        
+        if (activeRooms.length === 0) {
+            container.innerHTML = '<p class="text-muted">No active safe rooms</p>';
+            return;
+        }
+        
+        container.innerHTML = activeRooms.map(room => `
+            <div class="glass-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="mb-1">${room.name}</h6>
+                        <p class="text-muted small mb-2"><i class="bi bi-tag me-1"></i>${room.topic}</p>
+                        <div class="d-flex gap-3 small">
+                            <span><i class="bi bi-people me-1"></i>${room.participants} participants</span>
+                            <span class="text-success"><i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>Active</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-glass" onclick="monitorRoom('${room.id}')">
+                        <i class="bi bi-eye"></i> Monitor
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Failed to load safe rooms:', error);
+        container.innerHTML = '<p class="text-muted">Failed to load safe rooms</p>';
+    }
+}
+
+async function loadSubjects() {
+    const container = document.getElementById('subjectsList');
+    if (!container) return;
+    
+    try {
+        const teacherId = getTeacherIdFromURL();
+        const response = await fetch(`/api/teacher/${teacherId}/subjects`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const subjects = await response.json();
+        
+        if (subjects.length === 0) {
+            container.innerHTML = '<p class="text-muted">No subjects assigned</p>';
+            return;
+        }
+        
+        container.innerHTML = subjects.map(subject => `
+            <div class="glass-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">${subject.name}</h6>
+                        <div class="d-flex gap-3 small text-muted">
+                            <span><i class="bi bi-people me-1"></i>${subject.students} students</span>
+                            <span><i class="bi bi-file-text me-1"></i>${subject.assignments} assignments</span>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <div class="text-primary fw-bold">${subject.avgScore}%</div>
+                        <small class="text-muted">Avg Score</small>
+                        ${subject.pendingGrading > 0 ? `<div class="badge bg-warning mt-1">${subject.pendingGrading} pending</div>` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Failed to load subjects:', error);
+        container.innerHTML = '<p class="text-muted">Failed to load subjects</p>';
+    }
+}
+
+async function loadDoubts() {
+    const container = document.getElementById('doubtsList');
+    if (!container) return;
+    
+    try {
+        const teacherId = getTeacherIdFromURL();
+        const response = await fetch(`/api/teacher/${teacherId}/doubts?limit=5`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const doubts = await response.json();
+        
+        if (doubts.length === 0) {
+            container.innerHTML = '<p class="text-muted">No pending doubts</p>';
+            return;
+        }
+        
+        container.innerHTML = doubts.map(doubt => `
+            <div class="glass-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(doubt.student)}&background=random" 
+                                 class="rounded-circle" width="24" height="24" alt="${doubt.student}">
+                            <strong>${doubt.student}</strong>
+                            <span class="badge bg-secondary">${doubt.subject}</span>
+                            <span class="badge ${doubt.status === 'answered' ? 'bg-success' : 'bg-warning'}">${doubt.status}</span>
+                        </div>
+                        <p class="mb-1"><strong>Topic:</strong> ${doubt.topic}</p>
+                        <p class="text-secondary mb-2">${doubt.question}</p>
+                        <small class="text-muted">${doubt.time}</small>
+                    </div>
+                    ${doubt.status === 'pending' ? `
+                    <button class="btn btn-sm btn-primary" onclick="answerDoubt('${doubt.id}')">
+                        <i class="bi bi-reply"></i> Answer
+                    </button>
+                    ` : ''}
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Failed to load doubts:', error);
+        container.innerHTML = '<p class="text-muted">Failed to load doubts</p>';
+    }
+}
+
+async function loadFAQ() {
+    const container = document.getElementById('faqList');
+    if (!container) return;
+    
+    try {
+        const response = await fetch('/api/faq?limit=5');
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const faqs = await response.json();
+        
+        if (faqs.length === 0) {
+            container.innerHTML = '<p class="text-muted">No FAQs available</p>';
+            return;
+        }
+        
+        container.innerHTML = faqs.map(faq => `
+            <div class="glass-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="mb-0">${faq.question}</h6>
+                    <span class="badge bg-info">${faq.views} views</span>
+                </div>
+                <p class="text-secondary small mb-2">${faq.answer}</p>
+                <span class="badge bg-secondary">${faq.category}</span>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Failed to load FAQs:', error);
+        container.innerHTML = '<p class="text-muted">Failed to load FAQs</p>';
+    }
+}
+
+function monitorRoom(roomId) {
+    window.location.href = `#safe-rooms-monitor`;
+}
+
+function answerDoubt(doubtId) {
+    if (typeof showNotification === 'function') {
+        showNotification('Opening answer interface...', 'info');
+    }
+}
+</script>

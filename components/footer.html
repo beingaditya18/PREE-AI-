@@ -1,0 +1,67 @@
+<!-- Reusable Footer Component -->
+<footer class="dashboard-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <p class="mb-0">&copy; 2026 PREE AI — Designed & Developed by Aditya Mandloi</p>
+            <p class="text-muted small mb-0">Frontend Demo - No Backend Connected</p>
+        </div>
+        <div class="footer-links">
+            <a href="#about" class="footer-link">About</a>
+            <a href="#privacy" class="footer-link">Privacy Policy</a>
+            <a href="#terms" class="footer-link">Terms of Service</a>
+            <a href="#help" class="footer-link">Help</a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .dashboard-footer {
+        margin-top: auto;
+        padding: 2rem 1.5rem;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(148, 163, 184, 0.1);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .footer-section p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+    
+    .footer-links {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .footer-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: color var(--transition-fast);
+    }
+    
+    .footer-link:hover {
+        color: var(--primary-light);
+    }
+    
+    @media (max-width: 768px) {
+        .footer-content {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .footer-links {
+            justify-content: center;
+        }
+    }
+</style>

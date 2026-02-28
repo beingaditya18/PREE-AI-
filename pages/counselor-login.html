@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Counselor Portal Login">
+    <title>Counselor Login - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+</head>
+<body class="dark-theme">
+    <div class="auth-page">
+        <div class="container">
+            <div class="row justify-content-center align-items-center min-vh-100 py-5">
+                <div class="col-md-6 col-lg-5">
+                    <!-- Logo/Brand -->
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-heart-pulse-fill text-warning" style="font-size: 4rem;"></i>
+                        </div>
+                        <h2 class="mb-2">
+                            <i class="bi bi-shield-check text-gradient"></i>
+                            PREE AI
+                        </h2>
+                        <h4 class="text-primary mb-2">Counselor Portal</h4>
+                        <p class="text-muted">Student Wellbeing & Support</p>
+                    </div>
+
+                    <!-- Login Form Card -->
+                    <div class="glass-card p-4 p-md-5">
+                        <form id="counselorLoginForm" class="auth-form">
+                            <!-- Email Field -->
+                            <div class="mb-4">
+                                <label for="counselorEmail" class="form-label-glass">
+                                    <i class="bi bi-envelope me-2"></i>Email Address
+                                </label>
+                                <input 
+                                    type="email" 
+                                    class="form-control form-control-glass" 
+                                    id="counselorEmail" 
+                                    placeholder="counselor@school.edu"
+                                    required
+                                    autocomplete="email">
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="mb-4">
+                                <label for="counselorPassword" class="form-label-glass">
+                                    <i class="bi bi-lock me-2"></i>Password
+                                </label>
+                                <div class="input-group">
+                                    <input 
+                                        type="password" 
+                                        class="form-control form-control-glass" 
+                                        id="counselorPassword" 
+                                        placeholder="Enter your password"
+                                        required
+                                        autocomplete="current-password">
+                                    <button 
+                                        class="btn btn-secondary-glass" 
+                                        type="button" 
+                                        id="togglePassword"
+                                        aria-label="Toggle password visibility">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">Please enter your password.</div>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        id="rememberMe">
+                                    <label class="form-check-label text-secondary" for="rememberMe">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a href="/pages/forgot-password.html" class="text-primary">
+                                    Forgot password?
+                                </a>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary-glass w-100 mb-3">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>
+                                Sign In to Counselor Portal
+                            </button>
+
+                            <!-- Info Alert -->
+                            <div class="alert alert-info glass-card border-0 mt-3">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <small>Access student wellbeing data, intervention tracking, and support resources.</small>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Other Portals -->
+                    <div class="text-center mt-4">
+                        <p class="text-secondary mb-2">Access other portals:</p>
+                        <div class="d-flex gap-2 justify-content-center flex-wrap">
+                            <a href="/pages/login.html" class="btn btn-sm btn-secondary-glass">
+                                <i class="bi bi-person me-1"></i>Student/Teacher
+                            </a>
+                            <a href="/pages/parent-login.html" class="btn btn-sm btn-secondary-glass">
+                                <i class="bi bi-people me-1"></i>Parent
+                            </a>
+                            <a href="/pages/admin-login.html" class="btn btn-sm btn-secondary-glass">
+                                <i class="bi bi-gear me-1"></i>Admin
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Back to Home -->
+                    <div class="text-center mt-3">
+                        <a href="/pages/landing.html" class="text-muted">
+                            <i class="bi bi-arrow-left me-2"></i>Back to home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="/assets/js/utils.js"></script>
+    <script src="/assets/js/components.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/loader.js"></script>
+    <script src="/assets/js/notifications.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const loginForm = document.getElementById('counselorLoginForm');
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('counselorPassword');
+        const emailInput = document.getElementById('counselorEmail');
+
+        // Toggle password visibility
+        if (togglePassword) {
+            togglePassword.addEventListener('click', () => {
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+                const icon = togglePassword.querySelector('i');
+                icon.className = type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+            });
+        }
+
+        // Form submission
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({ email, password, remember_me: rememberMe })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        // Verify counselor role
+                        if (data.data.user.role !== 'counselor') {
+                            alert('Access denied. This portal is for counselors only.');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalText;
+                            return;
+                        }
+                        
+                        alert(data.message || 'Login successful!');
+                        window.location.href = `/pages/counselor-dashboard.html?counselor_id=${data.data.user.id}`;
+                    } else {
+                        alert(data.error || 'Login failed. Please try again.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert('An error occurred. Please try again.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

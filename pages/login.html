@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Sign in to your account">
+    <title>Login - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+</head>
+<body class="dark-theme">
+    <!-- PREE AI - Login Page -->
+    <div class="auth-page">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100 py-5">
+            <div class="col-md-6 col-lg-5">
+                <!-- Logo/Brand -->
+                <div class="text-center mb-4">
+                    <h2 class="mb-2">
+                        <i class="bi bi-shield-check text-gradient"></i>
+                        PREE AI
+                    </h2>
+                    <p class="text-muted">Sign in to your account</p>
+                </div>
+
+                <!-- Login Form Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <form id="loginForm" class="auth-form">
+                        <!-- Email Field -->
+                        <div class="mb-4">
+                            <label for="loginEmail" class="form-label-glass">
+                                <i class="bi bi-envelope me-2"></i>Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                class="form-control form-control-glass" 
+                                id="loginEmail" 
+                                placeholder="you@example.com"
+                                required
+                                autocomplete="email">
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="mb-4">
+                            <label for="loginPassword" class="form-label-glass">
+                                <i class="bi bi-lock me-2"></i>Password
+                            </label>
+                            <div class="input-group">
+                                <input 
+                                    type="password" 
+                                    class="form-control form-control-glass" 
+                                    id="loginPassword" 
+                                    placeholder="Enter your password"
+                                    required
+                                    autocomplete="current-password">
+                                <button 
+                                    class="btn btn-secondary-glass" 
+                                    type="button" 
+                                    id="togglePassword"
+                                    aria-label="Toggle password visibility">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">Please enter your password.</div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input 
+                                    class="form-check-input" 
+                                    type="checkbox" 
+                                    id="rememberMe">
+                                <label class="form-check-label text-secondary" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="/pages/forgot-password.html" class="text-primary">
+                                Forgot password?
+                            </a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary-glass w-100 mb-3">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Sign In
+                        </button>
+
+                        <!-- Divider -->
+                        <div class="divider my-4">
+                            <span class="divider-text">or continue with</span>
+                        </div>
+
+                        <!-- Social Login Buttons -->
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-secondary-glass">
+                                <i class="bi bi-google me-2"></i>
+                                Sign in with Google
+                            </button>
+                            <button type="button" class="btn btn-secondary-glass">
+                                <i class="bi bi-microsoft me-2"></i>
+                                Sign in with Microsoft
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="text-center mt-4">
+                    <p class="text-secondary">
+                        Don't have an account? 
+                        <a href="/pages/signup.html" class="text-primary fw-semibold">Sign up</a>
+                    </p>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="text-center mt-3">
+                    <a href="/pages/landing.html" class="text-muted">
+                        <i class="bi bi-arrow-left me-2"></i>Back to home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript - Load in correct order -->
+    <script src="/assets/js/utils.js"></script>
+    <script src="/assets/js/components.js"></script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/loader.js"></script>
+    <script src="/assets/js/notifications.js"></script>
+    <script src="/assets/js/animations.js"></script>
+
+<script>
+// Login form handling
+document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.getElementById('loginForm');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('loginPassword');
+    const emailInput = document.getElementById('loginEmail');
+
+    // Toggle password visibility
+    if (togglePassword) {
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            const icon = togglePassword.querySelector('i');
+            icon.className = type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+        });
+    }
+
+    // Client-side validation
+    function validateForm() {
+        let isValid = true;
+        
+        // Clear previous errors
+        emailInput.classList.remove('is-invalid');
+        passwordInput.classList.remove('is-invalid');
+        
+        // Validate email
+        const email = emailInput.value.trim();
+        if (!email) {
+            showFieldError(emailInput, 'Email is required');
+            isValid = false;
+        } else if (!Utils.validateEmail(email)) {
+            showFieldError(emailInput, 'Please enter a valid email address');
+            isValid = false;
+        }
+        
+        // Validate password
+        const password = passwordInput.value;
+        if (!password) {
+            showFieldError(passwordInput, 'Password is required');
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    function showFieldError(field, message) {
+        field.classList.add('is-invalid');
+        let feedback = field.parentElement.querySelector('.invalid-feedback');
+        if (!feedback) {
+            feedback = field.nextElementSibling;
+        }
+        if (feedback && feedback.classList.contains('invalid-feedback')) {
+            feedback.textContent = message;
+            feedback.style.display = 'block';
+        }
+    }
+    
+    function clearFieldError(field) {
+        field.classList.remove('is-invalid');
+        let feedback = field.parentElement.querySelector('.invalid-feedback');
+        if (!feedback) {
+            feedback = field.nextElementSibling;
+        }
+        if (feedback && feedback.classList.contains('invalid-feedback')) {
+            feedback.style.display = 'none';
+        }
+    }
+    
+    // Clear errors on input
+    emailInput.addEventListener('input', () => clearFieldError(emailInput));
+    passwordInput.addEventListener('input', () => clearFieldError(passwordInput));
+
+    // Form submission
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // Show loading
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            
+            // Use loader utility if available
+            if (typeof loader !== 'undefined' && loader.showButton) {
+                loader.showButton(submitBtn);
+            } else {
+                const originalText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+                submitBtn.dataset.originalText = originalText;
+            }
+
+            try {
+                // Call real backend API
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        remember_me: rememberMe
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Show success message using toast
+                    if (typeof UI !== 'undefined' && UI.showToast) {
+                        UI.showToast(data.message || 'Login successful! Welcome back.', 'success');
+                    } else if (typeof Notifications !== 'undefined') {
+                        Notifications.success(data.message || 'Login successful! Welcome back.');
+                    }
+                    
+                    // Redirect to appropriate dashboard
+                    setTimeout(() => {
+                        window.location.href = data.data.redirect;
+                    }, 500);
+                } else {
+                    // Show error message using toast
+                    const errorMsg = data.error || 'Login failed. Please try again.';
+                    if (typeof UI !== 'undefined' && UI.showToast) {
+                        UI.showToast(errorMsg, 'error');
+                    } else if (typeof Notifications !== 'undefined') {
+                        Notifications.error(errorMsg);
+                    } else {
+                        alert(errorMsg);
+                    }
+                    
+                    // Re-enable button
+                    if (typeof loader !== 'undefined' && loader.hideButton) {
+                        loader.hideButton(submitBtn);
+                    } else {
+                        submitBtn.disabled = false;
+                        if (submitBtn.dataset.originalText) {
+                            submitBtn.innerHTML = submitBtn.dataset.originalText;
+                        }
+                    }
+                }
+
+            } catch (error) {
+                console.error('Login error:', error);
+                const errorMsg = 'An error occurred. Please try again.';
+                
+                // Show error toast
+                if (typeof UI !== 'undefined' && UI.showToast) {
+                    UI.showToast(errorMsg, 'error');
+                } else if (typeof Notifications !== 'undefined') {
+                    Notifications.error(errorMsg);
+                } else {
+                    alert(errorMsg);
+                }
+                
+                // Re-enable button
+                if (typeof loader !== 'undefined' && loader.hideButton) {
+                    loader.hideButton(submitBtn);
+                } else {
+                    submitBtn.disabled = false;
+                    if (submitBtn.dataset.originalText) {
+                        submitBtn.innerHTML = submitBtn.dataset.originalText;
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>

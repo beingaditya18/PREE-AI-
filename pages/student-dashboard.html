@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Student Dashboard">
+    <title>Student Dashboard - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+    <link rel="stylesheet" href="/assets/css/loader.css">
+    <link rel="stylesheet" href="/assets/css/no-data-fallback.css">
+</head>
+<body class="dark-theme">
+<!-- Student Dashboard -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link" href="#submit-assignment" data-navigate="submit-assignment">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#feedback-grades" data-navigate="feedback-grades">
+                    <i class="bi bi-star me-2"></i> Feedback & Grades
+                </a>
+                <a class="nav-link" href="#study-planner" data-navigate="study-planner">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#lumina-main" data-navigate="lumina-main">
+                    <i class="bi bi-lightbulb me-2"></i> Lumina
+                </a>
+                <a class="nav-link" href="#safe-rooms-lobby" data-navigate="safe-rooms-lobby">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#wellbeing-support" data-navigate="wellbeing-support">
+                    <i class="bi bi-heart-pulse me-2"></i> MindShield™
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Mastery Tracking</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon success">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Overall Mastery</h6>
+                    <h3 class="mb-0" id="overallMastery">--</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon primary">
+                        <i class="bi bi-fire"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Study Streak</h6>
+                    <h3 class="mb-0">7 days</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon warning">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Assignments</h6>
+                    <h3 class="mb-0">3 pending</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card" style="cursor: pointer;" onclick="Navigation.navigateTo('wellbeing-support')">
+                    <div class="stat-card-icon danger">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">MindShield™ Status</h6>
+                    <h3 class="mb-0 text-success">Safe</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions with MindShield -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <button class="btn btn-action-card w-100" onclick="Navigation.navigateTo('ask-questions')">
+                    <div class="action-card-icon primary">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Ask a Question</div>
+                        <div class="action-card-subtitle">Get AI-powered help</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-action-card w-100" onclick="Navigation.navigateTo('submit-assignment')">
+                    <div class="action-card-icon warning">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">Submit Assignment</div>
+                        <div class="action-card-subtitle">3 pending submissions</div>
+                    </div>
+                </button>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-action-card w-100" onclick="Navigation.navigateTo('wellbeing-support')" style="border: 2px solid rgba(239, 68, 68, 0.3);">
+                    <div class="action-card-icon danger">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <div class="action-card-text">
+                        <div class="action-card-title">MindShield™ Support</div>
+                        <div class="action-card-subtitle">Wellbeing check-in</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Overall Mastery Radial Chart -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-4">
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">Exam Readiness</h5>
+                    <div class="radial-progress-container">
+                        <canvas id="examReadinessChart" width="250" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mastery Trend Graph -->
+            <div class="col-lg-8">
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">Mastery Trend (Last 30 Days)</h5>
+                    <div class="trend-graph-container">
+                        <canvas id="masteryTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Graphs (Task 17) -->
+        <div class="row g-4 mb-4">
+            <!-- Mastery Progress Graph -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">Mastery Progress (12 Weeks)</h5>
+                    <div style="height: 300px;">
+                        <canvas id="masteryProgressGraph"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Attendance vs Performance Graph -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">Attendance vs Performance</h5>
+                    <div style="height: 300px;">
+                        <canvas id="attendancePerformanceGraph"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beacon Limited View (Student) -->
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-0">
+                        <i class="bi bi-radar me-2"></i>
+                        Your Success Factors
+                    </h5>
+                    <small class="text-secondary">Track your progress and get personalized support</small>
+                </div>
+            </div>
+            <div id="beaconStudentReport">
+                <!-- Beacon limited report will be populated here -->
+            </div>
+        </div>
+
+        <!-- Subject/Topic Mastery Progress Bars -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">Subject Mastery Levels</h5>
+            <div id="masteryProgressBars">
+                <!-- Progress bars will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Expandable Topic Cards -->
+        <div class="mb-4">
+            <h5 class="mb-3">Detailed Topic Breakdown</h5>
+            <div id="topicCards">
+                <!-- Topic cards will be inserted here -->
+            </div>
+        </div>
+
+        <!-- PREE AI: Growth Tools Section -->
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 class="mb-0">
+                        <i class="bi bi-stars me-2"></i>
+                        PREE AI: Growth Tools
+                    </h5>
+                    <small class="text-secondary">Explore advanced learning features powered by AI</small>
+                </div>
+            </div>
+            
+            <div class="pree-ai-grid">
+                <!-- Exam Intelligence Engine -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('exam-intelligence')">
+                    <div class="pree-ai-icon primary">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <div class="pree-ai-title">Exam Intelligence Engine</div>
+                    <div class="pree-ai-subtitle">JEE / NEET / Boards</div>
+                </div>
+
+                <!-- Adaptive Smart Test Generator -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('adaptive-test')">
+                    <div class="pree-ai-icon success">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <div class="pree-ai-title">Adaptive Smart Test Generator</div>
+                    <div class="pree-ai-subtitle">Personalized practice tests</div>
+                </div>
+
+                <!-- Interactive Video Learning Mode -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('video-learning')">
+                    <div class="pree-ai-icon warning">
+                        <i class="bi bi-play-circle"></i>
+                    </div>
+                    <div class="pree-ai-title">Interactive Video Learning</div>
+                    <div class="pree-ai-subtitle">AI-enhanced video lessons</div>
+                </div>
+
+                <!-- Hybrid Doubt Engine -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('hybrid-doubt')">
+                    <div class="pree-ai-icon danger">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+                    <div class="pree-ai-title">Hybrid Doubt Engine</div>
+                    <div class="pree-ai-subtitle">AI + Teacher support</div>
+                </div>
+
+                <!-- Revision Intelligence -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('revision-intelligence')">
+                    <div class="pree-ai-icon info">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                    <div class="pree-ai-title">Revision Intelligence</div>
+                    <div class="pree-ai-subtitle">Spaced repetition system</div>
+                </div>
+
+                <!-- Performance Heatmap Dashboards -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('performance-heatmap')">
+                    <div class="pree-ai-icon primary">
+                        <i class="bi bi-grid-3x3"></i>
+                    </div>
+                    <div class="pree-ai-title">Performance Heatmap</div>
+                    <div class="pree-ai-subtitle">Visual progress tracking</div>
+                </div>
+
+                <!-- Predictive Rank Engine -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('rank-prediction')">
+                    <div class="pree-ai-icon success">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+                    <div class="pree-ai-title">Predictive Rank Engine</div>
+                    <div class="pree-ai-subtitle">Forecast your rank</div>
+                </div>
+
+                <!-- College Admission Predictor -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('college-predictor')">
+                    <div class="pree-ai-icon warning">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div class="pree-ai-title">College Admission Predictor</div>
+                    <div class="pree-ai-subtitle">Find your best fit</div>
+                </div>
+
+                <!-- AI-Driven Career Mapping -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('career-mapping')">
+                    <div class="pree-ai-icon danger">
+                        <i class="bi bi-compass"></i>
+                    </div>
+                    <div class="pree-ai-title">AI-Driven Career Mapping</div>
+                    <div class="pree-ai-subtitle">Discover career paths</div>
+                </div>
+
+                <!-- Multilingual Voice Tutor -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('voice-tutor')">
+                    <div class="pree-ai-icon info">
+                        <i class="bi bi-mic"></i>
+                    </div>
+                    <div class="pree-ai-title">Multilingual Voice Tutor</div>
+                    <div class="pree-ai-subtitle">Learn in your language</div>
+                </div>
+
+                <!-- Offline Learning -->
+                <div class="pree-ai-tile" onclick="Navigation.navigateTo('offline-learning')">
+                    <div class="pree-ai-icon primary">
+                        <i class="bi bi-download"></i>
+                    </div>
+                    <div class="pree-ai-title">Offline Learning</div>
+                    <div class="pree-ai-subtitle">Study without internet</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .nav-link {
+        color: var(--text-secondary);
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+        margin-bottom: 0.25rem;
+    }
+    
+    .nav-link:hover {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--text-primary);
+    }
+    
+    .nav-link.active {
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary-light);
+        border-left: 3px solid var(--primary-color);
+    }
+    
+    .nav-link i {
+        font-size: 1.1rem;
+    }
+    
+    .radial-progress-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 250px;
+    }
+    
+    /* PREE AI Grid Styles */
+    .pree-ai-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .pree-ai-tile {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all var(--transition-normal);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .pree-ai-tile::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+        opacity: 0;
+        transition: opacity var(--transition-normal);
+    }
+    
+    .pree-ai-tile:hover {
+        transform: translateY(-5px);
+        border-color: rgba(99, 102, 241, 0.5);
+        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
+    }
+    
+    .pree-ai-tile:hover::before {
+        opacity: 1;
+    }
+    
+    .pree-ai-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.75rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .pree-ai-icon.primary {
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary-light);
+    }
+    
+    .pree-ai-icon.success {
+        background: rgba(34, 197, 94, 0.2);
+        color: #4ade80;
+    }
+    
+    .pree-ai-icon.warning {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+    }
+    
+    .pree-ai-icon.danger {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+    }
+    
+    .pree-ai-icon.info {
+        background: rgba(59, 130, 246, 0.2);
+        color: #60a5fa;
+    }
+    
+    .pree-ai-title {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .pree-ai-subtitle {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .pree-ai-grid {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .pree-ai-tile {
+            padding: 1rem;
+        }
+        
+        .pree-ai-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+        
+        .pree-ai-title {
+            font-size: 0.875rem;
+        }
+        
+        .pree-ai-subtitle {
+            font-size: 0.75rem;
+        }
+    }
+</style>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/session-handler.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/dashboard-loader.js"></script>
+
+<script>
+    // Store chart instances
+    let masteryTrendChart = null;
+    let examReadinessChart = null;
+    let masteryProgressGraph = null;
+    let attendancePerformanceGraph = null;
+    
+    // Get student ID from URL parameters
+    function getStudentIdFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('student_id') || '1'; // Default to 1 for demo
+    }
+    
+    // Load dashboard data from server endpoint
+    function loadDashboardData() {
+        const studentId = getStudentIdFromURL();
+        
+        // Show loader
+        if (typeof showLoader === 'function') {
+            showLoader('Loading dashboard...');
+        }
+        
+        // Create script element to load data.js endpoint
+        const script = document.createElement('script');
+        script.src = `/api/student/dashboard/${studentId}/data.js`;
+        script.onload = function() {
+            // Data loaded, now render dashboard using DashboardLoader
+            DashboardLoader.loadStudentDashboard();
+        };
+        script.onerror = function() {
+            console.error('Failed to load dashboard data');
+            if (typeof hideLoader === 'function') {
+                hideLoader();
+            }
+            // Show error message - no fallback to mock data
+            if (typeof UI !== 'undefined' && UI.showToast) {
+                UI.showToast('Failed to load dashboard data. Please try again.', 'error');
+            }
+            // Show no data fallback
+            if (typeof NoDataFallback !== 'undefined') {
+                const mainContent = document.querySelector('.dashboard-main');
+                if (mainContent) {
+                    NoDataFallback.show(mainContent, {
+                        message: 'Unable to Load Dashboard',
+                        icon: '⚠️',
+                        description: 'Failed to load dashboard data from server',
+                        actionText: 'Reload Page',
+                        onAction: () => window.location.reload()
+                    });
+                }
+            }
+        };
+        document.head.appendChild(script);
+    }
+    
+    // Initialize dashboard when loaded
+    (async function() {
+        // Load real data from backend (no mock fallback)
+        loadDashboardData();
+        
+        // Setup sidebar toggle for mobile
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+    })();
+    
+    /**
+     * Render mastery progress bars
+     */
+    function renderMasteryProgressBars(data) {
+        const container = document.getElementById('masteryProgressBars');
+        
+        container.innerHTML = data.map(topic => {
+            const level = topic.score >= 80 ? 'high' : topic.score >= 60 ? 'medium' : 'low';
+            const lastUpdated = Utils.formatDate(topic.lastUpdated);
+            
+            return `
+                <div class="mastery-progress-container">
+                    <div class="mastery-topic-header">
+                        <span class="mastery-topic-name">${topic.topicName}</span>
+                        <span class="mastery-score ${level}">${topic.score}%</span>
+                    </div>
+                    <div class="mastery-progress-bar">
+                        <div class="mastery-progress-fill ${level}" style="width: ${topic.score}%"></div>
+                    </div>
+                    <div class="mastery-meta">
+                        <span>Last updated: ${lastUpdated}</span>
+                        <span>${topic.interactionCount} interactions</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    /**
+     * Render expandable topic cards
+     */
+    function renderTopicCards(data) {
+        const container = document.getElementById('topicCards');
+        
+        container.innerHTML = data.map((topic, index) => {
+            const level = topic.score >= 80 ? 'high' : topic.score >= 60 ? 'medium' : 'low';
+            const icon = getTopicIcon(topic.topicName);
+            const subtopics = generateSubtopics(topic.topicName, topic.score);
+            
+            return `
+                <div class="topic-card" data-topic-id="${index}">
+                    <div class="topic-card-header">
+                        <div class="topic-card-title">
+                            <div class="topic-icon ${level}">
+                                <i class="bi ${icon}"></i>
+                            </div>
+                            <div>
+                                <div class="topic-name">${topic.topicName}</div>
+                                <span class="mastery-indicator ${level}">
+                                    <span class="mastery-indicator-dot"></span>
+                                    ${level === 'high' ? 'Excellent' : level === 'medium' ? 'Good' : 'Needs Work'}
+                                </span>
+                            </div>
+                        </div>
+                        <i class="bi bi-chevron-down topic-expand-icon"></i>
+                    </div>
+                    <div class="topic-card-body">
+                        <div class="topic-details">
+                            <div class="topic-detail-item">
+                                <div class="topic-detail-label">Current Score</div>
+                                <div class="topic-detail-value">${topic.score}%</div>
+                            </div>
+                            <div class="topic-detail-item">
+                                <div class="topic-detail-label">Interactions</div>
+                                <div class="topic-detail-value">${topic.interactionCount}</div>
+                            </div>
+                            <div class="topic-detail-item">
+                                <div class="topic-detail-label">Last Activity</div>
+                                <div class="topic-detail-value">${Utils.formatDate(topic.lastUpdated)}</div>
+                            </div>
+                            <div class="topic-detail-item">
+                                <div class="topic-detail-label">Trend</div>
+                                <div class="topic-detail-value">
+                                    <i class="bi bi-arrow-up text-success"></i> +5%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="topic-subtopics">
+                            <div class="topic-subtopics-title">Subtopics</div>
+                            ${subtopics.map(sub => {
+                                const subLevel = sub.score >= 80 ? 'high' : sub.score >= 60 ? 'medium' : 'low';
+                                return `
+                                    <div class="subtopic-item">
+                                        <span class="subtopic-name">${sub.name}</span>
+                                        <span class="subtopic-score mastery-score ${subLevel}">${sub.score}%</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        
+        // Add click handlers for expansion
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+            });
+        });
+    }
+    
+    /**
+     * Get icon for topic
+     */
+    function getTopicIcon(topicName) {
+        const icons = {
+            'Algebra': 'bi-calculator',
+            'Calculus': 'bi-graph-up',
+            'Physics': 'bi-lightning',
+            'Chemistry': 'bi-droplet',
+            'Biology': 'bi-heart-pulse',
+            'Literature': 'bi-book',
+            'History': 'bi-clock-history',
+            'Programming': 'bi-code-slash'
+        };
+        return icons[topicName] || 'bi-journal-text';
+    }
+    
+    /**
+     * Generate subtopics
+     */
+    function generateSubtopics(topicName, baseScore) {
+        const subtopicNames = {
+            'Algebra': ['Linear Equations', 'Quadratic Equations', 'Polynomials'],
+            'Calculus': ['Derivatives', 'Integrals', 'Limits'],
+            'Physics': ['Mechanics', 'Thermodynamics', 'Electromagnetism'],
+            'Chemistry': ['Organic Chemistry', 'Inorganic Chemistry', 'Physical Chemistry'],
+            'Biology': ['Cell Biology', 'Genetics', 'Ecology'],
+            'Literature': ['Poetry', 'Prose', 'Drama'],
+            'History': ['Ancient History', 'Medieval History', 'Modern History'],
+            'Programming': ['Data Structures', 'Algorithms', 'Object-Oriented Programming']
+        };
+        
+        const names = subtopicNames[topicName] || ['Fundamentals', 'Intermediate', 'Advanced'];
+        
+        return names.map(name => ({
+            name,
+            score: Math.max(0, Math.min(100, baseScore + Math.random() * 20 - 10))
+        }));
+    }
+    
+    /**
+     * Load Beacon Student Report (Limited View)
+     */
+    async function loadBeaconStudentReport() {
+        const container = document.getElementById('beaconStudentReport');
+        if (!container) return;
+        
+        try {
+            // Get student's risk factors from real API (limited view - no full risk score)
+            const studentId = getStudentIdFromURL();
+            const response = await fetch(`/api/beacon/students/${studentId}/self-report`);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            
+            const reportData = await response.json();
+            
+            // Render factors
+            let html = '<div class="row g-3 mb-4">';
+            reportData.factors.forEach(factor => {
+                html += `
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card p-3">
+                            <div class="d-flex align-items-start mb-2">
+                                <i class="bi bi-${factor.icon} text-${factor.color} me-2" style="font-size: 1.5rem;"></i>
+                                <div class="flex-grow-1">
+                                    <div class="small text-secondary">${factor.name}</div>
+                                    <div class="fw-bold">${factor.status}</div>
+                                </div>
+                            </div>
+                            <p class="small text-secondary mb-0">${factor.tip}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            // Render recommendations
+            if (reportData.recommendations && reportData.recommendations.length > 0) {
+                html += '<h6 class="mb-3">Recommended for You</h6>';
+                html += '<div class="row g-3">';
+                reportData.recommendations.forEach(rec => {
+                    html += `
+                        <div class="col-md-6">
+                            <div class="glass-card p-3">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-${rec.icon} text-primary me-3" style="font-size: 1.5rem;"></i>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">${rec.title}</h6>
+                                        <p class="text-secondary small mb-2">${rec.description}</p>
+                                        <a href="#${rec.action}" data-navigate="${rec.action}" class="btn btn-sm btn-primary">
+                                            Get Started <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            container.innerHTML = html;
+            
+        } catch (error) {
+            console.error('Error loading Beacon student report:', error);
+            container.innerHTML = `
+                <div class="alert alert-warning-glass">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Unable to load your success factors. Please try again later.
+                </div>
+            `;
+        }
+    }
+    
+    // Load Beacon student report
+    loadBeaconStudentReport();
+</script>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Override navigation for standalone page -->
+<script>
+// Get student ID from URL
+function getStudentId() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('student_id') || '2';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const studentId = getStudentId();
+    
+    // Handle sidebar navigation clicks - redirect to actual pages
+    document.querySelectorAll('[data-navigate]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const page = this.getAttribute('data-navigate');
+            
+            // Map navigation targets to actual page URLs
+            const pageMap = {
+                'student-dashboard': `/pages/student-dashboard.html?student_id=${studentId}`,
+                'ask-questions': `/pages/ask-questions.html?student_id=${studentId}`,
+                'submit-assignment': `/pages/submit-assignment.html?student_id=${studentId}`,
+                'feedback-grades': `/pages/feedback-grades.html?student_id=${studentId}`,
+                'study-planner': `/pages/study-planner.html?student_id=${studentId}`,
+                'lumina-main': `/pages/lumina-main.html?student_id=${studentId}`,
+                'safe-rooms-lobby': `/pages/safe-rooms-lobby.html?student_id=${studentId}`,
+                'scholarships': `/pages/scholarships.html?student_id=${studentId}`,
+                'wellbeing-support': `/pages/wellbeing-support.html?student_id=${studentId}`
+            };
+            
+            if (pageMap[page]) {
+                window.location.href = pageMap[page];
+            }
+        });
+    });
+    
+    // Handle PREE AI Growth Tools clicks - redirect to actual pages
+    document.querySelectorAll('.pree-ai-tile').forEach(tile => {
+        const onclick = tile.getAttribute('onclick');
+        if (onclick) {
+            tile.removeAttribute('onclick');
+            
+            tile.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Extract page name from onclick attribute
+                const match = onclick.match(/navigateTo\('([^']+)'\)/);
+                if (match) {
+                    const page = match[1];
+                    
+                    // Map to actual page URLs
+                    const pageMap = {
+                        'exam-intelligence': `/pages/exam-intelligence.html?student_id=${studentId}`,
+                        'adaptive-test': `/pages/adaptive-test.html?student_id=${studentId}`,
+                        'video-learning': `/pages/video-learning.html?student_id=${studentId}`,
+                        'hybrid-doubt': `/pages/hybrid-doubt.html?student_id=${studentId}`,
+                        'revision-intelligence': `/pages/revision-intelligence.html?student_id=${studentId}`,
+                        'performance-heatmap': `/pages/performance-heatmap.html?student_id=${studentId}`,
+                        'rank-prediction': `/pages/rank-prediction.html?student_id=${studentId}`,
+                        'college-predictor': `/pages/college-predictor.html?student_id=${studentId}`,
+                        'career-mapping': `/pages/career-mapping.html?student_id=${studentId}`,
+                        'voice-tutor': `/pages/voice-tutor.html?student_id=${studentId}`,
+                        'offline-learning': `/pages/offline-learning.html?student_id=${studentId}`
+                    };
+                    
+                    if (pageMap[page]) {
+                        window.location.href = pageMap[page];
+                    }
+                }
+            });
+        }
+    });
+});
+</script>
+
+<!-- Navigation JS (loaded but overridden for standalone page) -->
+<script src="/assets/js/navigation.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/loader.js"></script>
+<script src="/assets/js/no-data-fallback.js"></script>
+
+</body>
+</html>

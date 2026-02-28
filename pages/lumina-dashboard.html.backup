@@ -1,0 +1,402 @@
+<!-- Lumina Dashboard -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link active" href="#lumina-dashboard" data-navigate="lumina-dashboard">
+                    <i class="bi bi-lightbulb me-2"></i> Lumina
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link" href="#submit-assignment" data-navigate="submit-assignment">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#feedback-grades" data-navigate="feedback-grades">
+                    <i class="bi bi-star me-2"></i> Feedback & Grades
+                </a>
+                <a class="nav-link" href="#study-planner" data-navigate="study-planner">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#safe-rooms-lobby" data-navigate="safe-rooms-lobby">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#wellbeing-support" data-navigate="wellbeing-support">
+                    <i class="bi bi-heart-pulse me-2"></i> MindShield™
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Lumina – The Catalyst</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section (shown when no notebooks) -->
+        <div id="luminaHero" class="lumina-hero mb-4" style="display: none;">
+            <div class="glass-card p-5 text-center">
+                <div class="lumina-hero-icon mb-4">
+                    <i class="bi bi-lightbulb-fill" style="font-size: 4rem; color: var(--primary-color);"></i>
+                </div>
+                <h2 class="mb-3">Lumina – The Catalyst</h2>
+                <p class="lead mb-4">Turn your documents into a personal AI mentor.</p>
+                <button class="btn btn-primary btn-lg" id="createFirstNotebook">
+                    <i class="bi bi-plus-circle me-2"></i> Create Your First Notebook
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row g-4 mb-4" id="luminaStats">
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon primary">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Total Sources Indexed</h6>
+                    <h3 class="mb-0" id="statSourcesIndexed">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon success">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Total Notebooks</h6>
+                    <h3 class="mb-0" id="statTotalNotebooks">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon warning">
+                        <i class="bi bi-chat-left-quote"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Total Queries Asked</h6>
+                    <h3 class="mb-0" id="statQueriesAsked">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-card-icon danger">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <h6 class="text-muted mb-1">Study Time Saved</h6>
+                    <h3 class="mb-0" id="statStudyTimeSaved">0 hrs</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notebook Management -->
+        <div class="glass-card p-4 mb-4" id="notebookManagement">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">My Notebooks</h5>
+                <div class="d-flex gap-2">
+                    <input type="text" 
+                           class="form-control form-control-sm" 
+                           id="notebookSearch" 
+                           placeholder="Search notebooks..."
+                           style="width: 250px;">
+                    <button class="btn btn-primary btn-sm" id="createNotebookBtn">
+                        <i class="bi bi-plus-circle me-1"></i> Create Notebook
+                    </button>
+                </div>
+            </div>
+            
+            <div id="notebookList" class="row g-3">
+                <!-- Notebooks will be rendered here -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .lumina-hero {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+        border-radius: var(--radius-lg);
+    }
+    
+    .lumina-hero-icon {
+        animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    
+    .notebook-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        transition: all var(--transition-normal);
+        cursor: pointer;
+    }
+    
+    .notebook-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        border-color: var(--primary-color);
+    }
+    
+    .notebook-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 1rem;
+    }
+    
+    .notebook-card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+    
+    .notebook-card-meta {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+    
+    .notebook-card-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .notebook-card-actions .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .notebook-card-stats {
+        display: flex;
+        gap: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--glass-border);
+    }
+    
+    .notebook-stat {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    
+    .notebook-stat i {
+        color: var(--primary-color);
+    }
+</style>
+
+<script src="../assets/js/lumina.js"></script>
+<script>
+    // Initialize Lumina Dashboard - Wait for DOM to be ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Setup sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+        
+        // Initialize Lumina components
+        if (typeof Lumina !== 'undefined') {
+            const notebookManager = new Lumina.NotebookManager();
+            const luminaStats = new Lumina.LuminaStatistics();
+            
+            // Load and render notebooks
+            async function loadNotebooks() {
+                await notebookManager.loadNotebooks();
+                renderNotebooks();
+                updateHeroVisibility();
+            }
+            
+            // Render notebooks
+            function renderNotebooks() {
+                const notebookList = document.getElementById('notebookList');
+                notebookManager.render(notebookList);
+                
+                // Add click handlers for upload sources button
+                document.querySelectorAll('.upload-sources-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const notebookId = btn.dataset.notebookId;
+                        window.location.href = `lumina-upload.html?id=${notebookId}`;
+                    });
+                });
+                
+                // Add click handlers for ask questions button
+                document.querySelectorAll('.ask-questions-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const notebookId = btn.dataset.notebookId;
+                        window.location.href = `lumina-chat.html?id=${notebookId}`;
+                    });
+                });
+                
+                // Add click handlers for view notebook button
+                document.querySelectorAll('.view-notebook-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const notebookId = btn.dataset.notebookId;
+                        window.location.href = `lumina-notebook.html?id=${notebookId}`;
+                    });
+                });
+                
+                // Add rename button handlers
+                document.querySelectorAll('.rename-notebook-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        const notebookId = btn.dataset.notebookId;
+                        const notebook = notebookManager.getNotebook(notebookId);
+                        
+                        const newName = prompt('Enter new notebook name:', notebook.name);
+                        if (newName && newName.trim()) {
+                            await notebookManager.renameNotebook(notebookId, newName.trim());
+                            renderNotebooks();
+                            loadStatistics();
+                        }
+                    });
+                });
+                
+                // Add delete button handlers
+                document.querySelectorAll('.delete-notebook-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        const notebookId = btn.dataset.notebookId;
+                        const notebook = notebookManager.getNotebook(notebookId);
+                        
+                        if (confirm(`Are you sure you want to delete "${notebook.name}"? This will also delete all sources in this notebook.`)) {
+                            await notebookManager.deleteNotebook(notebookId);
+                            renderNotebooks();
+                            updateHeroVisibility();
+                            loadStatistics();
+                        }
+                    });
+                });
+            }
+            
+            // Update hero section visibility
+            function updateHeroVisibility() {
+                const hero = document.getElementById('luminaHero');
+                const stats = document.getElementById('luminaStats');
+                const management = document.getElementById('notebookManagement');
+                
+                if (notebookManager.notebooks.length === 0) {
+                    hero.style.display = 'block';
+                    stats.style.display = 'none';
+                    management.style.display = 'none';
+                } else {
+                    hero.style.display = 'none';
+                    stats.style.display = 'flex';
+                    management.style.display = 'block';
+                }
+            }
+            
+            // Load statistics
+            function loadStatistics() {
+                luminaStats.render({
+                    sourcesIndexed: 'statSourcesIndexed',
+                    totalNotebooks: 'statTotalNotebooks',
+                    queriesAsked: 'statQueriesAsked',
+                    studyTimeSaved: 'statStudyTimeSaved'
+                });
+            }
+            
+            // Create notebook button handler
+            document.getElementById('createNotebookBtn').addEventListener('click', async () => {
+                const name = prompt('Enter notebook name:');
+                if (name && name.trim()) {
+                    await notebookManager.createNotebook(name.trim());
+                    renderNotebooks();
+                    updateHeroVisibility();
+                    loadStatistics();
+                }
+            });
+            
+            // Create first notebook button handler (hero section)
+            document.getElementById('createFirstNotebook').addEventListener('click', async () => {
+                const name = prompt('Enter notebook name:');
+                if (name && name.trim()) {
+                    await notebookManager.createNotebook(name.trim());
+                    renderNotebooks();
+                    updateHeroVisibility();
+                    loadStatistics();
+                }
+            });
+            
+            // Search input handler
+            document.getElementById('notebookSearch').addEventListener('input', (e) => {
+                notebookManager.searchNotebooks(e.target.value);
+                renderNotebooks();
+            });
+            
+            // Initialize on page load
+            loadNotebooks();
+            loadStatistics();
+        } else {
+            console.error('Lumina module not loaded! Please check if lumina.js is loading correctly.');
+        }
+    });
+</script>

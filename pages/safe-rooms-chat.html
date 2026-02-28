@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Room Chat - PREE AI</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/messaging.css">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="glass-header fixed-top">
+        <div class="container-fluid px-4 py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <a href="safe-rooms-lobby.html" class="btn btn-link text-white">
+                        <i class="bi bi-arrow-left fs-5"></i>
+                    </a>
+                    <div>
+                        <h5 class="mb-0 text-white" id="roomName">Loading...</h5>
+                        <small class="text-muted" id="roomTopic"></small>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-secondary-glass d-none d-md-inline-flex" id="toggleParticipantsBtn">
+                        <i class="bi bi-people me-2"></i>
+                        <span id="participantCount">0</span>
+                    </button>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical fs-4"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                            <li><a class="dropdown-item-glass" href="#" id="roomSettingsBtn">
+                                <i class="bi bi-gear me-2"></i>Room Settings
+                            </a></li>
+                            <li><a class="dropdown-item-glass" href="#" id="inviteLinkBtn">
+                                <i class="bi bi-link-45deg me-2"></i>Copy Invite Link
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item-glass text-danger" href="#" id="leaveRoomBtn">
+                                <i class="bi bi-box-arrow-right me-2"></i>Leave Room
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid" style="margin-top: 80px; padding-bottom: 0;">
+        <div class="row g-0" style="height: calc(100vh - 80px);">
+            <!-- Chat Area -->
+            <div class="col-12 col-lg-9 d-flex flex-column">
+                <!-- Messages Container -->
+                <div class="flex-grow-1 p-3" style="overflow-y: auto; max-height: calc(100vh - 280px);" id="messagesContainer">
+                    <!-- Welcome Message -->
+                    <div class="text-center py-4 mb-3">
+                        <div class="glass-card d-inline-block p-4">
+                            <i class="bi bi-shield-check fs-1 text-primary mb-2 d-block"></i>
+                            <h5 class="mb-2">Welcome to the Safe Room</h5>
+                            <p class="text-muted mb-0 small">
+                                AI moderation is active. Share hints and guiding questions, not direct answers.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages will be inserted here -->
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="px-3 pb-2" id="typingIndicator" style="display: none;">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <div class="loading-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span id="typingUserName">Someone</span> is typing...
+                    </div>
+                </div>
+
+                <!-- Message Input Area -->
+                <div class="p-3 glass-card border-top">
+                    <div class="mb-2">
+                        <div class="d-flex gap-2 mb-2" id="messageToolbar">
+                            <button class="btn btn-sm btn-secondary-glass" id="emojiBtn" title="Add emoji">
+                                <i class="bi bi-emoji-smile"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary-glass" id="boldBtn" title="Bold">
+                                <i class="bi bi-type-bold"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary-glass" id="italicBtn" title="Italic">
+                                <i class="bi bi-type-italic"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary-glass" id="codeBtn" title="Code">
+                                <i class="bi bi-code-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="position-relative">
+                        <textarea 
+                            class="form-control glass-input" 
+                            id="messageInput" 
+                            rows="2" 
+                            placeholder="Type your message... (Share hints, not answers)"
+                            maxlength="500"
+                        ></textarea>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <small class="text-muted">
+                                <span id="charCount">0</span>/500 characters
+                            </small>
+                            <button class="btn btn-primary-glass" id="sendMessageBtn">
+                                <i class="bi bi-send me-2"></i>Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participants Sidebar -->
+            <div class="col-12 col-lg-3 border-start border-secondary d-none d-lg-block" id="participantsSidebar">
+                <div class="p-3 h-100 d-flex flex-column">
+                    <h6 class="mb-3">
+                        <i class="bi bi-people me-2"></i>Participants
+                        <span class="badge-glass primary ms-2" id="participantCountBadge">0</span>
+                    </h6>
+                    
+                    <div class="flex-grow-1" style="overflow-y: auto;" id="participantsList">
+                        <!-- Participants will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker Modal -->
+    <div class="modal fade" id="emojiPickerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h6 class="modal-title">
+                        <i class="bi bi-emoji-smile me-2"></i>Select Emoji
+                    </h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-wrap gap-2" id="emojiGrid">
+                        <!-- Emojis will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Moderation Warning Modal -->
+    <div class="modal fade" id="moderationWarningModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0 bg-danger bg-opacity-10">
+                    <h5 class="modal-title text-danger">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Message Blocked
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger glass-card border-0 mb-3">
+                        <strong>Your message was blocked by AI moderation</strong>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="mb-2">
+                            <i class="bi bi-info-circle me-2"></i>Reason:
+                        </h6>
+                        <p class="text-muted" id="moderationReason">Direct answer sharing detected</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="mb-2">
+                            <i class="bi bi-question-circle me-2"></i>Why was this blocked?
+                        </h6>
+                        <p class="text-muted small" id="moderationExplanation">
+                            Safe Rooms are designed for collaborative learning through hints and guidance, 
+                            not direct answer sharing. This helps everyone learn more effectively.
+                        </p>
+                    </div>
+                    
+                    <div class="glass-card p-3 mb-3">
+                        <h6 class="mb-2">
+                            <i class="bi bi-lightbulb me-2 text-warning"></i>Better Approach:
+                        </h6>
+                        <p class="mb-2 small" id="moderationSuggestion">
+                            Instead of providing the answer, try asking guiding questions like:
+                            "What formula might help here?" or "Have you considered this approach?"
+                        </p>
+                        <div id="suggestionExamples" class="mt-2">
+                            <!-- Dynamic suggestion examples will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-3 bg-info bg-opacity-10">
+                        <small class="text-info">
+                            <i class="bi bi-shield-check me-1"></i>
+                            This interaction has been logged for your learning progress.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" id="viewModerationHistoryBtn">
+                        <i class="bi bi-clock-history me-2"></i>View History
+                    </button>
+                    <button type="button" class="btn btn-primary-glass" data-bs-dismiss="modal">
+                        I Understand
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Moderation History Modal -->
+    <div class="modal fade" id="moderationHistoryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-clock-history me-2"></i>My Moderation History
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-3">
+                        Review your moderation events to learn how to collaborate more effectively in Safe Rooms.
+                    </p>
+                    
+                    <div id="moderationHistoryList" style="max-height: 400px; overflow-y: auto;">
+                        <!-- Moderation history items will be inserted here -->
+                    </div>
+                    
+                    <div id="emptyModerationHistory" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-check-circle fs-1 text-success mb-3 d-block"></i>
+                        <h6 class="text-muted">No Moderation Events</h6>
+                        <p class="text-muted small mb-0">
+                            Great job! You haven't had any messages blocked or flagged.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Settings Modal -->
+    <div class="modal fade" id="roomSettingsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-gear me-2"></i>Room Settings
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Room Info -->
+                    <div class="glass-card p-3 mb-3">
+                        <h6 class="mb-3">
+                            <i class="bi bi-info-circle me-2"></i>Room Information
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Room Name</label>
+                                <input type="text" class="form-control glass-input" id="settingsRoomName" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Topic</label>
+                                <input type="text" class="form-control glass-input" id="settingsRoomTopic" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Max Participants</label>
+                                <input type="number" class="form-control glass-input" id="settingsMaxParticipants" min="2" max="10">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Room Status</label>
+                                <select class="form-select glass-input" id="settingsRoomStatus">
+                                    <option value="ACTIVE">Active</option>
+                                    <option value="CLOSED">Closed</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-muted">Created</label>
+                                <input type="text" class="form-control glass-input" id="settingsCreatedAt" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Participant Management -->
+                    <div class="glass-card p-3 mb-3">
+                        <h6 class="mb-3">
+                            <i class="bi bi-people me-2"></i>Manage Participants
+                        </h6>
+                        <div id="participantManagementList" style="max-height: 300px; overflow-y: auto;">
+                            <!-- Participant management items will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Invite Link -->
+                    <div class="glass-card p-3 mb-3">
+                        <h6 class="mb-3">
+                            <i class="bi bi-link-45deg me-2"></i>Invitation Link
+                        </h6>
+                        <div class="input-group">
+                            <input type="text" class="form-control glass-input" id="inviteLinkInput" readonly>
+                            <button class="btn btn-primary-glass" id="copyInviteLinkBtn">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Share this link with students to invite them to this room
+                        </small>
+                    </div>
+
+                    <!-- Room Actions -->
+                    <div class="glass-card p-3" id="roomActionsPanel">
+                        <h6 class="mb-3">
+                            <i class="bi bi-lightning me-2"></i>Room Actions
+                        </h6>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-secondary-glass" id="viewActivityLogBtn">
+                                <i class="bi bi-clock-history me-2"></i>View Activity Log
+                            </button>
+                            <button class="btn btn-danger-glass" id="closeRoomBtn">
+                                <i class="bi bi-x-circle me-2"></i>Close Room
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary-glass" id="saveRoomSettingsBtn">
+                        <i class="bi bi-check-circle me-2"></i>Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Log Modal -->
+    <div class="modal fade" id="activityLogModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-clock-history me-2"></i>Room Activity Log
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-sm btn-secondary-glass active" data-filter="all">All</button>
+                            <button class="btn btn-sm btn-secondary-glass" data-filter="join">Joins</button>
+                            <button class="btn btn-sm btn-secondary-glass" data-filter="leave">Leaves</button>
+                            <button class="btn btn-sm btn-secondary-glass" data-filter="moderation">Moderation</button>
+                            <button class="btn btn-sm btn-secondary-glass" data-filter="settings">Settings</button>
+                        </div>
+                    </div>
+                    
+                    <div id="activityLogList" style="max-height: 400px; overflow-y: auto;">
+                        <!-- Activity log items will be inserted here -->
+                    </div>
+                    
+                    <div id="emptyActivityLog" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-inbox fs-1 text-muted mb-3 d-block"></i>
+                        <h6 class="text-muted">No Activity</h6>
+                        <p class="text-muted small mb-0">No activity to display for this filter.</p>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" id="exportActivityLogBtn">
+                        <i class="bi bi-download me-2"></i>Export Log
+                    </button>
+                    <button type="button" class="btn btn-primary-glass" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kick Participant Confirmation Modal -->
+    <div class="modal fade" id="kickParticipantModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-x me-2"></i>Remove Participant
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to remove <strong id="kickParticipantName"></strong> from this room?</p>
+                    <p class="text-muted small mb-0">They will be able to rejoin if they have the invite link.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger-glass" id="confirmKickParticipant">
+                        Remove Participant
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Close Room Confirmation Modal -->
+    <div class="modal fade" id="closeRoomModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-x-circle me-2"></i>Close Room
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to close this room?</p>
+                    <p class="text-muted small mb-3">This will:</p>
+                    <ul class="text-muted small">
+                        <li>Remove all participants from the room</li>
+                        <li>Prevent new messages from being sent</li>
+                        <li>Archive the room and its messages</li>
+                    </ul>
+                    <p class="text-danger small mb-0">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        This action cannot be undone.
+                    </p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger-glass" id="confirmCloseRoom">
+                        Close Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leave Room Confirmation Modal -->
+    <div class="modal fade" id="leaveRoomModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="bi bi-box-arrow-right me-2"></i>Leave Room
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to leave this room?</p>
+                    <p class="text-muted small mb-0">You can rejoin later from the lobby.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger-glass" id="confirmLeaveRoom">
+                        Leave Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+    <script src="../assets/js/safe-rooms-chat.js"></script>
+</body>
+</html>

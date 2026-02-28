@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Privacy & Retention - PREE AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/data-privacy.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h4><i class="bi bi-shield-check"></i> PREE AI</h4>
+                <button class="btn btn-link d-md-none" id="sidebarClose">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="admin-dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li><a href="audit-trail.html"><i class="bi bi-journal-text"></i> Audit Trail</a></li>
+                <li><a href="user-management.html"><i class="bi bi-people"></i> User Management</a></li>
+                <li><a href="security-monitoring.html"><i class="bi bi-shield-lock"></i> Security</a></li>
+                <li class="active"><a href="data-privacy.html"><i class="bi bi-file-lock"></i> Data Privacy</a></li>
+                <li><a href="landing.html"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button class="btn btn-link d-md-none" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h2>Data Privacy & Retention Management</h2>
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="bi bi-bell"></i>
+                        <span class="badge" id="notificationBadge">0</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                        <span>Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Privacy Compliance Overview -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon info">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="activeRetentionPolicies">0</h3>
+                            <p>Active Policies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon warning">
+                            <i class="bi bi-trash"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingDeletions">0</h3>
+                            <p>Pending Deletions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon success">
+                            <i class="bi bi-file-earmark-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="exportRequests">0</h3>
+                            <p>Export Requests</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon critical">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="complianceScore">0%</h3>
+                            <p>Compliance Score</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Retention Policy Configuration -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="glass-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="bi bi-clock-history"></i> Data Retention Policies</h5>
+                            <button class="btn btn-sm btn-primary" id="addPolicyBtn">
+                                <i class="bi bi-plus-circle"></i> Add Policy
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Data Type</th>
+                                            <th>Retention Period</th>
+                                            <th>Auto-Delete</th>
+                                            <th>Archive After</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="retentionPoliciesTable">
+                                        <!-- Policies will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Deletion Request Queue -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="glass-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="bi bi-trash"></i> Data Deletion Request Queue</h5>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary active" data-status-filter="all">All</button>
+                                <button class="btn btn-outline-warning" data-status-filter="pending">Pending</button>
+                                <button class="btn btn-outline-info" data-status-filter="processing">Processing</button>
+                                <button class="btn btn-outline-success" data-status-filter="completed">Completed</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="deletionRequestsContainer">
+                                <!-- Deletion requests will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anonymization Status Tracker -->
+            <div class="row mb-4">
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h5><i class="bi bi-incognito"></i> Anonymization Status</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="anonymizationStatus">
+                                <!-- Anonymization status will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GDPR Data Export Requests -->
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="bi bi-file-earmark-arrow-down"></i> GDPR Export Requests</h5>
+                            <button class="btn btn-sm btn-outline-primary" id="refreshExportsBtn">
+                                <i class="bi bi-arrow-clockwise"></i> Refresh
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="exportRequestsContainer">
+                                <!-- Export requests will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Compliance Dashboard -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h5><i class="bi bi-shield-check"></i> Privacy Compliance Dashboard</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="compliance-item">
+                                        <div class="compliance-header">
+                                            <h6>FERPA Compliance</h6>
+                                            <span class="badge bg-success" id="ferpaStatus">Compliant</span>
+                                        </div>
+                                        <div class="compliance-details">
+                                            <div class="detail-row">
+                                                <span>Educational Records Protected</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span>Parent Access Controls</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span>Audit Trail Active</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="compliance-item">
+                                        <div class="compliance-header">
+                                            <h6>COPPA Compliance</h6>
+                                            <span class="badge bg-success" id="coppaStatus">Compliant</span>
+                                        </div>
+                                        <div class="compliance-details">
+                                            <div class="detail-row">
+                                                <span>Parental Consent Required</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span>Age Verification Active</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span>Data Minimization</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="compliance-item">
+                                        <div class="compliance-header">
+                                            <h6>GDPR Compliance</h6>
+                                            <span class="badge bg-success" id="gdprStatus">Compliant</span>
+                                        </div>
+                                        <div class="compliance-details">
+                                            <div class="detail-row">
+                                                <span>Right to Deletion</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span>Data Portability</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span>Consent Management</span>
+                                                <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="btn btn-primary" id="generateComplianceReport">
+                                    <i class="bi bi-file-earmark-text"></i> Generate Compliance Report
+                                </button>
+                                <button class="btn btn-outline-primary" id="runComplianceAudit">
+                                    <i class="bi bi-search"></i> Run Compliance Audit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Policy Modal -->
+    <div class="modal fade" id="policyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Retention Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="policyForm">
+                        <div class="mb-3">
+                            <label class="form-label">Data Type</label>
+                            <select class="form-select" id="policyDataType" required>
+                                <option value="">Select data type...</option>
+                                <option value="student_interactions">Student Interactions</option>
+                                <option value="submissions">Submissions</option>
+                                <option value="audit_logs">Audit Logs</option>
+                                <option value="safe_room_messages">Safe Room Messages</option>
+                                <option value="escalations">Escalations</option>
+                                <option value="user_profiles">User Profiles</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Retention Period (days)</label>
+                            <input type="number" class="form-control" id="policyRetentionDays" required min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Archive After (days)</label>
+                            <input type="number" class="form-control" id="policyArchiveDays" required min="1">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="policyAutoDelete">
+                            <label class="form-check-label" for="policyAutoDelete">
+                                Enable Auto-Delete
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="savePolicyBtn">Save Policy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+    <script src="../assets/js/data-privacy.js"></script>
+</body>
+</html>

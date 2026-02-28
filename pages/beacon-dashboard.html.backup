@@ -1,0 +1,635 @@
+<!-- Beacon Dashboard -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#teacher-dashboard" data-navigate="teacher-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link active" href="#beacon-dashboard" data-navigate="beacon-dashboard">
+                    <i class="bi bi-radar me-2"></i> Beacon
+                </a>
+                <a class="nav-link" href="#assignment-management" data-navigate="assignment-management">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#class-analytics" data-navigate="class-analytics">
+                    <i class="bi bi-graph-up me-2"></i> Analytics
+                </a>
+                <a class="nav-link" href="#interventions" data-navigate="interventions">
+                    <i class="bi bi-person-check me-2"></i> Interventions
+                </a>
+                <a class="nav-link" href="#safe-rooms-monitor" data-navigate="safe-rooms-monitor">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#wellbeing-support" data-navigate="wellbeing-support">
+                    <i class="bi bi-heart-pulse me-2"></i> MindShield™
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main beacon-dark-theme">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div>
+                    <h4 class="mb-0">Beacon – Dropout Predictor</h4>
+                    <p class="mb-0 text-muted" style="font-size: 0.9rem;">Predict risk before a student disappears.</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Teacher</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Actions -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="beacon-action-card" onclick="window.location.href='beacon-intervention-queue.html'">
+                    <div class="beacon-action-icon critical">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h6>Intervention Queue</h6>
+                    <p class="text-muted mb-0">Manage at-risk students</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="beacon-action-card" onclick="window.location.href='beacon-risk-analytics.html'">
+                    <div class="beacon-action-icon warning">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h6>Risk Analytics</h6>
+                    <p class="text-muted mb-0">View detailed trends</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="beacon-action-card">
+                    <div class="beacon-action-icon success">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <h6>Active Interventions</h6>
+                    <p class="text-muted mb-0" id="activeInterventionsCount">0 in progress</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Class Risk Heatmap -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">
+                <i class="bi bi-grid-3x3-gap me-2"></i> Class Risk Distribution
+            </h5>
+            <div id="beaconHeatmap" class="beacon-heatmap">
+                <!-- Heatmap will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Student Risk List -->
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">
+                    <i class="bi bi-people me-2"></i> Student Risk Scores
+                </h5>
+                <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm" id="riskFilter" style="width: 150px;">
+                        <option value="all">All Risk Levels</option>
+                        <option value="Critical">Critical</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <input type="text" 
+                           class="form-control form-control-sm" 
+                           id="studentSearch" 
+                           placeholder="Search students..."
+                           style="width: 200px;">
+                </div>
+            </div>
+            
+            <div id="studentRiskList" class="beacon-student-list">
+                <!-- Student list will be rendered here -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .beacon-dark-theme {
+        background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(31, 41, 55, 0.95) 100%);
+    }
+    
+    .beacon-action-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        text-align: center;
+        transition: all var(--transition-normal);
+        cursor: pointer;
+    }
+    
+    .beacon-action-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        border-color: var(--primary-color);
+    }
+    
+    .beacon-action-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .beacon-action-icon.critical {
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+    }
+    
+    .beacon-action-icon.warning {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+    }
+    
+    .beacon-action-icon.success {
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+    }
+    
+    .beacon-heatmap {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+    
+    .heatmap-cell {
+        background: var(--glass-bg);
+        border: 2px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        text-align: center;
+        transition: all var(--transition-normal);
+        cursor: pointer;
+    }
+    
+    .heatmap-cell:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .heatmap-cell.risk-low {
+        border-color: #22c55e;
+        background: rgba(34, 197, 94, 0.1);
+    }
+    
+    .heatmap-cell.risk-medium {
+        border-color: #fbbf24;
+        background: rgba(251, 191, 36, 0.1);
+    }
+    
+    .heatmap-cell.risk-high {
+        border-color: #f97316;
+        background: rgba(249, 115, 22, 0.1);
+    }
+    
+    .heatmap-cell.risk-critical {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+    }
+    
+    .heatmap-cell-count {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .heatmap-cell-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    .beacon-student-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .student-risk-item {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all var(--transition-normal);
+        cursor: pointer;
+    }
+    
+    .student-risk-item:hover {
+        border-color: var(--primary-color);
+        transform: translateX(4px);
+    }
+    
+    .student-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .student-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+    }
+    
+    .student-details h6 {
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+    }
+    
+    .student-details p {
+        margin-bottom: 0;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+    
+    .risk-badge {
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .risk-badge.risk-low {
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+        border: 1px solid #22c55e;
+    }
+    
+    .risk-badge.risk-medium {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+        border: 1px solid #fbbf24;
+    }
+    
+    .risk-badge.risk-high {
+        background: rgba(249, 115, 22, 0.2);
+        color: #f97316;
+        border: 1px solid #f97316;
+    }
+    
+    .risk-badge.risk-critical {
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+        border: 1px solid #ef4444;
+    }
+    
+    .confidence-score {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+</style>
+
+<script src="../assets/js/beacon.js"></script>
+<script>
+    // Initialize Beacon Dashboard
+    (function() {
+        // Setup sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+        
+        // Initialize Beacon components
+        if (typeof Beacon !== 'undefined' && typeof MockAPI !== 'undefined') {
+            const teacherId = 'teacher_1';
+            const riskCalculator = new Beacon.RiskScoreCalculator();
+            const heatmap = new Beacon.BeaconHeatmap(teacherId);
+            
+            let allStudents = [];
+            let currentFilter = 'all';
+            
+            // Load and display student risk scores
+            async function loadStudentRiskScores() {
+                try {
+                    // Get students from mock data
+                    const students = await MockAPI.get('/students');
+                    
+                    // Calculate risk scores for each student
+                    allStudents = students.map(student => {
+                        const studentData = {
+                            attendance: student.attendance || 85,
+                            mastery: student.gpa ? (student.gpa / 4.0) * 100 : 75,
+                            assignments: {
+                                total: 10,
+                                completed: Math.floor(Math.random() * 10) + 5
+                            },
+                            integrity: {
+                                violations: Math.floor(Math.random() * 3)
+                            },
+                            mindshield: {
+                                status: ['Safe', 'Monitor', 'Alert'][Math.floor(Math.random() * 3)]
+                            },
+                            safeRooms: {
+                                engagementScore: Math.floor(Math.random() * 100)
+                            },
+                            examReadiness: {
+                                score: Math.floor(Math.random() * 100)
+                            }
+                        };
+                        
+                        const riskScore = riskCalculator.calculateRiskScore(studentData);
+                        
+                        return {
+                            id: student.id,
+                            name: student.name,
+                            grade: student.grade,
+                            riskLevel: riskScore.level,
+                            riskScore: riskScore.score,
+                            confidence: Math.round(riskScore.confidence * 100),
+                            drivers: riskScore.drivers,
+                            attendance: studentData.attendance,
+                            mastery: Math.round(studentData.mastery)
+                        };
+                    });
+                    
+                    renderStudentList(allStudents);
+                    renderHeatmap(allStudents);
+                    updateActiveInterventionsCount();
+                } catch (error) {
+                    console.error('Error loading student risk scores:', error);
+                    document.getElementById('studentRiskList').innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="bi bi-exclamation-triangle text-warning" style="font-size: 2rem;"></i>
+                            <p class="text-muted mt-2">Error loading student data</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Render student list
+            function renderStudentList(students) {
+                const container = document.getElementById('studentRiskList');
+                
+                if (students.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="bi bi-inbox" style="font-size: 2rem; color: var(--text-secondary);"></i>
+                            <p class="text-muted mt-2">No students match the current filter</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = students.map(student => `
+                    <div class="student-risk-item" data-student-id="${student.id}">
+                        <div class="student-info">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(student.name)}" 
+                                 class="student-avatar" 
+                                 alt="${student.name}">
+                            <div class="student-details">
+                                <h6>${student.name}</h6>
+                                <p>Grade ${student.grade} • Attendance: ${student.attendance}% • Mastery: ${student.mastery}%</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="text-end">
+                                <div class="risk-badge ${Beacon.getRiskColorClass(student.riskLevel)}">
+                                    ${student.riskLevel}
+                                    <span class="confidence-score">(${student.confidence}%)</span>
+                                </div>
+                                <small class="text-muted d-block mt-1">Risk Score: ${student.riskScore}/100</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary view-drivers-btn" 
+                                    data-student-id="${student.id}"
+                                    title="View Risk Drivers">
+                                <i class="bi bi-bar-chart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Add click handlers for viewing risk drivers
+                container.querySelectorAll('.view-drivers-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const studentId = btn.dataset.studentId;
+                        const student = allStudents.find(s => s.id === studentId);
+                        if (student) {
+                            showRiskDriversModal(student);
+                        }
+                    });
+                });
+                
+                // Add click handlers for student items
+                container.querySelectorAll('.student-risk-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const studentId = item.dataset.studentId;
+                        window.location.href = `beacon-student-profile.html?studentId=${studentId}`;
+                    });
+                });
+            }
+            
+            // Show risk drivers modal
+            function showRiskDriversModal(student) {
+                const driverLabels = {
+                    attendanceDrop: 'Attendance Drop',
+                    lowMastery: 'Low Mastery',
+                    assignmentGaps: 'Assignment Gaps',
+                    integrityViolations: 'Integrity Violations',
+                    mindshieldDistress: 'MindShield Distress',
+                    lowSafeRoomEngagement: 'Low Safe Room Engagement',
+                    lowExamReadiness: 'Low Exam Readiness'
+                };
+                
+                const driversHtml = Object.entries(student.drivers)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([key, value]) => `
+                        <div class="driver-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>${driverLabels[key]}</span>
+                                <strong>${value}%</strong>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar ${value > 20 ? 'bg-danger' : value > 10 ? 'bg-warning' : 'bg-success'}" 
+                                     style="width: ${value}%"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                
+                const modalHtml = `
+                    <div class="modal fade" id="riskDriversModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content" style="background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border);">
+                                <div class="modal-header border-0">
+                                    <h5 class="modal-title">Risk Drivers - ${student.name}</h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>Overall Risk Score</span>
+                                            <span class="risk-badge ${Beacon.getRiskColorClass(student.riskLevel)}">
+                                                ${student.riskLevel} (${student.riskScore}/100)
+                                            </span>
+                                        </div>
+                                        <small class="text-muted">Confidence: ${student.confidence}%</small>
+                                    </div>
+                                    <hr style="border-color: var(--glass-border);">
+                                    <h6 class="mb-3">Risk Driver Breakdown</h6>
+                                    ${driversHtml}
+                                    <div class="alert alert-info mt-3" style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3);">
+                                        <small><i class="bi bi-info-circle me-1"></i> Percentages show each driver's contribution to overall risk.</small>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary" onclick="window.location.href='beacon-student-profile.html?studentId=${student.id}'">
+                                        View Full Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Remove existing modal if any
+                const existingModal = document.getElementById('riskDriversModal');
+                if (existingModal) {
+                    existingModal.remove();
+                }
+                
+                // Add modal to body
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('riskDriversModal'));
+                modal.show();
+                
+                // Clean up modal after it's hidden
+                document.getElementById('riskDriversModal').addEventListener('hidden.bs.modal', function() {
+                    this.remove();
+                });
+            }
+            
+            // Render heatmap
+            function renderHeatmap(students) {
+                const distribution = {
+                    Low: students.filter(s => s.riskLevel === 'Low'),
+                    Medium: students.filter(s => s.riskLevel === 'Medium'),
+                    High: students.filter(s => s.riskLevel === 'High'),
+                    Critical: students.filter(s => s.riskLevel === 'Critical')
+                };
+                
+                heatmap.render(document.getElementById('beaconHeatmap'), distribution);
+                
+                // Add click handlers for heatmap cells
+                document.querySelectorAll('.heatmap-cell').forEach(cell => {
+                    cell.addEventListener('click', () => {
+                        const riskLevel = cell.dataset.riskLevel;
+                        document.getElementById('riskFilter').value = riskLevel;
+                        filterStudents(riskLevel);
+                    });
+                });
+            }
+            
+            // Filter students by risk level
+            function filterStudents(riskLevel) {
+                currentFilter = riskLevel;
+                const filtered = riskLevel === 'all' 
+                    ? allStudents 
+                    : allStudents.filter(s => s.riskLevel === riskLevel);
+                renderStudentList(filtered);
+            }
+            
+            // Search students
+            function searchStudents(query) {
+                const searchTerm = query.toLowerCase();
+                const filtered = allStudents.filter(s => {
+                    const matchesSearch = s.name.toLowerCase().includes(searchTerm);
+                    const matchesFilter = currentFilter === 'all' || s.riskLevel === currentFilter;
+                    return matchesSearch && matchesFilter;
+                });
+                renderStudentList(filtered);
+            }
+            
+            // Update active interventions count
+            function updateActiveInterventionsCount() {
+                const highRiskCount = allStudents.filter(s => 
+                    s.riskLevel === 'High' || s.riskLevel === 'Critical'
+                ).length;
+                document.getElementById('activeInterventionsCount').textContent = 
+                    `${highRiskCount} students need attention`;
+            }
+            
+            // Setup event listeners
+            document.getElementById('riskFilter').addEventListener('change', (e) => {
+                filterStudents(e.target.value);
+            });
+            
+            document.getElementById('studentSearch').addEventListener('input', (e) => {
+                searchStudents(e.target.value);
+            });
+            
+            // Load data on page load
+            loadStudentRiskScores();
+        }
+    })();
+</script>

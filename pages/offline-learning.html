@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Offline Learning</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #1e293b;
+            --card-bg: #2d3748;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-card .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card .icon.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .stat-card .icon.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .stat-card .icon.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .stat-card .icon.info {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        
+        .stat-card p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-card h5 {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .package-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .package-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        
+        .package-card.downloaded {
+            border-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .package-card .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .package-card .package-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-card .package-meta {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .package-card .package-meta i {
+            margin-right: 0.5rem;
+        }
+        
+        .package-card .package-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .package-card .package-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .package-card .size-badge {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .package-card .downloaded-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .download-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .sync-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sync-info .sync-time {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .sync-info .sync-details {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: white;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .tab-content {
+            margin-top: 1.5rem;
+        }
+        
+        .nav-tabs .nav-link {
+            color: #64748b;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: transparent;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1><i class="bi bi-cloud-download-fill me-3"></i>Offline Learning</h1>
+                    <p class="subtitle mb-0">Download content packages for offline access</p>
+                </div>
+                <a href="#student-dashboard" class="back-button">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+        
+        <!-- Loading State -->
+        <div id="loadingState" class="loading">
+            <div class="spinner-border text-light" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3">Loading offline content data...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div id="errorState" class="error-message" style="display: none;">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <span id="errorMessage">Failed to load offline content data.</span>
+        </div>
+        
+        <!-- Success State -->
+        <div id="successState" class="success-message" style="display: none;">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <span id="successMessage">Operation completed successfully.</span>
+        </div>
+        
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Quick Stats -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon primary">
+                            <i class="bi bi-box-seam-fill"></i>
+                        </div>
+                        <h3 id="totalPackages">--</h3>
+                        <p>Total Packages</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon success">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <h3 id="downloadedPackages">--</h3>
+                        <p>Downloaded</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon warning">
+                            <i class="bi bi-hdd-fill"></i>
+                        </div>
+                        <h3 id="totalSize">--</h3>
+                        <p>Total Size (MB)</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon info">
+                            <i class="bi bi-hdd-stack-fill"></i>
+                        </div>
+                        <h3 id="availableStorage">--</h3>
+                        <p>Available (MB)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sync Status -->
+            <div class="section-card">
+                <h5><i class="bi bi-arrow-repeat me-2"></i>Sync Status</h5>
+                <div class="sync-info">
+                    <div class="sync-time">
+                        <i class="bi bi-clock-fill me-2"></i>Last Sync: <span id="lastSync">--</span>
+                    </div>
+                    <div class="sync-details">
+                        <span id="syncDetails">Sync information loading...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs for Available and Downloaded Packages -->
+            <div class="section-card">
+                <ul class="nav nav-tabs" id="packageTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="available-tab" data-bs-toggle="tab" data-bs-target="#available" type="button" role="tab">
+                            <i class="bi bi-cloud-download me-2"></i>Available Packages
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="downloaded-tab" data-bs-toggle="tab" data-bs-target="#downloaded" type="button" role="tab">
+                            <i class="bi bi-check-circle me-2"></i>Downloaded Packages
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="packageTabsContent">
+                    <!-- Available Packages Tab -->
+                    <div class="tab-pane fade show active" id="available" role="tabpanel">
+                        <div id="availablePackagesContainer"></div>
+                    </div>
+                    
+                    <!-- Downloaded Packages Tab -->
+                    <div class="tab-pane fade" id="downloaded" role="tabpanel">
+                        <div id="downloadedPackagesContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        // Get student_id from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('student_id') || '1'; // Default to 1 for testing
+        
+        // Check for status messages
+        const status = urlParams.get('status');
+        const message = urlParams.get('message');
+        
+        if (status === 'success' && message) {
+            document.getElementById('successState').style.display = 'block';
+            document.getElementById('successMessage').textContent = message;
+        } else if (status === 'error' && message) {
+            document.getElementById('errorState').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+        
+        // Load offline content data
+        function loadOfflineContent() {
+            // Create script element to load data
+            const script = document.createElement('script');
+            script.src = `/api/pree/offline-content/${studentId}.js`;
+            script.onerror = function() {
+                showError('Failed to load offline content data. Please try again.');
+            };
+            script.onload = function() {
+                if (window.__OFFLINE_CONTENT_DATA) {
+                    if (window.__OFFLINE_CONTENT_DATA.error) {
+                        showError(window.__OFFLINE_CONTENT_DATA.error);
+                    } else {
+                        renderOfflineContent(window.__OFFLINE_CONTENT_DATA);
+                    }
+                } else {
+                    showError('No data received from server.');
+                }
+            };
+            document.head.appendChild(script);
+        }
+        
+        function showError(message) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+        
+        function renderOfflineContent(data) {
+            // Hide loading, show content
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            
+            // Update stats
+            document.getElementById('totalPackages').textContent = data.statistics.total_packages_available;
+            document.getElementById('downloadedPackages').textContent = data.statistics.packages_downloaded;
+            document.getElementById('totalSize').textContent = Math.round(data.statistics.total_size_downloaded_mb);
+            document.getElementById('availableStorage').textContent = data.sync_status.available_storage_mb;
+            
+            // Update sync status
+            document.getElementById('lastSync').textContent = new Date(data.sync_status.last_sync).toLocaleString();
+            document.getElementById('syncDetails').innerHTML = `
+                Auto-sync: ${data.sync_status.auto_sync ? 'Enabled' : 'Disabled'} | 
+                Next sync: ${new Date(data.sync_status.next_sync).toLocaleString()} | 
+                Downloaded: ${Math.round(data.sync_status.total_downloaded_size_mb)} MB
+            `;
+            
+            // Render available packages
+            renderAvailablePackages(data.packages, data.downloaded_packages);
+            
+            // Render downloaded packages
+            renderDownloadedPackages(data.downloaded_packages);
+        }
+        
+        function renderAvailablePackages(packages, downloadedPackages) {
+            const container = document.getElementById('availablePackagesContainer');
+            container.innerHTML = '';
+            
+            if (packages.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>No packages available at this time.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Get IDs of downloaded packages
+            const downloadedIds = new Set(downloadedPackages.map(p => p.id));
+            
+            packages.forEach(pkg => {
+                const isDownloaded = downloadedIds.has(pkg.id);
+                
+                const card = document.createElement('div');
+                card.className = `package-card ${isDownloaded ? 'downloaded' : ''}`;
+                
+                card.innerHTML = `
+                    <div class="package-header">
+                        <div>
+                            <div class="package-title">
+                                <i class="bi bi-box-seam me-2"></i>${pkg.package_name}
+                            </div>
+                            <div class="package-meta">
+                                <i class="bi bi-tag-fill"></i>${pkg.subject}
+                                <span class="ms-3"><i class="bi bi-file-earmark-fill"></i>${pkg.content_type || 'mixed'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-description">
+                        ${pkg.description || 'Comprehensive learning materials for ' + pkg.subject}
+                    </div>
+                    <div class="package-footer">
+                        <span class="size-badge">
+                            <i class="bi bi-hdd-fill me-2"></i>${pkg.size_mb} MB
+                        </span>
+                        ${isDownloaded 
+                            ? '<span class="downloaded-badge"><i class="bi bi-check-circle-fill me-2"></i>Downloaded</span>'
+                            : `<button class="download-btn" onclick="downloadPackage(${pkg.id}, '${pkg.package_name}')">
+                                <i class="bi bi-download me-2"></i>Download
+                               </button>`
+                        }
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function renderDownloadedPackages(packages) {
+            const container = document.getElementById('downloadedPackagesContainer');
+            container.innerHTML = '';
+            
+            if (packages.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>No packages downloaded yet. Download packages from the Available Packages tab.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            packages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = 'package-card downloaded';
+                
+                card.innerHTML = `
+                    <div class="package-header">
+                        <div>
+                            <div class="package-title">
+                                <i class="bi bi-check-circle-fill me-2 text-success"></i>${pkg.package_name}
+                            </div>
+                            <div class="package-meta">
+                                <i class="bi bi-tag-fill"></i>${pkg.subject}
+                                <span class="ms-3"><i class="bi bi-calendar-fill"></i>Downloaded: ${new Date(pkg.download_date).toLocaleDateString()}</span>
+                                <span class="ms-3"><i class="bi bi-clock-fill"></i>Last accessed: ${new Date(pkg.last_accessed).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-footer">
+                        <span class="size-badge">
+                            <i class="bi bi-hdd-fill me-2"></i>${pkg.size_mb} MB
+                        </span>
+                        <span class="downloaded-badge">
+                            <i class="bi bi-check-circle-fill me-2"></i>${pkg.status}
+                        </span>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function downloadPackage(packageId, packageName) {
+            if (confirm(`Download package "${packageName}"?\n\nThis will prepare the package for offline access.`)) {
+                // Create form and submit
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/api/pree/offline-content/download';
+                
+                const studentIdInput = document.createElement('input');
+                studentIdInput.type = 'hidden';
+                studentIdInput.name = 'student_id';
+                studentIdInput.value = studentId;
+                form.appendChild(studentIdInput);
+                
+                const packageIdInput = document.createElement('input');
+                packageIdInput.type = 'hidden';
+                packageIdInput.name = 'package_id';
+                packageIdInput.value = packageId;
+                form.appendChild(packageIdInput);
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+        
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOfflineContent();
+        });
+    </script>
+</body>
+</html>

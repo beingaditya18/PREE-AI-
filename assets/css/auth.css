@@ -1,0 +1,147 @@
+/* ============================================
+   PREE AI - Authentication Pages Styles
+   ============================================ */
+
+.auth-page {
+    min-height: 100vh;
+    position: relative;
+}
+
+.auth-page::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.auth-page::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 10s ease-in-out infinite reverse;
+}
+
+.auth-form {
+    position: relative;
+    z-index: 1;
+}
+
+/* Form Controls */
+.form-control-glass:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.form-check-input {
+    background-color: rgba(30, 41, 59, 0.4);
+    border-color: var(--glass-border);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Role Selection Buttons */
+.btn-check:checked + .btn-secondary-glass {
+    background: rgba(99, 102, 241, 0.3);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+/* Divider */
+.divider {
+    position: relative;
+    text-align: center;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--glass-border);
+}
+
+.divider-text {
+    position: relative;
+    display: inline-block;
+    padding: 0 1rem;
+    background: var(--bg-primary);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Password Strength Indicator */
+.progress-glass {
+    height: 4px;
+}
+
+/* Input Group */
+.input-group .form-control-glass {
+    border-right: none;
+}
+
+.input-group .btn-secondary-glass {
+    border-left: 1px solid var(--glass-border);
+}
+
+/* Social Buttons */
+.btn-secondary-glass i {
+    font-size: 1.125rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+    .auth-page::before,
+    .auth-page::after {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .glass-card {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Loading State */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Invalid Feedback */
+.invalid-feedback {
+    display: none;
+    color: var(--danger-color);
+    font-size: var(--font-size-sm);
+    margin-top: 0.25rem;
+}
+
+.form-control.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}

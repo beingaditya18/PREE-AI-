@@ -1,0 +1,277 @@
+<!-- Reusable Header Component -->
+<header class="dashboard-header mb-4">
+    <div class="d-flex align-items-center">
+        <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+            <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+        </button>
+        <div class="d-flex align-items-center">
+            <i class="bi bi-shield-check text-primary me-2" style="font-size: 1.5rem;"></i>
+            <h4 class="mb-0">PREE AI</h4>
+        </div>
+    </div>
+    
+    <!-- Navigation Links (Desktop) -->
+    <nav class="navbar-menu d-none d-lg-flex align-items-center gap-3">
+        <a href="/pages/student-dashboard.html" class="nav-link-header" id="navDashboard">
+            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+        </a>
+        <a href="/pages/lumina-main.html" class="nav-link-header">
+            <i class="bi bi-lightbulb me-1"></i> Lumina
+        </a>
+        <a href="/pages/beacon-dashboard.html" class="nav-link-header">
+            <i class="bi bi-radar me-1"></i> Beacon
+        </a>
+        <div class="dropdown">
+            <button class="nav-link-header dropdown-toggle" data-bs-toggle="dropdown" aria-label="PREE AI Tools">
+                <i class="bi bi-grid-3x3-gap me-1"></i> PREE AI Tools
+            </button>
+            <ul class="dropdown-menu dropdown-menu-glass">
+                <li><a class="dropdown-item-glass" href="/pages/exam-intelligence.html"><i class="bi bi-file-earmark-text me-2"></i> Exam Intelligence</a></li>
+                <li><a class="dropdown-item-glass" href="/pages/adaptive-test.html"><i class="bi bi-clipboard-check me-2"></i> Adaptive Tests</a></li>
+                <li><a class="dropdown-item-glass" href="/pages/video-learning.html"><i class="bi bi-play-circle me-2"></i> Video Learning</a></li>
+                <li><a class="dropdown-item-glass" href="/pages/hybrid-doubt.html"><i class="bi bi-question-circle me-2"></i> Doubt Engine</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item-glass" href="/pages/scholarships.html"><i class="bi bi-award me-2"></i> Scholarships</a></li>
+                <li><a class="dropdown-item-glass" href="/pages/study-planner.html"><i class="bi bi-calendar-check me-2"></i> Study Planner</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="d-flex align-items-center gap-3">
+        <!-- Language Selector -->
+        <div class="dropdown">
+            <button class="btn btn-link text-white" data-bs-toggle="dropdown" aria-label="Select Language">
+                <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                <li><a class="dropdown-item-glass" href="#" data-lang="en">English</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="hi">Hindi</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="ta">Tamil</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="te">Telugu</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="kn">Kannada</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="bn">Bengali</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="mr">Marathi</a></li>
+                <li><a class="dropdown-item-glass" href="#" data-lang="gu">Gujarati</a></li>
+            </ul>
+        </div>
+        
+        <!-- Notifications -->
+        <button class="btn btn-link text-white position-relative" id="notificationBtn" aria-label="Notifications">
+            <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationBadge">
+                0
+            </span>
+        </button>
+        
+        <!-- User Profile Dropdown -->
+        <div class="dropdown">
+            <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown" aria-label="User Menu">
+                <img src="https://ui-avatars.com/api/?name=User" 
+                     class="rounded-circle me-2" 
+                     width="32" 
+                     height="32" 
+                     alt="Profile"
+                     id="userAvatar">
+                <span class="d-none d-md-inline" id="userName">Loading...</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                <li><a class="dropdown-item-glass" href="/pages/profile.html"><i class="bi bi-person me-2"></i> Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item-glass" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<script>
+// Load user info from session and handle logout
+(function() {
+    async function loadUserInfo() {
+        try {
+            const response = await fetch('/auth/me');
+            const data = await response.json();
+            
+            if (data.authenticated && data.user) {
+                const userNameEl = document.getElementById('userName');
+                const userAvatarEl = document.getElementById('userAvatar');
+                
+                if (userNameEl) {
+                    userNameEl.textContent = data.user.username;
+                }
+                
+                if (userAvatarEl) {
+                    userAvatarEl.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.user.username)}`;
+                    userAvatarEl.alt = data.user.username;
+                }
+                
+                // Update dashboard link based on role
+                const navDashboard = document.getElementById('navDashboard');
+                if (navDashboard && data.user.role) {
+                    if (data.user.role === 'student') {
+                        navDashboard.href = `/pages/student-dashboard.html?student_id=${data.user.id}`;
+                    } else if (data.user.role === 'teacher') {
+                        navDashboard.href = `/pages/teacher-dashboard.html?teacher_id=${data.user.id}`;
+                    } else if (data.user.role === 'admin') {
+                        navDashboard.href = `/pages/admin-dashboard.html?admin_id=${data.user.id}`;
+                    }
+                }
+            } else {
+                // User not authenticated, show default
+                const userNameEl = document.getElementById('userName');
+                if (userNameEl) {
+                    userNameEl.textContent = 'Guest';
+                }
+            }
+        } catch (error) {
+            console.error('Failed to load user info:', error);
+            const userNameEl = document.getElementById('userName');
+            if (userNameEl) {
+                userNameEl.textContent = 'User';
+            }
+        }
+    }
+    
+    function setupLogout() {
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                try {
+                    const response = await fetch('/api/auth/logout');
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        window.location.href = data.redirect || '/pages/login.html';
+                    } else {
+                        console.error('Logout failed:', data.error);
+                        window.location.href = '/pages/login.html';
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    window.location.href = '/pages/login.html';
+                }
+            });
+        }
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserInfo();
+            setupLogout();
+        });
+    } else {
+        loadUserInfo();
+        setupLogout();
+    }
+})();
+</script>
+
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(10px);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    
+    .dashboard-header h4 {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+    
+    .navbar-menu {
+        flex: 1;
+        justify-content: center;
+        max-width: 600px;
+        margin: 0 2rem;
+    }
+    
+    .nav-link-header {
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .nav-link-header:hover {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--text-primary);
+    }
+    
+    .nav-link-header.active {
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary-light);
+    }
+    
+    .btn-link {
+        text-decoration: none;
+        padding: 0.5rem;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+    }
+    
+    .btn-link:hover {
+        background: rgba(99, 102, 241, 0.1);
+    }
+    
+    .dropdown-menu-glass {
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: var(--radius-md);
+        padding: 0.5rem;
+        min-width: 200px;
+    }
+    
+    .dropdown-item-glass {
+        color: var(--text-secondary);
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        transition: all var(--transition-fast);
+        display: flex;
+        align-items: center;
+    }
+    
+    .dropdown-item-glass:hover {
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--text-primary);
+    }
+    
+    .dropdown-divider {
+        border-color: rgba(148, 163, 184, 0.2);
+        margin: 0.5rem 0;
+    }
+    
+    @media (max-width: 991px) {
+        .dashboard-header {
+            padding: 0.75rem 1rem;
+        }
+        
+        .dashboard-header h4 {
+            font-size: 1.1rem;
+        }
+        
+        .navbar-menu {
+            display: none !important;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .dashboard-header h4 {
+            font-size: 1rem;
+        }
+    }
+</style>

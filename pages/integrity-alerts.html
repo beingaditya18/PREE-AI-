@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrity Alerts - PREE AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Integrity Alerts Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar" id="teacherSidebar">
+            <div class="p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                    <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+                </div>
+                
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="teacher-dashboard.html">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="#class-management">
+                        <i class="bi bi-people me-2"></i> Class Management
+                    </a>
+                    <a class="nav-link" href="class-analytics.html">
+                        <i class="bi bi-graph-up me-2"></i> Analytics
+                    </a>
+                    <a class="nav-link" href="interventions.html">
+                        <i class="bi bi-heart-pulse me-2"></i> Interventions
+                    </a>
+                    <a class="nav-link active" href="integrity-alerts.html">
+                        <i class="bi bi-shield-exclamation me-2"></i> Integrity Alerts
+                    </a>
+                    <a class="nav-link" href="#assignments">
+                        <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                    </a>
+                    <a class="nav-link" href="#safe-rooms-monitor">
+                        <i class="bi bi-chat-square-dots me-2"></i> Safe Rooms
+                    </a>
+                    <a class="nav-link" href="#reports">
+                        <i class="bi bi-file-bar-graph me-2"></i> Reports
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header mb-4">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                        <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                    </button>
+                    <h4 class="mb-0">
+                        <i class="bi bi-shield-exclamation me-2"></i>
+                        Integrity Alerts
+                    </h4>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Language Selector -->
+                    <div class="dropdown">
+                        <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                            <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                            <li><a class="dropdown-item-glass" href="#">English</a></li>
+                            <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                            <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=Teacher" 
+                                 class="rounded-circle me-2" 
+                                 width="32" 
+                                 height="32" 
+                                 alt="Profile">
+                            <span class="d-none d-md-inline">Teacher</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                            <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                            <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item-glass" href="../pages/landing.html">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Alert Summary Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Pending Alerts</div>
+                            <div class="stat-value" id="pendingAlertsCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="bi bi-shield-exclamation"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Under Review</div>
+                            <div class="stat-value" id="reviewingAlertsCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Resolved Today</div>
+                            <div class="stat-value" id="resolvedTodayCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="bi bi-graph-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Avg Originality</div>
+                            <div class="stat-value" id="avgOriginalityScore">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="glass-card mb-4">
+                <div class="card-body-glass">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="alertSearch" placeholder="Search by student name or assignment...">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="severityFilter">
+                                <option value="all">All Severities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="statusFilter">
+                                <option value="pending">Pending</option>
+                                <option value="reviewing">Under Review</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="all">All Status</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="typeFilter">
+                                <option value="all">All Types</option>
+                                <option value="originality">Low Originality</option>
+                                <option value="citation">Citation Errors</option>
+                                <option value="pattern">Suspicious Pattern</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" id="refreshBtn">
+                                <i class="bi bi-arrow-clockwise me-2"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts List -->
+            <div class="glass-card">
+                <div class="card-header-glass">
+                    <h5 class="mb-0">Flagged Submissions</h5>
+                </div>
+                <div class="card-body-glass">
+                    <div id="alertsList">
+                        <!-- Alerts will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Evidence Viewer Modal -->
+    <div class="modal fade" id="evidenceModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content modal-glass">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-shield-exclamation me-2"></i>
+                        Integrity Evidence Viewer
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Student and Assignment Info -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <div class="info-label">Student</div>
+                                <div class="info-value" id="modalStudentName">-</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <div class="info-label">Assignment</div>
+                                <div class="info-value" id="modalAssignmentTitle">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Originality Score -->
+                    <div class="glass-card mb-4">
+                        <div class="card-header-glass">
+                            <h6 class="mb-0">Originality Analysis</h6>
+                        </div>
+                        <div class="card-body-glass">
+                            <div class="row align-items-center">
+                                <div class="col-md-3 text-center">
+                                    <div class="originality-score-display" id="modalOriginalityScore">
+                                        <div class="score-circle">
+                                            <span class="score-value">0%</span>
+                                        </div>
+                                        <div class="score-label mt-2">Originality Score</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div id="modalMatchedSources">
+                                        <!-- Matched sources will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-Side Comparison -->
+                    <div class="glass-card mb-4" id="comparisonSection" style="display: none;">
+                        <div class="card-header-glass">
+                            <h6 class="mb-0">Side-by-Side Comparison</h6>
+                        </div>
+                        <div class="card-body-glass">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-muted mb-3">Student Submission</h6>
+                                    <div class="comparison-text" id="studentSubmissionText">
+                                        <!-- Student text will be populated here -->
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-muted mb-3">Matched Source</h6>
+                                    <div class="comparison-text" id="matchedSourceText">
+                                        <!-- Matched source text will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Citation Errors -->
+                    <div class="glass-card mb-4">
+                        <div class="card-header-glass">
+                            <h6 class="mb-0">Citation Analysis</h6>
+                        </div>
+                        <div class="card-body-glass">
+                            <div id="modalCitationErrors">
+                                <!-- Citation errors will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Notes -->
+                    <div class="glass-card">
+                        <div class="card-header-glass">
+                            <h6 class="mb-0">Teacher Notes</h6>
+                        </div>
+                        <div class="card-body-glass">
+                            <textarea class="form-control" id="teacherNotes" rows="4" placeholder="Add your notes about this alert..."></textarea>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Notes are private and only visible to teachers
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" id="approveBtn">
+                        <i class="bi bi-check-circle me-2"></i>Approve
+                    </button>
+                    <button type="button" class="btn btn-warning" id="flagForReviewBtn">
+                        <i class="bi bi-flag me-2"></i>Flag for Review
+                    </button>
+                    <button type="button" class="btn btn-danger" id="rejectBtn">
+                        <i class="bi bi-x-circle me-2"></i>Reject
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/integrity-alerts.js"></script>
+</body>
+</html>

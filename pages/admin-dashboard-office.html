@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Office Dashboard - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+</head>
+<body class="dark-theme">
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="adminSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-building text-danger" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-danger">Office Portal</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Administrative System</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#student-registration" data-section="student-registration">
+                    <i class="bi bi-person-plus me-2"></i> Student Registration
+                </a>
+                <a class="nav-link" href="#parent-income" data-section="parent-income">
+                    <i class="bi bi-cash-stack me-2"></i> Parent Income
+                </a>
+                <a class="nav-link" href="#fee-management" data-section="fee-management">
+                    <i class="bi bi-credit-card me-2"></i> Fee Management
+                </a>
+                <a class="nav-link" href="#scholarship" data-section="scholarship">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#staff-management" data-section="staff-management">
+                    <i class="bi bi-people me-2"></i> Staff Management
+                </a>
+                <a class="nav-link" href="#reports" data-section="reports">
+                    <i class="bi bi-file-earmark-bar-graph me-2"></i> Reports
+                </a>
+                <a class="nav-link" href="#settings" data-section="settings">
+                    <i class="bi bi-gear me-2"></i> Settings
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div>
+                    <h4 class="mb-0">Office Administration</h4>
+                    <p class="text-muted mb-0 small">School Management System</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-primary-glass" id="quickActionBtn">
+                    <i class="bi bi-plus-circle me-2"></i>Quick Action
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle" style="font-size: 1.5rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="/pages/landing.html">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="content-section active">
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-value" id="totalStudents">0</div>
+                            <div class="stat-change text-success">
+                                <i class="bi bi-arrow-up"></i> 12% from last month
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Fee Collection</div>
+                            <div class="stat-value">₹0</div>
+                            <div class="stat-change text-success">
+                                <i class="bi bi-arrow-up"></i> 85% collected
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Scholarships</div>
+                            <div class="stat-value">0</div>
+                            <div class="stat-change text-info">
+                                Active applications
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Staff Members</div>
+                            <div class="stat-value">0</div>
+                            <div class="stat-change text-muted">
+                                Teaching & Non-teaching
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row g-4 mb-4">
+                <div class="col-12">
+                    <div class="glass-card p-4">
+                        <h5 class="mb-3"><i class="bi bi-lightning-charge me-2"></i>Quick Actions</h5>
+                        <div class="row g-3">
+                            <div class="col-md-3 col-sm-6">
+                                <button class="btn btn-action-card w-100" data-action="register-student">
+                                    <div class="action-card-icon primary">
+                                        <i class="bi bi-person-plus"></i>
+                                    </div>
+                                    <div class="action-card-text">
+                                        <div class="action-card-title">Register Student</div>
+                                        <div class="action-card-subtitle">New admission</div>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <button class="btn btn-action-card w-100" data-action="collect-fee">
+                                    <div class="action-card-icon success">
+                                        <i class="bi bi-cash"></i>
+                                    </div>
+                                    <div class="action-card-text">
+                                        <div class="action-card-title">Collect Fee</div>
+                                        <div class="action-card-subtitle">Payment entry</div>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <button class="btn btn-action-card w-100" data-action="add-staff">
+                                    <div class="action-card-icon warning">
+                                        <i class="bi bi-person-badge"></i>
+                                    </div>
+                                    <div class="action-card-text">
+                                        <div class="action-card-title">Add Staff</div>
+                                        <div class="action-card-subtitle">New employee</div>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <button class="btn btn-action-card w-100" data-action="generate-report">
+                                    <div class="action-card-icon danger">
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                    </div>
+                                    <div class="action-card-text">
+                                        <div class="action-card-title">Generate Report</div>
+                                        <div class="action-card-subtitle">Export data</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities & Pending Tasks -->
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="glass-card p-4">
+                        <h5 class="mb-3"><i class="bi bi-clock-history me-2"></i>Recent Activities</h5>
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Activity</th>
+                                        <th>User</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentActivities">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted">No recent activities</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-4">
+                        <h5 class="mb-3"><i class="bi bi-list-check me-2"></i>Pending Tasks</h5>
+                        <div id="pendingTasks">
+                            <p class="text-muted text-center">No pending tasks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Registration Section -->
+        <div id="student-registration-section" class="content-section">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0"><i class="bi bi-person-plus me-2"></i>Student Registration</h5>
+                    <button class="btn btn-primary-glass" id="newStudentBtn">
+                        <i class="bi bi-plus-circle me-2"></i>New Student
+                    </button>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="studentRegistrationForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Student Name *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Date of Birth *</label>
+                        <input type="date" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Gender *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Class *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Class 1</option>
+                            <option>Class 2</option>
+                            <option>Class 3</option>
+                            <option>Class 4</option>
+                            <option>Class 5</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Section</label>
+                        <select class="form-select form-control-glass">
+                            <option value="">Select...</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Roll Number</label>
+                        <input type="text" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Father's Name *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Mother's Name *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Contact Number *</label>
+                        <input type="tel" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Email</label>
+                        <input type="email" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label-glass">Address *</label>
+                        <textarea class="form-control form-control-glass" rows="2" required></textarea>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Aadhar Number</label>
+                        <input type="text" class="form-control form-control-glass" maxlength="12">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Previous School</label>
+                        <input type="text" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Admission Date *</label>
+                        <input type="date" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-glass">
+                            <i class="bi bi-check-circle me-2"></i>Register Student
+                        </button>
+                        <button type="reset" class="btn btn-secondary-glass ms-2">
+                            <i class="bi bi-x-circle me-2"></i>Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Student List -->
+            <div class="glass-card p-4 mt-4">
+                <h5 class="mb-3"><i class="bi bi-list me-2"></i>Registered Students</h5>
+                <div class="table-responsive">
+                    <table class="table table-glass">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentList">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No students registered</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Income Section -->
+        <div id="parent-income-section" class="content-section">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0"><i class="bi bi-cash-stack me-2"></i>Parent Income Management</h5>
+                    <button class="btn btn-primary-glass" id="addIncomeBtn">
+                        <i class="bi bi-plus-circle me-2"></i>Add Income Record
+                    </button>
+                </div>
+
+                <!-- Income Entry Form -->
+                <form id="incomeForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Student Name *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select Student...</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Parent/Guardian Name *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Relationship *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Father</option>
+                            <option>Mother</option>
+                            <option>Guardian</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Annual Income (₹) *</label>
+                        <input type="number" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Income Category *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Below 1 Lakh</option>
+                            <option>1-3 Lakhs</option>
+                            <option>3-5 Lakhs</option>
+                            <option>5-10 Lakhs</option>
+                            <option>Above 10 Lakhs</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Occupation *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Income Certificate Number</label>
+                        <input type="text" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Certificate Issue Date</label>
+                        <input type="date" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Upload Income Certificate</label>
+                        <input type="file" class="form-control form-control-glass" accept=".pdf,.jpg,.png">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Fee Category Assignment</label>
+                        <select class="form-select form-control-glass">
+                            <option value="">Auto-assign based on income</option>
+                            <option>General</option>
+                            <option>EWS (Economically Weaker Section)</option>
+                            <option>BPL (Below Poverty Line)</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label-glass">Remarks</label>
+                        <textarea class="form-control form-control-glass" rows="2"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-glass">
+                            <i class="bi bi-check-circle me-2"></i>Save Income Record
+                        </button>
+                        <button type="reset" class="btn btn-secondary-glass ms-2">
+                            <i class="bi bi-x-circle me-2"></i>Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Income Records List -->
+            <div class="glass-card p-4 mt-4">
+                <h5 class="mb-3"><i class="bi bi-list me-2"></i>Income Records</h5>
+                <div class="table-responsive">
+                    <table class="table table-glass">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Parent</th>
+                                <th>Annual Income</th>
+                                <th>Category</th>
+                                <th>Fee Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incomeList">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No income records found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fee Management Section -->
+        <div id="fee-management-section" class="content-section">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Collected</div>
+                            <div class="stat-value">₹0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Pending</div>
+                            <div class="stat-value">₹0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Overdue</div>
+                            <div class="stat-value">₹0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="bi bi-percent"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Collection Rate</div>
+                            <div class="stat-value">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0"><i class="bi bi-credit-card me-2"></i>Fee Collection</h5>
+                    <button class="btn btn-primary-glass" id="collectFeeBtn">
+                        <i class="bi bi-cash me-2"></i>Collect Fee
+                    </button>
+                </div>
+
+                <!-- Fee Collection Form -->
+                <form id="feeCollectionForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Student *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select Student...</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Fee Type *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Tuition Fee</option>
+                            <option>Admission Fee</option>
+                            <option>Exam Fee</option>
+                            <option>Transport Fee</option>
+                            <option>Library Fee</option>
+                            <option>Sports Fee</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Amount (₹) *</label>
+                        <input type="number" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Payment Mode *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Cash</option>
+                            <option>Cheque</option>
+                            <option>Online Transfer</option>
+                            <option>UPI</option>
+                            <option>Card</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Transaction ID</label>
+                        <input type="text" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Payment Date *</label>
+                        <input type="date" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label-glass">Remarks</label>
+                        <textarea class="form-control form-control-glass" rows="2"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-glass">
+                            <i class="bi bi-check-circle me-2"></i>Record Payment
+                        </button>
+                        <button type="button" class="btn btn-success-glass ms-2">
+                            <i class="bi bi-printer me-2"></i>Print Receipt
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Fee Records -->
+            <div class="glass-card p-4 mt-4">
+                <h5 class="mb-3"><i class="bi bi-list me-2"></i>Recent Transactions</h5>
+                <div class="table-responsive">
+                    <table class="table table-glass">
+                        <thead>
+                            <tr>
+                                <th>Receipt No</th>
+                                <th>Student</th>
+                                <th>Fee Type</th>
+                                <th>Amount</th>
+                                <th>Mode</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeTransactions">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">No transactions found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scholarship Section -->
+        <div id="scholarship-section" class="content-section">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0"><i class="bi bi-trophy me-2"></i>Scholarship Management</h5>
+                    <button class="btn btn-primary-glass" id="newScholarshipBtn">
+                        <i class="bi bi-plus-circle me-2"></i>New Application
+                    </button>
+                </div>
+
+                <!-- Scholarship Application Form -->
+                <form id="scholarshipForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Student *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select Student...</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Scholarship Type *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Merit-Based</option>
+                            <option>Need-Based</option>
+                            <option>Sports</option>
+                            <option>Government Scheme</option>
+                            <option>Minority</option>
+                            <option>SC/ST</option>
+                            <option>OBC</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Amount (₹) *</label>
+                        <input type="number" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Academic Year *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>2025-2026</option>
+                            <option>2024-2025</option>
+                            <option>2023-2024</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Application Date *</label>
+                        <input type="date" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Eligibility Criteria</label>
+                        <textarea class="form-control form-control-glass" rows="2"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-glass">Documents Submitted</label>
+                        <textarea class="form-control form-control-glass" rows="2"></textarea>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Status *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option>Pending</option>
+                            <option>Under Review</option>
+                            <option>Approved</option>
+                            <option>Rejected</option>
+                            <option>Disbursed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Approval Date</label>
+                        <input type="date" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Disbursement Date</label>
+                        <input type="date" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-glass">
+                            <i class="bi bi-check-circle me-2"></i>Save Application
+                        </button>
+                        <button type="reset" class="btn btn-secondary-glass ms-2">
+                            <i class="bi bi-x-circle me-2"></i>Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Scholarship Applications List -->
+            <div class="glass-card p-4 mt-4">
+                <h5 class="mb-3"><i class="bi bi-list me-2"></i>Scholarship Applications</h5>
+                <div class="table-responsive">
+                    <table class="table table-glass">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Academic Year</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scholarshipList">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No scholarship applications</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Management Section -->
+        <div id="staff-management-section" class="content-section">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0"><i class="bi bi-people me-2"></i>Staff Management</h5>
+                    <button class="btn btn-primary-glass" id="addStaffBtn">
+                        <i class="bi bi-person-plus me-2"></i>Add Staff
+                    </button>
+                </div>
+
+                <!-- Staff Form -->
+                <form id="staffForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Staff Name *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Employee ID *</label>
+                        <input type="text" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Designation *</label>
+                        <select class="form-select form-control-glass" required>
+                            <option value="">Select...</option>
+                            <option>Principal</option>
+                            <option>Vice Principal</option>
+                            <option>Teacher</option>
+                            <option>Lab Assistant</option>
+                            <option>Librarian</option>
+                            <option>Accountant</option>
+                            <option>Clerk</option>
+                            <option>Peon</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Department</label>
+                        <input type="text" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Contact Number *</label>
+                        <input type="tel" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Email *</label>
+                        <input type="email" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Date of Joining *</label>
+                        <input type="date" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Salary (₹) *</label>
+                        <input type="number" class="form-control form-control-glass" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label-glass">Qualification</label>
+                        <input type="text" class="form-control form-control-glass">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-glass">
+                            <i class="bi bi-check-circle me-2"></i>Add Staff Member
+                        </button>
+                        <button type="reset" class="btn btn-secondary-glass ms-2">
+                            <i class="bi bi-x-circle me-2"></i>Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Staff List -->
+            <div class="glass-card p-4 mt-4">
+                <h5 class="mb-3"><i class="bi bi-list me-2"></i>Staff Members</h5>
+                <div class="table-responsive">
+                    <table class="table table-glass">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Designation</th>
+                                <th>Contact</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffList">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No staff members found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports-section" class="content-section">
+            <div class="glass-card p-4">
+                <h5 class="mb-4"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports & Analytics</h5>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="glass-card p-3 text-center">
+                            <i class="bi bi-people text-primary" style="font-size: 3rem;"></i>
+                            <h6 class="mt-3">Student Report</h6>
+                            <p class="text-muted small">Enrollment, attendance, performance</p>
+                            <button class="btn btn-sm btn-primary-glass w-100">Generate</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-3 text-center">
+                            <i class="bi bi-cash-coin text-success" style="font-size: 3rem;"></i>
+                            <h6 class="mt-3">Fee Collection Report</h6>
+                            <p class="text-muted small">Payments, pending, defaulters</p>
+                            <button class="btn btn-sm btn-success-glass w-100">Generate</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-3 text-center">
+                            <i class="bi bi-trophy text-warning" style="font-size: 3rem;"></i>
+                            <h6 class="mt-3">Scholarship Report</h6>
+                            <p class="text-muted small">Applications, approvals, disbursements</p>
+                            <button class="btn btn-sm btn-warning-glass w-100">Generate</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-3 text-center">
+                            <i class="bi bi-people-fill text-danger" style="font-size: 3rem;"></i>
+                            <h6 class="mt-3">Staff Report</h6>
+                            <p class="text-muted small">Attendance, salary, leaves</p>
+                            <button class="btn btn-sm btn-danger-glass w-100">Generate</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-3 text-center">
+                            <i class="bi bi-cash-stack text-info" style="font-size: 3rem;"></i>
+                            <h6 class="mt-3">Income Report</h6>
+                            <p class="text-muted small">Parent income, categories</p>
+                            <button class="btn btn-sm btn-info-glass w-100">Generate</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-3 text-center">
+                            <i class="bi bi-graph-up text-primary" style="font-size: 3rem;"></i>
+                            <h6 class="mt-3">Custom Report</h6>
+                            <p class="text-muted small">Build your own report</p>
+                            <button class="btn btn-sm btn-primary-glass w-100">Create</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings-section" class="content-section">
+            <div class="glass-card p-4">
+                <h5 class="mb-4"><i class="bi bi-gear me-2"></i>System Settings</h5>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="glass-card p-3">
+                            <h6><i class="bi bi-building me-2"></i>School Information</h6>
+                            <form class="mt-3">
+                                <div class="mb-3">
+                                    <label class="form-label-glass">School Name</label>
+                                    <input type="text" class="form-control form-control-glass">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Address</label>
+                                    <textarea class="form-control form-control-glass" rows="2"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Contact Number</label>
+                                    <input type="tel" class="form-control form-control-glass">
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-primary-glass">Save</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card p-3">
+                            <h6><i class="bi bi-calendar me-2"></i>Academic Year</h6>
+                            <form class="mt-3">
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Current Academic Year</label>
+                                    <select class="form-select form-control-glass">
+                                        <option>2025-2026</option>
+                                        <option>2024-2025</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Session Start Date</label>
+                                    <input type="date" class="form-control form-control-glass">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Session End Date</label>
+                                    <input type="date" class="form-control form-control-glass">
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-primary-glass">Save</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card p-3">
+                            <h6><i class="bi bi-cash me-2"></i>Fee Structure</h6>
+                            <form class="mt-3">
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Tuition Fee (₹)</label>
+                                    <input type="number" class="form-control form-control-glass">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Admission Fee (₹)</label>
+                                    <input type="number" class="form-control form-control-glass">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Exam Fee (₹)</label>
+                                    <input type="number" class="form-control form-control-glass">
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-primary-glass">Save</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card p-3">
+                            <h6><i class="bi bi-shield-check me-2"></i>Security Settings</h6>
+                            <form class="mt-3">
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="twoFactor">
+                                        <label class="form-check-label" for="twoFactor">
+                                            Enable Two-Factor Authentication
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="auditLog">
+                                        <label class="form-check-label" for="auditLog">
+                                            Enable Audit Logging
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-glass">Session Timeout (minutes)</label>
+                                    <input type="number" class="form-control form-control-glass" value="30">
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-primary-glass">Save</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get admin ID from URL
+    function getAdminId() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('admin_id') || '1';
+    }
+    
+    const adminId = getAdminId();
+    
+    // Section Navigation
+    const navLinks = document.querySelectorAll('[data-section]');
+    const sections = document.querySelectorAll('.content-section');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remove active class from all links and sections
+            navLinks.forEach(l => l.classList.remove('active'));
+            sections.forEach(s => s.classList.remove('active'));
+            
+            // Add active class to clicked link
+            this.classList.add('active');
+            
+            // Show corresponding section
+            const sectionId = this.getAttribute('data-section') + '-section';
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.add('active');
+            }
+        });
+    });
+    
+    // Mobile sidebar toggle
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('adminSidebar');
+    
+    if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('mobile-open');
+        });
+    }
+    
+    // Form submissions
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted! (Backend integration pending)');
+            // Here you would send data to backend API
+        });
+    });
+    
+    // Quick action buttons
+    const actionButtons = document.querySelectorAll('[data-action]');
+    actionButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const action = this.getAttribute('data-action');
+            
+            // Map actions to sections
+            const actionMap = {
+                'register-student': 'student-registration',
+                'collect-fee': 'fee-management',
+                'add-staff': 'staff-management',
+                'generate-report': 'reports'
+            };
+            
+            const sectionName = actionMap[action];
+            if (sectionName) {
+                const link = document.querySelector(`[data-section="${sectionName}"]`);
+                if (link) {
+                    link.click();
+                }
+            }
+        });
+    });
+    
+    // Load dashboard data (placeholder)
+    loadDashboardData();
+});
+
+function loadDashboardData() {
+    // This would fetch data from backend
+    // For now, just placeholder
+    console.log('Loading dashboard data...');
+}
+
+// Add custom styles for content sections
+const style = document.createElement('style');
+style.textContent = `
+    .content-section {
+        display: none;
+    }
+    .content-section.active {
+        display: block;
+    }
+    .nav-link {
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 0.5rem;
+    }
+    .nav-link.active {
+        background: var(--primary-color);
+        border-radius: 0.5rem;
+    }
+    .stat-change {
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+    }
+    .btn-action-card {
+        height: 100%;
+        min-height: 120px;
+    }
+    @media (max-width: 768px) {
+        .dashboard-sidebar {
+            position: fixed;
+            left: -280px;
+            transition: left 0.3s;
+            z-index: 1000;
+        }
+        .dashboard-sidebar.mobile-open {
+            left: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

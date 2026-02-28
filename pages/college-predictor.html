@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - College Admission Predictor</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .input-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-predict {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .college-tag {
+            display: inline-block;
+            background: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .college-tag .remove-btn {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            color: #ef4444;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .college-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e5e7eb;
+            transition: transform 0.2s ease;
+        }
+        
+        .college-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .college-card.high-probability {
+            border-left-color: var(--success-color);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, #f9fafb 100%);
+        }
+        
+        .college-card.medium-probability {
+            border-left-color: var(--warning-color);
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.05) 0%, #f9fafb 100%);
+        }
+        
+        .college-card.low-probability {
+            border-left-color: var(--danger-color);
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.05) 0%, #f9fafb 100%);
+        }
+        
+        .college-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .college-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+        
+        .probability-badge {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .probability-badge.high {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .probability-badge.medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .probability-badge.low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .college-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .college-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .tier-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .tier-badge.top {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .tier-badge.high {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .tier-badge.medium {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+        
+        .tier-badge.low {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .progress-bar-custom {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-fill.high {
+            background: linear-gradient(90deg, var(--success-color), #34d399);
+        }
+        
+        .progress-fill.medium {
+            background: linear-gradient(90deg, var(--warning-color), #fbbf24);
+        }
+        
+        .progress-fill.low {
+            background: linear-gradient(90deg, var(--danger-color), #f87171);
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .insight-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .insight-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .insight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .insight-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .insight-list li i {
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-mortarboard-fill"></i> College Admission Predictor</h1>
+            <p class="subtitle">AI-powered admission probability calculator</p>
+        </div>
+        
+        <!-- Input Form -->
+        <div class="input-section">
+            <form id="predictionForm" action="/api/pree/college-predictor" method="POST">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="student_id" class="form-label">Student ID</label>
+                        <input type="number" class="form-control" id="student_id" name="student_id" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="exam_score" class="form-label">Exam Score / Percentile</label>
+                        <input type="number" class="form-control" id="exam_score" name="exam_score" 
+                               min="0" max="100" step="0.1" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="college_input" class="form-label">College Preferences</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="college_input" 
+                               placeholder="Enter college name and press Enter">
+                        <button class="btn btn-outline-secondary" type="button" onclick="addCollege()">
+                            <i class="bi bi-plus-lg"></i> Add
+                        </button>
+                    </div>
+                    <small class="text-muted">Add at least one college preference</small>
+                </div>
+                
+                <div id="collegeTagsContainer" class="mb-3"></div>
+                
+                <input type="hidden" id="preferences" name="preferences" value="[]">
+                
+                <button type="submit" class="btn btn-predict w-100">
+                    <i class="bi bi-calculator"></i> Calculate Admission Probabilities
+                </button>
+            </form>
+        </div>
+        
+        <!-- Results Area -->
+        <div id="resultsArea" style="display: none;">
+            <!-- Statistics -->
+            <div class="stats-row" id="statsRow"></div>
+            
+            <!-- Insights -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-lightbulb-fill"></i>
+                    Key Insights
+                </h3>
+                <div id="insightsContainer"></div>
+            </div>
+            
+            <!-- Recommended Colleges -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-star-fill"></i>
+                    Recommended Colleges (Sorted by Probability)
+                </h3>
+                <div id="recommendedCollegesContainer"></div>
+            </div>
+            
+            <!-- All Colleges -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-list-ul"></i>
+                    All College Predictions
+                </h3>
+                <div id="allCollegesContainer"></div>
+            </div>
+            
+            <!-- Probability Distribution Chart -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-pie-chart-fill"></i>
+                    Probability Distribution
+                </h3>
+                <div style="position: relative; height: 400px;">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        let colleges = [];
+        let distributionChart = null;
+        
+        // Handle college input with Enter key
+        document.getElementById('college_input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addCollege();
+            }
+        });
+        
+        function addCollege() {
+            const input = document.getElementById('college_input');
+            const collegeName = input.value.trim();
+            
+            if (collegeName && !colleges.includes(collegeName)) {
+                colleges.push(collegeName);
+                updateCollegeTags();
+                input.value = '';
+            }
+        }
+        
+        function removeCollege(index) {
+            colleges.splice(index, 1);
+            updateCollegeTags();
+        }
+        
+        function updateCollegeTags() {
+            const container = document.getElementById('collegeTagsContainer');
+            const preferencesInput = document.getElementById('preferences');
+            
+            container.innerHTML = colleges.map((college, index) => `
+                <span class="college-tag">
+                    ${college}
+                    <span class="remove-btn" onclick="removeCollege(${index})">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </span>
+                </span>
+            `).join('');
+            
+            preferencesInput.value = JSON.stringify(colleges);
+        }
+        
+        // Check for prediction_id in URL on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const predictionId = urlParams.get('prediction_id');
+            
+            if (predictionId) {
+                loadPredictionResults(predictionId);
+            }
+        });
+        
+        function loadPredictionResults(predictionId) {
+            // Load prediction data script
+            const script = document.createElement('script');
+            script.src = `/api/pree/college-prediction/${predictionId}.js`;
+            script.onload = function() {
+                if (window.__COLLEGE_PREDICTION_DATA) {
+                    if (window.__COLLEGE_PREDICTION_DATA.error) {
+                        alert('Error: ' + window.__COLLEGE_PREDICTION_DATA.error);
+                    } else {
+                        displayPredictionResults(window.__COLLEGE_PREDICTION_DATA);
+                    }
+                }
+            };
+            script.onerror = function() {
+                alert('Failed to load prediction data');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayPredictionResults(data) {
+            document.getElementById('resultsArea').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth' });
+            
+            // Display statistics
+            displayStatistics(data.statistics);
+            
+            // Display insights
+            displayInsights(data.insights);
+            
+            // Display recommended colleges
+            displayRecommendedColleges(data.recommended_colleges);
+            
+            // Display all colleges
+            displayAllColleges(data.colleges);
+            
+            // Display distribution chart
+            displayDistributionChart(data.statistics);
+        }
+        
+        function displayStatistics(stats) {
+            const statsRow = document.getElementById('statsRow');
+            statsRow.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.total_colleges}</div>
+                    <div class="stat-label">Total Colleges</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.high_probability_count}</div>
+                    <div class="stat-label">High Probability</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.medium_probability_count}</div>
+                    <div class="stat-label">Medium Probability</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.low_probability_count}</div>
+                    <div class="stat-label">Low Probability</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.average_probability.toFixed(1)}%</div>
+                    <div class="stat-label">Average Probability</div>
+                </div>
+            `;
+        }
+        
+        function displayInsights(insights) {
+            const container = document.getElementById('insightsContainer');
+            
+            let insightsHTML = '';
+            
+            if (insights.top_choice) {
+                insightsHTML += `
+                    <div class="insight-card">
+                        <div class="insight-title"><i class="bi bi-trophy-fill"></i> Top Choice</div>
+                        <p>${insights.top_choice}</p>
+                    </div>
+                `;
+            }
+            
+            if (insights.safest_bet) {
+                insightsHTML += `
+                    <div class="insight-card">
+                        <div class="insight-title"><i class="bi bi-shield-fill-check"></i> Safest Bet</div>
+                        <p>${insights.safest_bet}</p>
+                    </div>
+                `;
+            }
+            
+            if (insights.safety_colleges && insights.safety_colleges.length > 0) {
+                insightsHTML += `
+                    <div class="insight-card">
+                        <div class="insight-title"><i class="bi bi-check-circle-fill"></i> Safety Colleges</div>
+                        <ul class="insight-list">
+                            ${insights.safety_colleges.map(c => `<li><i class="bi bi-arrow-right-circle"></i> ${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (insights.target_colleges && insights.target_colleges.length > 0) {
+                insightsHTML += `
+                    <div class="insight-card">
+                        <div class="insight-title"><i class="bi bi-bullseye"></i> Target Colleges</div>
+                        <ul class="insight-list">
+                            ${insights.target_colleges.map(c => `<li><i class="bi bi-arrow-right-circle"></i> ${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (insights.reach_colleges && insights.reach_colleges.length > 0) {
+                insightsHTML += `
+                    <div class="insight-card">
+                        <div class="insight-title"><i class="bi bi-star-fill"></i> Reach Colleges</div>
+                        <ul class="insight-list">
+                            ${insights.reach_colleges.map(c => `<li><i class="bi bi-arrow-right-circle"></i> ${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = insightsHTML;
+        }
+        
+        function displayRecommendedColleges(colleges) {
+            const container = document.getElementById('recommendedCollegesContainer');
+            container.innerHTML = colleges.map(college => createCollegeCard(college)).join('');
+        }
+        
+        function displayAllColleges(colleges) {
+            const container = document.getElementById('allCollegesContainer');
+            container.innerHTML = colleges.map(college => createCollegeCard(college)).join('');
+        }
+        
+        function createCollegeCard(college) {
+            const probability = college.admission_probability;
+            let probabilityClass, progressClass;
+            
+            if (probability >= 70) {
+                probabilityClass = 'high';
+                progressClass = 'high';
+            } else if (probability >= 40) {
+                probabilityClass = 'medium';
+                progressClass = 'medium';
+            } else {
+                probabilityClass = 'low';
+                progressClass = 'low';
+            }
+            
+            return `
+                <div class="college-card ${probabilityClass}-probability">
+                    <div class="college-header">
+                        <div class="college-name">${college.name}</div>
+                        <div class="probability-badge ${probabilityClass}">${probability.toFixed(1)}%</div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill ${progressClass}" style="width: ${probability}%"></div>
+                    </div>
+                    <div class="college-details">
+                        <div class="college-detail">
+                            <i class="bi bi-award-fill"></i>
+                            <span class="tier-badge ${college.tier.toLowerCase()}">${college.tier} Tier</span>
+                        </div>
+                        <div class="college-detail">
+                            <i class="bi bi-graph-up"></i>
+                            <span>Cutoff: ${college.cutoff_score}%</span>
+                        </div>
+                        <div class="college-detail">
+                            <i class="bi bi-calculator"></i>
+                            <span>Score Diff: ${college.score_difference > 0 ? '+' : ''}${college.score_difference.toFixed(1)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function displayDistributionChart(stats) {
+            const ctx = document.getElementById('distributionChart');
+            
+            if (distributionChart) {
+                distributionChart.destroy();
+            }
+            
+            distributionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['High Probability (≥70%)', 'Medium Probability (40-70%)', 'Low Probability (<40%)'],
+                    datasets: [{
+                        data: [
+                            stats.high_probability_count,
+                            stats.medium_probability_count,
+                            stats.low_probability_count
+                        ],
+                        backgroundColor: [
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value} colleges (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

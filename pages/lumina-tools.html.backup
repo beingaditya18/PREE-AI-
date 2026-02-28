@@ -1,0 +1,423 @@
+<!-- Lumina Learning Tools -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link active" href="#lumina-dashboard" data-navigate="lumina-dashboard">
+                    <i class="bi bi-lightbulb me-2"></i> Lumina
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link" href="#submit-assignment" data-navigate="submit-assignment">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#feedback-grades" data-navigate="feedback-grades">
+                    <i class="bi bi-star me-2"></i> Feedback & Grades
+                </a>
+                <a class="nav-link" href="#study-planner" data-navigate="study-planner">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#safe-rooms-lobby" data-navigate="safe-rooms-lobby">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+                <a class="nav-link" href="#wellbeing-support" data-navigate="wellbeing-support">
+                    <i class="bi bi-heart-pulse me-2"></i> MindShield™
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <button class="btn btn-link text-white me-3" onclick="Navigation.navigateTo('lumina-notebook')">
+                    <i class="bi bi-arrow-left" style="font-size: 1.25rem;"></i>
+                </button>
+                <h4 class="mb-0">Learning Tools</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tool Selection -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">Generate Study Materials</h5>
+            <div class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="summary">
+                        <i class="bi bi-file-text"></i>
+                        <div class="tool-card-title">Summary</div>
+                    </button>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="studyGuide">
+                        <i class="bi bi-book"></i>
+                        <div class="tool-card-title">Study Guide</div>
+                    </button>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="flashcards">
+                        <i class="bi bi-card-list"></i>
+                        <div class="tool-card-title">Flashcards</div>
+                    </button>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="quiz">
+                        <i class="bi bi-question-circle"></i>
+                        <div class="tool-card-title">Quiz</div>
+                    </button>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="timeline">
+                        <i class="bi bi-clock-history"></i>
+                        <div class="tool-card-title">Timeline</div>
+                    </button>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="mindMap">
+                        <i class="bi bi-diagram-3"></i>
+                        <div class="tool-card-title">Mind Map</div>
+                    </button>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <button class="btn tool-card w-100" data-tool="examNotes">
+                        <i class="bi bi-journal-text"></i>
+                        <div class="tool-card-title">Exam Notes</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Generation -->
+        <div class="glass-card p-4 mb-4">
+            <h5 class="mb-4">Generate Media Overviews</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <button class="btn tool-card w-100" id="generateAudioBtn">
+                        <i class="bi bi-music-note"></i>
+                        <div class="tool-card-title">Audio Overview</div>
+                        <div class="tool-card-subtitle">2-host AI podcast</div>
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn tool-card w-100" id="generateVideoBtn">
+                        <i class="bi bi-camera-video"></i>
+                        <div class="tool-card-title">Video Overview</div>
+                        <div class="tool-card-subtitle">Slide-based video</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generated Content Display -->
+        <div class="glass-card p-4" id="generatedContentContainer" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0" id="generatedContentTitle">Generated Content</h5>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-primary" id="exportPdfBtn">
+                        <i class="bi bi-file-pdf me-1"></i> Export PDF
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" id="exportFlashcardsBtn" style="display: none;">
+                        <i class="bi bi-download me-1"></i> Export Flashcards
+                    </button>
+                </div>
+            </div>
+            <div id="generatedContent">
+                <!-- Generated content will be rendered here -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Flashcard Export Modal -->
+<div class="modal fade" id="flashcardExportModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-glass">
+            <div class="modal-header">
+                <h5 class="modal-title">Export Flashcards</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Choose export format:</p>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" data-format="csv">
+                        <i class="bi bi-filetype-csv me-2"></i> CSV Format
+                    </button>
+                    <button class="btn btn-outline-primary" data-format="anki">
+                        <i class="bi bi-file-earmark me-2"></i> Anki-Ready Format
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tool-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 2rem 1rem;
+        text-align: center;
+        transition: all var(--transition-normal);
+        height: 100%;
+    }
+    
+    .tool-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+    }
+    
+    .tool-card i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+    
+    .tool-card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    
+    .tool-card-subtitle {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-top: 0.25rem;
+    }
+    
+    .generated-summary {
+        line-height: 1.8;
+        color: var(--text-primary);
+    }
+    
+    .study-guide-section {
+        margin-bottom: 2rem;
+    }
+    
+    .study-guide-section h6 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .study-guide-section ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    .study-guide-section li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+    }
+    
+    .study-guide-section li:before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--primary-color);
+    }
+    
+    .flashcard {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+    
+    .flashcard:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .flashcard.flipped .flashcard-front {
+        display: none;
+    }
+    
+    .flashcard.flipped .flashcard-back {
+        display: block;
+    }
+    
+    .flashcard-front {
+        display: block;
+    }
+    
+    .flashcard-back {
+        display: none;
+    }
+    
+    .flashcard-label {
+        font-size: 0.85rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+    }
+    
+    .flashcard-content {
+        color: var(--text-primary);
+        font-size: 1.1rem;
+    }
+    
+    .quiz-question {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .quiz-question-text {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+    
+    .quiz-option {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+    
+    .quiz-option:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--primary-color);
+    }
+    
+    .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        padding-bottom: 2rem;
+        border-left: 2px solid var(--primary-color);
+    }
+    
+    .timeline-item:last-child {
+        border-left: none;
+    }
+    
+    .timeline-marker {
+        position: absolute;
+        left: -8px;
+        top: 0;
+        width: 14px;
+        height: 14px;
+        background: var(--primary-color);
+        border-radius: 50%;
+    }
+    
+    .timeline-date {
+        font-size: 0.85rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .timeline-content {
+        color: var(--text-primary);
+    }
+    
+    .media-player {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .media-player audio,
+    .media-player video {
+        width: 100%;
+        max-width: 600px;
+        margin: 1rem auto;
+    }
+    
+    .media-controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+</style>
+
+<script src="../assets/js/lumina.js"></script>
+<script>
+    // Initialize Learning Tools
+    (function() {
+        // Setup sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('dashboardSidebar');
+        
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+        
+        // Initialize Lumina learning tools when module is loaded
+        if (typeof Lumina !== 'undefined') {
+            Lumina.initLearningTools();
+        }
+    })();
+</script>

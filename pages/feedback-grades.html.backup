@@ -1,0 +1,715 @@
+<!-- Feedback and Grades Display -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#student-dashboard" data-navigate="student-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#ask-questions" data-navigate="ask-questions">
+                    <i class="bi bi-question-circle me-2"></i> Ask Questions
+                </a>
+                <a class="nav-link active" href="#feedback-grades" data-navigate="feedback-grades">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="#" onclick="return false;">
+                    <i class="bi bi-calendar-check me-2"></i> Study Planner
+                </a>
+                <a class="nav-link" href="#safe-rooms" data-navigate="safe-rooms">
+                    <i class="bi bi-chat-dots me-2"></i> Safe Rooms
+                </a>
+                <a class="nav-link" href="#scholarships" data-navigate="scholarships">
+                    <i class="bi bi-trophy me-2"></i> Scholarships
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Assignment Feedback & Grades</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white position-relative">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Student" class="rounded-circle me-2" width="32" height="32" alt="Profile">
+                        <span class="d-none d-md-inline">Student</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Assignment Overview Card -->
+        <div class="glass-card p-4 mb-4">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h5 class="mb-2" id="assignmentTitle">Loading...</h5>
+                    <p class="text-muted mb-3" id="assignmentDescription">Loading assignment details...</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <div class="feedback-meta-item">
+                            <i class="bi bi-calendar-check text-success me-2"></i>
+                            <span class="text-muted">Submitted:</span>
+                            <strong class="ms-1" id="submittedDate">--</strong>
+                        </div>
+                        <div class="feedback-meta-item">
+                            <i class="bi bi-clock-history text-primary me-2"></i>
+                            <span class="text-muted">Graded:</span>
+                            <strong class="ms-1" id="gradedDate">--</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <div class="grade-badge" id="gradeBadge">
+                        <div class="grade-value" id="gradeValue">--</div>
+                        <div class="grade-label">Final Grade</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Feedback Details -->
+            <div class="col-lg-8">
+                <!-- Rubric Scores Breakdown -->
+                <div class="glass-card p-4 mb-4">
+                    <h6 class="mb-3">
+                        <i class="bi bi-clipboard-check text-primary me-2"></i>Rubric Scores Breakdown
+                    </h6>
+                    <div id="rubricScoresDisplay">
+                        <!-- Rubric scores will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Strengths Section -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="feedback-section-header" onclick="toggleSection('strengthsSection')">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-star-fill text-success me-2" style="font-size: 1.25rem;"></i>
+                            <h6 class="mb-0">Strengths</h6>
+                        </div>
+                        <i class="bi bi-chevron-down section-toggle-icon"></i>
+                    </div>
+                    <div class="feedback-section-content expanded" id="strengthsSection">
+                        <div id="strengthsDisplay">
+                            <!-- Strengths will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Improvements Section -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="feedback-section-header" onclick="toggleSection('improvementsSection')">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-lightbulb text-warning me-2" style="font-size: 1.25rem;"></i>
+                            <h6 class="mb-0">Areas for Improvement</h6>
+                        </div>
+                        <i class="bi bi-chevron-down section-toggle-icon"></i>
+                    </div>
+                    <div class="feedback-section-content expanded" id="improvementsSection">
+                        <div id="improvementsDisplay">
+                            <!-- Improvements will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Feedback -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="feedback-section-header" onclick="toggleSection('detailedFeedbackSection')">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-chat-left-text text-primary me-2" style="font-size: 1.25rem;"></i>
+                            <h6 class="mb-0">Detailed Feedback</h6>
+                        </div>
+                        <i class="bi bi-chevron-down section-toggle-icon"></i>
+                    </div>
+                    <div class="feedback-section-content expanded" id="detailedFeedbackSection">
+                        <div class="detailed-feedback-text" id="detailedFeedbackDisplay">
+                            <!-- Detailed feedback will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Clarification -->
+                <div class="text-center">
+                    <button class="btn btn-outline-primary" id="requestClarificationBtn">
+                        <i class="bi bi-question-circle me-2"></i>Request Clarification
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Integrity & History -->
+            <div class="col-lg-4">
+                <!-- Originality Score -->
+                <div class="glass-card p-4 mb-4">
+                    <h6 class="mb-3">
+                        <i class="bi bi-shield-check text-primary me-2"></i>Originality Check
+                    </h6>
+                    <div class="originality-score-container">
+                        <div class="originality-score-circle" id="originalityScoreCircle">
+                            <svg width="120" height="120">
+                                <circle class="originality-bg" cx="60" cy="60" r="50"></circle>
+                                <circle class="originality-progress" cx="60" cy="60" r="50" id="originalityProgressCircle"></circle>
+                            </svg>
+                            <div class="originality-score-text">
+                                <div class="originality-score-value" id="originalityScoreValue">--</div>
+                                <div class="originality-score-label">Original</div>
+                            </div>
+                        </div>
+                        <div class="originality-status" id="originalityStatus">
+                            <!-- Status will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Citation Report -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">
+                            <i class="bi bi-quote text-primary me-2"></i>Citation Report
+                        </h6>
+                        <button class="btn btn-sm btn-link text-primary" onclick="viewCitationDetails()">
+                            View Details
+                        </button>
+                    </div>
+                    <div id="citationSummary">
+                        <!-- Citation summary will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Grade History -->
+                <div class="glass-card p-4">
+                    <h6 class="mb-3">
+                        <i class="bi bi-graph-up text-primary me-2"></i>Grade History
+                    </h6>
+                    <div id="gradeHistoryDisplay">
+                        <!-- Grade history timeline will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Citation Details Modal -->
+<div class="modal fade" id="citationModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content modal-glass">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">
+                    <i class="bi bi-quote text-primary me-2"></i>Citation Report Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="citationDetailsDisplay">
+                    <!-- Citation details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Request Clarification Modal -->
+<div class="modal fade" id="clarificationModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-glass">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">
+                    <i class="bi bi-question-circle text-primary me-2"></i>Request Clarification
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Ask your teacher for clarification about specific feedback points.</p>
+                <div class="mb-3">
+                    <label class="form-label">Select Rubric Criterion (Optional)</label>
+                    <select class="form-select" id="clarificationCriterion">
+                        <option value="">General Question</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Your Question</label>
+                    <textarea class="form-control" id="clarificationQuestion" rows="4" 
+                              placeholder="What would you like clarification on?"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="sendClarificationBtn">
+                    <i class="bi bi-send me-2"></i>Send Request
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Feedback Meta */
+    .feedback-meta-item {
+        display: flex;
+        align-items: center;
+        font-size: var(--font-size-sm);
+    }
+
+    /* Grade Badge */
+    .grade-badge {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+        border: 2px solid var(--primary-color);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .grade-value {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-light);
+        line-height: 1;
+    }
+
+    .grade-label {
+        font-size: var(--font-size-sm);
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+    }
+
+    /* Rubric Scores */
+    .rubric-score-item {
+        padding: 1rem;
+        background: rgba(30, 41, 59, 0.3);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        margin-bottom: 1rem;
+    }
+
+    .rubric-score-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .rubric-score-name {
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .rubric-score-points {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .rubric-score-earned {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-light);
+    }
+
+    .rubric-score-total {
+        font-size: var(--font-size-sm);
+        color: var(--text-muted);
+    }
+
+    .rubric-score-bar {
+        height: 8px;
+        background: rgba(30, 41, 59, 0.4);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+
+    .rubric-score-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+        border-radius: var(--radius-full);
+        transition: width var(--transition-slow);
+    }
+
+    .rubric-score-comment {
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    /* Feedback Sections */
+    .feedback-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--glass-border);
+        margin-bottom: 1rem;
+        transition: all var(--transition-fast);
+    }
+
+    .feedback-section-header:hover {
+        color: var(--primary-light);
+    }
+
+    .section-toggle-icon {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        transition: transform var(--transition-fast);
+    }
+
+    .feedback-section-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition-normal);
+    }
+
+    .feedback-section-content.expanded {
+        max-height: 2000px;
+    }
+
+    .feedback-section-content.expanded ~ .feedback-section-header .section-toggle-icon {
+        transform: rotate(180deg);
+    }
+
+    /* Strength/Improvement Items */
+    .feedback-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
+        background: rgba(30, 41, 59, 0.3);
+        border-left: 3px solid;
+        border-radius: var(--radius-md);
+        margin-bottom: 0.75rem;
+    }
+
+    .feedback-item.strength {
+        border-left-color: var(--success-color);
+    }
+
+    .feedback-item.improvement {
+        border-left-color: var(--warning-color);
+    }
+
+    .feedback-item-icon {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-md);
+        font-size: 1.1rem;
+    }
+
+    .feedback-item.strength .feedback-item-icon {
+        background: rgba(16, 185, 129, 0.2);
+        color: var(--success-light);
+    }
+
+    .feedback-item.improvement .feedback-item-icon {
+        background: rgba(245, 158, 11, 0.2);
+        color: var(--warning-light);
+    }
+
+    .feedback-item-content {
+        flex: 1;
+    }
+
+    .feedback-item-title {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+
+    .feedback-item-text {
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    /* Detailed Feedback */
+    .detailed-feedback-text {
+        padding: 1.5rem;
+        background: rgba(30, 41, 59, 0.3);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        color: var(--text-secondary);
+        line-height: 1.8;
+        font-size: var(--font-size-base);
+    }
+
+    /* Originality Score */
+    .originality-score-container {
+        text-align: center;
+    }
+
+    .originality-score-circle {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+
+    .originality-score-circle svg {
+        transform: rotate(-90deg);
+    }
+
+    .originality-bg {
+        fill: none;
+        stroke: rgba(30, 41, 59, 0.4);
+        stroke-width: 8;
+    }
+
+    .originality-progress {
+        fill: none;
+        stroke-width: 8;
+        stroke-linecap: round;
+        transition: stroke-dashoffset var(--transition-slow);
+    }
+
+    .originality-progress.high {
+        stroke: var(--success-color);
+        filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6));
+    }
+
+    .originality-progress.medium {
+        stroke: var(--warning-color);
+        filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6));
+    }
+
+    .originality-progress.low {
+        stroke: var(--danger-color);
+        filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6));
+    }
+
+    .originality-score-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .originality-score-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1;
+    }
+
+    .originality-score-label {
+        font-size: var(--font-size-xs);
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+
+    .originality-status {
+        padding: 0.75rem 1rem;
+        background: rgba(30, 41, 59, 0.3);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-sm);
+    }
+
+    .originality-status.high {
+        border-left: 3px solid var(--success-color);
+        color: var(--success-light);
+    }
+
+    .originality-status.medium {
+        border-left: 3px solid var(--warning-color);
+        color: var(--warning-light);
+    }
+
+    .originality-status.low {
+        border-left: 3px solid var(--danger-color);
+        color: var(--danger-light);
+    }
+
+    /* Citation Summary */
+    .citation-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem;
+        background: rgba(30, 41, 59, 0.3);
+        border-radius: var(--radius-sm);
+        margin-bottom: 0.5rem;
+    }
+
+    .citation-stat-label {
+        font-size: var(--font-size-sm);
+        color: var(--text-muted);
+    }
+
+    .citation-stat-value {
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .citation-stat-value.success {
+        color: var(--success-light);
+    }
+
+    .citation-stat-value.warning {
+        color: var(--warning-light);
+    }
+
+    .citation-stat-value.danger {
+        color: var(--danger-light);
+    }
+
+    /* Grade History Timeline */
+    .grade-history-item {
+        position: relative;
+        padding-left: 2rem;
+        padding-bottom: 1.5rem;
+        border-left: 2px solid var(--glass-border);
+    }
+
+    .grade-history-item:last-child {
+        border-left-color: transparent;
+        padding-bottom: 0;
+    }
+
+    .grade-history-dot {
+        position: absolute;
+        left: -6px;
+        top: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .grade-history-content {
+        background: rgba(30, 41, 59, 0.3);
+        padding: 0.75rem;
+        border-radius: var(--radius-md);
+    }
+
+    .grade-history-title {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+        margin-bottom: 0.25rem;
+    }
+
+    .grade-history-grade {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-light);
+    }
+
+    .grade-history-date {
+        font-size: var(--font-size-xs);
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+
+    /* Citation Details */
+    .citation-detail-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .citation-detail-title {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .citation-error-item {
+        padding: 1rem;
+        background: rgba(239, 68, 68, 0.1);
+        border-left: 3px solid var(--danger-color);
+        border-radius: var(--radius-md);
+        margin-bottom: 0.75rem;
+    }
+
+    .citation-error-text {
+        font-family: monospace;
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .citation-error-issue {
+        font-size: var(--font-size-xs);
+        color: var(--danger-light);
+    }
+
+    .citation-correct-item {
+        padding: 0.75rem;
+        background: rgba(16, 185, 129, 0.1);
+        border-left: 3px solid var(--success-color);
+        border-radius: var(--radius-md);
+        margin-bottom: 0.5rem;
+        font-family: monospace;
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 767px) {
+        .grade-badge {
+            padding: 1rem 1.5rem;
+        }
+
+        .grade-value {
+            font-size: 2.5rem;
+        }
+
+        .originality-score-circle svg {
+            width: 100px;
+            height: 100px;
+        }
+
+        .originality-score-circle circle {
+            r: 40;
+            cx: 50;
+            cy: 50;
+        }
+
+        .originality-score-value {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<script src="../assets/js/feedback.js"></script>

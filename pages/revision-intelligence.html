@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Revision Intelligence</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .topic-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .topic-item:hover {
+            border-left-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .topic-item.high-priority {
+            border-left-color: var(--danger-color);
+        }
+        
+        .topic-item.medium-priority {
+            border-left-color: var(--warning-color);
+        }
+        
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .topic-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+        
+        .priority-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .priority-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .topic-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .retention-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .retention-item {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .retention-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .retention-topic {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .retention-percentage {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .retention-excellent {
+            color: var(--success-color);
+        }
+        
+        .retention-good {
+            color: var(--warning-color);
+        }
+        
+        .retention-needs-work {
+            color: var(--danger-color);
+        }
+        
+        .retention-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .retention-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .history-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .history-topic {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .history-date {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .history-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+        
+        .history-stat {
+            text-align: center;
+        }
+        
+        .history-stat-value {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .history-stat-label {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            background: #f9fafb;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .calendar-day:hover {
+            background: #e5e7eb;
+        }
+        
+        .calendar-day.has-revision {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 1rem;
+        }
+        
+        .input-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+        
+        .btn-load {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-load:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-calendar-check-fill"></i> Revision Intelligence</h1>
+            <p class="subtitle">Smart revision scheduling powered by spaced repetition algorithm</p>
+        </div>
+        
+        <!-- Student ID Input -->
+        <div class="input-section">
+            <div class="row align-items-end">
+                <div class="col-md-8">
+                    <label for="student_id" class="form-label">Student ID</label>
+                    <input type="number" class="form-control" id="student_id" placeholder="Enter your student ID">
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-load w-100" onclick="loadRevisionData()">
+                        <i class="bi bi-arrow-clockwise"></i> Load Revision Schedule
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Area -->
+        <div id="contentArea" style="display: none;">
+            <!-- Statistics -->
+            <div class="stats-row" id="statsRow"></div>
+            
+            <!-- Today's Topics -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-calendar-day"></i>
+                    Today's Revision Topics
+                </h3>
+                <div id="todayTopics"></div>
+            </div>
+            
+            <!-- Retention Scores -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-graph-up"></i>
+                    Topic Retention Scores
+                </h3>
+                <div class="chart-container">
+                    <canvas id="retentionChart"></canvas>
+                </div>
+                <div class="retention-grid" id="retentionGrid"></div>
+            </div>
+            
+            <!-- Upcoming Revisions -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-calendar-week"></i>
+                    Upcoming Revision Schedule
+                </h3>
+                <div id="upcomingRevisions"></div>
+            </div>
+            
+            <!-- Revision History -->
+            <div class="content-card">
+                <h3 class="section-title">
+                    <i class="bi bi-clock-history"></i>
+                    Revision History
+                </h3>
+                <div class="chart-container">
+                    <canvas id="historyChart"></canvas>
+                </div>
+                <div id="revisionHistory"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Helper -->
+    <script src="/assets/js/api.js"></script>
+    
+    <script>
+        let retentionChart = null;
+        let historyChart = null;
+        
+        function loadRevisionData() {
+            const studentId = document.getElementById('student_id').value;
+            
+            if (!studentId) {
+                alert('Please enter a student ID');
+                return;
+            }
+            
+            // Load revision intelligence script
+            const script = document.createElement('script');
+            script.src = `/api/pree/revision-intelligence/${studentId}.js`;
+            script.onload = function() {
+                if (window.__REVISION_INTELLIGENCE_DATA) {
+                    if (window.__REVISION_INTELLIGENCE_DATA.error) {
+                        alert('Error: ' + window.__REVISION_INTELLIGENCE_DATA.error);
+                    } else {
+                        displayRevisionData(window.__REVISION_INTELLIGENCE_DATA);
+                    }
+                }
+            };
+            script.onerror = function() {
+                alert('Failed to load revision intelligence data');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function displayRevisionData(data) {
+            document.getElementById('contentArea').style.display = 'block';
+            
+            // Display statistics
+            displayStatistics(data.statistics);
+            
+            // Display today's topics
+            displayTodayTopics(data.today_topics);
+            
+            // Display retention scores
+            displayRetentionScores(data.retention_scores);
+            
+            // Display upcoming revisions
+            displayUpcomingRevisions(data.upcoming_revisions);
+            
+            // Display revision history
+            displayRevisionHistory(data.revision_history);
+        }
+        
+        function displayStatistics(stats) {
+            const statsRow = document.getElementById('statsRow');
+            statsRow.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.total_revision_sessions}</div>
+                    <div class="stat-label">Total Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${Math.round(stats.total_revision_time_minutes / 60)}h</div>
+                    <div class="stat-label">Total Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.average_accuracy}%</div>
+                    <div class="stat-label">Avg Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.topics_mastered}</div>
+                    <div class="stat-label">Topics Mastered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.topics_need_work}</div>
+                    <div class="stat-label">Need Work</div>
+                </div>
+            `;
+        }
+        
+        function displayTodayTopics(topics) {
+            const container = document.getElementById('todayTopics');
+            
+            if (topics.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center">No topics scheduled for today</p>';
+                return;
+            }
+            
+            container.innerHTML = topics.map(topic => `
+                <div class="topic-item ${topic.priority}-priority">
+                    <div class="topic-header">
+                        <div class="topic-name">${topic.topic}</div>
+                        <span class="priority-badge priority-${topic.priority}">${topic.priority.toUpperCase()}</span>
+                    </div>
+                    <div class="topic-meta">
+                        <span><i class="bi bi-book"></i> ${topic.subject}</span>
+                        <span><i class="bi bi-clock"></i> ${topic.estimated_time_minutes} min</span>
+                        <span><i class="bi bi-calendar"></i> Last: ${topic.last_revised}</span>
+                        <span><i class="bi bi-arrow-repeat"></i> Revision #${topic.revision_count}</span>
+                        <span><i class="bi bi-speedometer"></i> ${topic.difficulty}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function displayRetentionScores(scores) {
+            const grid = document.getElementById('retentionGrid');
+            
+            // Prepare data for chart
+            const topics = Object.keys(scores);
+            const percentages = topics.map(topic => scores[topic].percentage);
+            
+            // Create bar chart
+            const ctx = document.getElementById('retentionChart');
+            
+            if (retentionChart) {
+                retentionChart.destroy();
+            }
+            
+            retentionChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: topics,
+                    datasets: [{
+                        label: 'Retention %',
+                        data: percentages,
+                        backgroundColor: percentages.map(p => 
+                            p >= 80 ? '#10b981' : (p >= 60 ? '#f59e0b' : '#ef4444')
+                        ),
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            // Display retention grid
+            grid.innerHTML = topics.map(topic => {
+                const score = scores[topic];
+                const statusClass = score.status === 'Excellent' ? 'retention-excellent' : 
+                                  (score.status === 'Good' ? 'retention-good' : 'retention-needs-work');
+                const fillColor = score.percentage >= 80 ? '#10b981' : 
+                                (score.percentage >= 60 ? '#f59e0b' : '#ef4444');
+                
+                return `
+                    <div class="retention-item">
+                        <div class="retention-header">
+                            <span class="retention-topic">${topic}</span>
+                            <span class="retention-percentage ${statusClass}">${score.percentage}%</span>
+                        </div>
+                        <div class="retention-bar">
+                            <div class="retention-fill" style="width: ${score.percentage}%; background: ${fillColor};"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #64748b;">
+                            ${score.status} • Last tested: ${score.last_tested}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function displayUpcomingRevisions(revisions) {
+            const container = document.getElementById('upcomingRevisions');
+            
+            if (revisions.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center">No upcoming revisions scheduled</p>';
+                return;
+            }
+            
+            // Group by date
+            const grouped = {};
+            revisions.forEach(rev => {
+                if (!grouped[rev.date]) {
+                    grouped[rev.date] = [];
+                }
+                grouped[rev.date].push(rev);
+            });
+            
+            container.innerHTML = Object.keys(grouped).slice(0, 10).map(date => `
+                <div class="topic-item">
+                    <div class="topic-header">
+                        <div class="topic-name"><i class="bi bi-calendar-event"></i> ${date}</div>
+                    </div>
+                    ${grouped[date].map(rev => `
+                        <div class="topic-meta" style="margin-top: 0.5rem;">
+                            <span><strong>${rev.topic}</strong></span>
+                            <span><i class="bi bi-book"></i> ${rev.subject}</span>
+                            <span><i class="bi bi-clock"></i> ${rev.estimated_time_minutes} min</span>
+                            <span><i class="bi bi-tag"></i> ${rev.revision_type}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+        
+        function displayRevisionHistory(history) {
+            const container = document.getElementById('revisionHistory');
+            
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center">No revision history available</p>';
+                return;
+            }
+            
+            // Prepare data for chart
+            const dates = history.slice(0, 10).reverse().map(h => h.date);
+            const accuracies = history.slice(0, 10).reverse().map(h => h.accuracy_percentage);
+            
+            // Create line chart
+            const ctx = document.getElementById('historyChart');
+            
+            if (historyChart) {
+                historyChart.destroy();
+            }
+            
+            historyChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Accuracy %',
+                        data: accuracies,
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            // Display history items
+            container.innerHTML += history.slice(0, 10).map(item => `
+                <div class="history-item">
+                    <div class="history-header">
+                        <div class="history-topic">${item.topic} - ${item.subject}</div>
+                        <div class="history-date"><i class="bi bi-calendar"></i> ${item.date}</div>
+                    </div>
+                    <div style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.5rem;">
+                        <i class="bi bi-tag"></i> ${item.session_type}
+                    </div>
+                    <div class="history-stats">
+                        <div class="history-stat">
+                            <div class="history-stat-value">${item.duration_minutes}</div>
+                            <div class="history-stat-label">Minutes</div>
+                        </div>
+                        <div class="history-stat">
+                            <div class="history-stat-value">${item.questions_attempted}</div>
+                            <div class="history-stat-label">Questions</div>
+                        </div>
+                        <div class="history-stat">
+                            <div class="history-stat-value">${item.questions_correct}</div>
+                            <div class="history-stat-label">Correct</div>
+                        </div>
+                        <div class="history-stat">
+                            <div class="history-stat-value">${item.accuracy_percentage}%</div>
+                            <div class="history-stat-label">Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

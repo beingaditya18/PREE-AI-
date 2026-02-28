@@ -1,0 +1,283 @@
+<!-- Parent Dashboard -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="parentSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <div class="ms-2">
+                    <h5 class="mb-0 text-primary">PREE AI</h5>
+                    <p class="mb-0 text-muted" style="font-size: 0.7rem;">Innovated by Aditya Mandloi</p>
+                </div>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#parent-dashboard" data-navigate="parent-dashboard">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#parent-milestones" data-navigate="parent-milestones">
+                    <i class="bi bi-trophy me-2"></i> Milestones
+                </a>
+                <a class="nav-link" href="#parent-risk-consent" data-navigate="parent-risk-consent">
+                    <i class="bi bi-shield-exclamation me-2"></i> Risk & Privacy
+                </a>
+                <a class="nav-link" href="#parent-teacher-messaging" data-navigate="parent-teacher-messaging">
+                    <i class="bi bi-chat-dots me-2"></i> Messages
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="parentSidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Parent Dashboard</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Child Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-glass dropdown-toggle" data-bs-toggle="dropdown" id="childSelector">
+                        <i class="bi bi-person me-2"></i>
+                        <span id="selectedChildName">Select Child</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass" id="childDropdown">
+                        <!-- Children will be populated here -->
+                    </ul>
+                </div>
+                
+                <!-- Language Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-white" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe" style="font-size: 1.25rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">English</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Hindi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Tamil</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Telugu</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Kannada</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Bengali</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Marathi</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Gujarati</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Notification Center -->
+                <button class="btn btn-link text-white position-relative" id="notificationBtn">
+                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationBadge">
+                        0
+                    </span>
+                </button>
+                
+                <!-- Profile -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Parent" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Parent</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Summary Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Overall Mastery</div>
+                        <div class="stat-value" id="overallMastery">0%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Milestones</div>
+                        <div class="stat-value" id="milestoneCount">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Upcoming Assessments</div>
+                        <div class="stat-value" id="upcomingAssessments">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon info">
+                        <i class="bi bi-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Study Streak</div>
+                        <div class="stat-value" id="studyStreak">0 days</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="row g-4">
+            <!-- Mastery Progress Over Time -->
+            <div class="col-12">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Mastery Progress Over Time</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-glass active" data-period="week">Week</button>
+                            <button type="button" class="btn btn-glass" data-period="month">Month</button>
+                            <button type="button" class="btn btn-glass" data-period="semester">Semester</button>
+                        </div>
+                    </div>
+                    <div class="card-body-glass">
+                        <canvas id="masteryTrendChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Progress with Breakdown -->
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0">Subject Mastery Breakdown</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="subjectProgressList">
+                            <!-- Subject progress will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Summary Cards -->
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0">Recent Grades</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="gradeSummaryList">
+                            <!-- Grade summary will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestone Timeline -->
+            <div class="col-12">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Achievement Timeline</h5>
+                        <button class="btn btn-sm btn-glass" id="viewAllMilestonesBtn">
+                            View All
+                        </button>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="milestoneTimeline" class="milestone-timeline">
+                            <!-- Milestone timeline will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Assessments Calendar -->
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Assessment Calendar</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-glass active" data-view="list">List</button>
+                            <button type="button" class="btn btn-glass" data-view="calendar">Calendar</button>
+                        </div>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="assessmentCalendarView">
+                            <!-- Calendar view will be populated here -->
+                        </div>
+                        <div id="assessmentListView" class="assessment-list">
+                            <!-- List view will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="col-lg-4">
+                <div class="glass-card">
+                    <div class="card-header-glass">
+                        <h5 class="mb-0">Recent Activity</h5>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="recentActivityList" class="activity-list">
+                            <!-- Activity will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beacon Risk Summary (Parent View) -->
+            <div class="col-12">
+                <div class="glass-card">
+                    <div class="card-header-glass d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">
+                                <i class="bi bi-radar me-2"></i>
+                                Beacon – Student Support Summary
+                            </h5>
+                            <small class="text-secondary">Early intervention insights for your child</small>
+                        </div>
+                    </div>
+                    <div class="card-body-glass">
+                        <div id="beaconParentSummary">
+                            <!-- Beacon summary will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Notification Panel -->
+<div class="notification-panel" id="notificationPanel">
+    <div class="notification-panel-header">
+        <h5 class="mb-0">Notifications</h5>
+        <button class="btn btn-link text-white" id="closeNotificationPanel">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+    <div class="notification-panel-body" id="notificationPanelBody">
+        <!-- Notifications will be populated here -->
+    </div>
+</div>
+
+<!-- Include Chart.js for trend visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="../assets/js/parent-dashboard.js"></script>

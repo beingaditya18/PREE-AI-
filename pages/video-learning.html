@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREE AI - Interactive Video Learning</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #1e293b;
+            --card-bg: #2d3748;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-card .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card .icon.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .stat-card .icon.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .stat-card .icon.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        
+        .stat-card p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-card h5 {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .video-card .thumbnail {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .video-card .thumbnail i {
+            font-size: 3rem;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .video-card .duration-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .video-card .recommended-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ef4444;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .video-card .content {
+            padding: 1rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .video-card .content h6 {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        .video-card .content .meta {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+        
+        .video-card .content .meta i {
+            margin-right: 0.25rem;
+        }
+        
+        .video-card .content .rating {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .video-card .progress-bar-container {
+            height: 4px;
+            background: #e5e7eb;
+            margin-top: 0.5rem;
+        }
+        
+        .video-card .progress-bar-fill {
+            height: 100%;
+            background: var(--success-color);
+            transition: width 0.3s ease;
+        }
+        
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: white;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        .feature-badge i {
+            margin-right: 0.5rem;
+        }
+        
+        .tab-content {
+            margin-top: 1.5rem;
+        }
+        
+        .nav-tabs .nav-link {
+            color: #64748b;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: transparent;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--primary-color);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1><i class="bi bi-play-circle-fill me-3"></i>Interactive Video Learning</h1>
+                    <p class="subtitle mb-0">AI-Powered Video Lessons with Interactive Features</p>
+                </div>
+                <a href="#student-dashboard" class="back-button">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+        
+        <!-- Loading State -->
+        <div id="loadingState" class="loading">
+            <div class="spinner-border text-light" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3">Loading video learning data...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div id="errorState" class="error-message" style="display: none;">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <span id="errorMessage">Failed to load video learning data.</span>
+        </div>
+        
+        <!-- Main Content -->
+        <div id="mainContent" style="display: none;">
+            <!-- Quick Stats -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon primary">
+                            <i class="bi bi-collection-play-fill"></i>
+                        </div>
+                        <h3 id="totalVideos">--</h3>
+                        <p>Total Videos</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon success">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <h3 id="videosWatched">--</h3>
+                        <p>Videos Watched</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon warning">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <h3 id="watchTime">--</h3>
+                        <p>Watch Time (mins)</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon primary">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 id="completionRate">--</h3>
+                        <p>Completion Rate</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interactive Features -->
+            <div class="section-card">
+                <h5><i class="bi bi-stars me-2"></i>Interactive Features Available</h5>
+                <div id="interactiveFeaturesContainer"></div>
+            </div>
+            
+            <!-- Tabs for Different Video Sections -->
+            <div class="section-card">
+                <ul class="nav nav-tabs" id="videoTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="recommended-tab" data-bs-toggle="tab" data-bs-target="#recommended" type="button" role="tab">
+                            <i class="bi bi-star-fill me-2"></i>Recommended for You
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="all-videos-tab" data-bs-toggle="tab" data-bs-target="#all-videos" type="button" role="tab">
+                            <i class="bi bi-collection-play me-2"></i>All Videos
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">
+                            <i class="bi bi-clock-history me-2"></i>Watch History
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="videoTabsContent">
+                    <!-- Recommended Videos Tab -->
+                    <div class="tab-pane fade show active" id="recommended" role="tabpanel">
+                        <div class="row g-4" id="recommendedVideosContainer"></div>
+                    </div>
+                    
+                    <!-- All Videos Tab -->
+                    <div class="tab-pane fade" id="all-videos" role="tabpanel">
+                        <div class="row g-4" id="allVideosContainer"></div>
+                    </div>
+                    
+                    <!-- Watch History Tab -->
+                    <div class="tab-pane fade" id="history" role="tabpanel">
+                        <div class="row g-4" id="watchHistoryContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Get student_id from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('student_id') || '1'; // Default to 1 for testing
+        
+        // Load video learning data
+        function loadVideoLearning() {
+            // Create script element to load data
+            const script = document.createElement('script');
+            script.src = `/api/pree/video-learning/${studentId}.js`;
+            script.onerror = function() {
+                showError('Failed to load video learning data. Please try again.');
+            };
+            script.onload = function() {
+                if (window.__VIDEO_LEARNING_DATA) {
+                    if (window.__VIDEO_LEARNING_DATA.error) {
+                        showError(window.__VIDEO_LEARNING_DATA.error);
+                    } else {
+                        renderVideoLearning(window.__VIDEO_LEARNING_DATA);
+                    }
+                } else {
+                    showError('No data received from server.');
+                }
+            };
+            document.head.appendChild(script);
+        }
+        
+        function showError(message) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+        
+        function renderVideoLearning(data) {
+            // Hide loading, show content
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            
+            // Update stats
+            document.getElementById('totalVideos').textContent = data.statistics.total_videos_available;
+            document.getElementById('videosWatched').textContent = data.statistics.videos_watched;
+            document.getElementById('watchTime').textContent = data.statistics.total_watch_time_minutes;
+            document.getElementById('completionRate').textContent = data.statistics.completion_rate + '%';
+            
+            // Render interactive features
+            renderInteractiveFeatures(data.interactive_features);
+            
+            // Render recommended videos
+            renderVideoGrid(data.recommended_videos, 'recommendedVideosContainer', true);
+            
+            // Render all videos
+            renderVideoGrid(data.videos, 'allVideosContainer', false);
+            
+            // Render watch history
+            renderWatchHistory(data.watch_history);
+        }
+        
+        function renderInteractiveFeatures(features) {
+            const container = document.getElementById('interactiveFeaturesContainer');
+            container.innerHTML = '';
+            
+            const featuresList = [
+                { icon: 'bi-question-circle-fill', text: 'Interactive Quizzes', enabled: features.quiz_enabled },
+                { icon: 'bi-journal-text', text: 'Note Taking', enabled: features.notes_enabled },
+                { icon: 'bi-bookmark-fill', text: 'Bookmarks', enabled: features.bookmarks_enabled },
+                { icon: 'bi-speedometer2', text: 'Speed Control', enabled: features.speed_control },
+                { icon: 'bi-badge-cc-fill', text: 'Subtitles', enabled: features.subtitles_available }
+            ];
+            
+            featuresList.forEach(feature => {
+                if (feature.enabled) {
+                    const badge = document.createElement('span');
+                    badge.className = 'feature-badge';
+                    badge.innerHTML = `<i class="${feature.icon}"></i>${feature.text}`;
+                    container.appendChild(badge);
+                }
+            });
+            
+            // Add languages
+            if (features.languages && features.languages.length > 0) {
+                const langBadge = document.createElement('span');
+                langBadge.className = 'feature-badge';
+                langBadge.innerHTML = `<i class="bi bi-translate"></i>Languages: ${features.languages.join(', ')}`;
+                container.appendChild(langBadge);
+            }
+        }
+        
+        function renderVideoGrid(videos, containerId, isRecommended) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if (videos.length === 0) {
+                container.innerHTML = '<p class="text-muted">No videos available.</p>';
+                return;
+            }
+            
+            videos.forEach(video => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-lg-3';
+                
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.onclick = () => playVideo(video);
+                
+                card.innerHTML = `
+                    <div class="thumbnail">
+                        ${isRecommended ? '<span class="recommended-badge">Recommended</span>' : ''}
+                        <i class="bi bi-play-circle-fill"></i>
+                        <span class="duration-badge">${video.duration} min</span>
+                    </div>
+                    <div class="content">
+                        <h6>${video.title}</h6>
+                        <div class="meta">
+                            <div class="mb-1">
+                                <i class="bi bi-person-fill"></i>${video.instructor}
+                            </div>
+                            <div class="mb-1">
+                                <i class="bi bi-tag-fill"></i>${video.topic}
+                            </div>
+                            ${video.rating ? `<div class="rating"><i class="bi bi-star-fill"></i>${video.rating}/5.0</div>` : ''}
+                            ${isRecommended && video.reason ? `<div class="mt-2 text-primary" style="font-size: 0.8rem;"><i class="bi bi-lightbulb-fill"></i> ${video.reason}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                col.appendChild(card);
+                container.appendChild(col);
+            });
+        }
+        
+        function renderWatchHistory(history) {
+            const container = document.getElementById('watchHistoryContainer');
+            container.innerHTML = '';
+            
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-muted">No watch history yet.</p>';
+                return;
+            }
+            
+            history.forEach(video => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-lg-3';
+                
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.onclick = () => playVideo(video);
+                
+                const statusBadge = video.completed 
+                    ? '<span class="recommended-badge" style="background: #10b981;">Completed</span>'
+                    : `<span class="recommended-badge" style="background: #f59e0b;">${video.progress}%</span>`;
+                
+                card.innerHTML = `
+                    <div class="thumbnail">
+                        ${statusBadge}
+                        <i class="bi bi-play-circle-fill"></i>
+                        <span class="duration-badge">${video.duration} min</span>
+                    </div>
+                    <div class="content">
+                        <h6>${video.title}</h6>
+                        <div class="meta">
+                            <div class="mb-1">
+                                <i class="bi bi-tag-fill"></i>${video.topic}
+                            </div>
+                            <div class="mb-1">
+                                <i class="bi bi-clock-fill"></i>${new Date(video.watched_date).toLocaleDateString()}
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: ${video.progress}%"></div>
+                        </div>
+                    </div>
+                `;
+                
+                col.appendChild(card);
+                container.appendChild(col);
+            });
+        }
+        
+        function playVideo(video) {
+            // In a real implementation, this would open a video player
+            alert(`Playing video: ${video.title}\n\nIn a production environment, this would open the video player with interactive features like quizzes, notes, and bookmarks.`);
+        }
+        
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVideoLearning();
+        });
+    </script>
+</body>
+</html>

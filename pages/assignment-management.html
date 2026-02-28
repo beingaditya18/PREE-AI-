@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PREE AI - Assignment Management">
+    <title>Assignment Management - PREE AI</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/glassmorphism.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/toast.css">
+    <link rel="stylesheet" href="/assets/css/loader.css">
+    <link rel="stylesheet" href="/assets/css/no-data-fallback.css">
+</head>
+<body class="dark-theme">
+<!-- Assignment Management Page -->
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="assignmentSidebar">
+        <div class="p-4">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-shield-check text-primary" style="font-size: 2rem;"></i>
+                <h5 class="ms-2 mb-0 text-primary">PREE AI</h5>
+            </div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="teacher-dashboard.html">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link active" href="#assignment-management">
+                    <i class="bi bi-file-earmark-text me-2"></i> Assignments
+                </a>
+                <a class="nav-link" href="class-analytics.html">
+                    <i class="bi bi-graph-up me-2"></i> Analytics
+                </a>
+                <a class="nav-link" href="interventions.html">
+                    <i class="bi bi-heart-pulse me-2"></i> Interventions
+                </a>
+                <a class="nav-link" href="integrity-alerts.html">
+                    <i class="bi bi-shield-exclamation me-2"></i> Integrity Alerts
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header mb-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-white d-lg-none me-3" id="assignmentSidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <h4 class="mb-0">Assignment Management</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Class Selector -->
+                <div class="dropdown">
+                    <button class="btn btn-glass dropdown-toggle" data-bs-toggle="dropdown" id="classSelector">
+                        <i class="bi bi-mortarboard me-2"></i>
+                        <span id="selectedClassName">Select Class</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass" id="classDropdown">
+                        <!-- Classes will be populated here -->
+                    </ul>
+                </div>
+                
+                <!-- Profile -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-white d-flex align-items-center" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher" 
+                             class="rounded-circle me-2" 
+                             width="32" 
+                             height="32" 
+                             alt="Profile">
+                        <span class="d-none d-md-inline">Teacher</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass">
+                        <li><a class="dropdown-item-glass" href="#">Profile</a></li>
+                        <li><a class="dropdown-item-glass" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item-glass" href="#landing" data-navigate="landing">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Action Buttons -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100" id="createAssignmentBtn">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Create New Assignment
+                </button>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-glass w-100" id="bulkCreateBtn">
+                    <i class="bi bi-files me-2"></i>
+                    Bulk Create for Multiple Classes
+                </button>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-glass w-100" id="approvalGateBtn">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Manage Approval Gates
+                </button>
+            </div>
+        </div>
+
+        <!-- Assignment Statistics -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Assignments</div>
+                        <div class="stat-value" id="totalAssignments">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Completed</div>
+                        <div class="stat-value" id="completedAssignments">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Pending</div>
+                        <div class="stat-value" id="pendingAssignments">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon info">
+                        <i class="bi bi-percent"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Avg Submission Rate</div>
+                        <div class="stat-value" id="avgSubmissionRate">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignment List -->
+        <div class="glass-card">
+            <div class="card-header-glass d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Assignments</h5>
+                <div class="d-flex gap-2">
+                    <input type="text" class="form-control form-control-sm" placeholder="Search assignments..." id="assignmentSearch" style="width: 200px;">
+                    <select class="form-select form-select-sm" id="assignmentFilter" style="width: 150px;">
+                        <option value="all">All Assignments</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body-glass">
+                <div class="table-responsive">
+                    <table class="table table-glass" id="assignmentTable">
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Due Date</th>
+                                <th>Submissions</th>
+                                <th>Avg Score</th>
+                                <th>Integrity Mode</th>
+                                <th>Approval Gate</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentTableBody">
+                            <!-- Assignments will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Create Assignment Modal -->
+<div class="modal fade" id="createAssignmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content modal-glass">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Assignment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createAssignmentForm">
+                    <!-- Basic Information -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Basic Information</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Assignment Title *</label>
+                            <input type="text" class="form-control" id="assignmentTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="assignmentDescription" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Due Date *</label>
+                                <input type="datetime-local" class="form-control" id="assignmentDueDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Assignment Type *</label>
+                                <select class="form-select" id="assignmentType" required>
+                                    <option value="">Select type...</option>
+                                    <option value="essay">Essay</option>
+                                    <option value="code">Code</option>
+                                    <option value="presentation">Presentation</option>
+                                    <option value="lab">Lab Report</option>
+                                    <option value="quiz">Quiz</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Integrity Settings -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Integrity Settings</h6>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="integrityModeToggle">
+                            <label class="form-check-label" for="integrityModeToggle">
+                                Enable Integrity Mode
+                                <small class="d-block text-muted">Blocks direct answers and enforces academic integrity</small>
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="approvalGateToggle">
+                            <label class="form-check-label" for="approvalGateToggle">
+                                Require Teacher Approval for Solution Release
+                                <small class="d-block text-muted">Students cannot access solutions until you approve</small>
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Originality Threshold (%)</label>
+                            <input type="range" class="form-range" id="originalityThreshold" min="0" max="100" value="70">
+                            <div class="d-flex justify-content-between">
+                                <small>0%</small>
+                                <small id="originalityThresholdValue">70%</small>
+                                <small>100%</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rubric Builder -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Grading Rubric</h6>
+                        <div id="rubricCriteria">
+                            <!-- Rubric criteria will be added here -->
+                        </div>
+                        <button type="button" class="btn btn-sm btn-glass" id="addCriterionBtn">
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Add Criterion
+                        </button>
+                    </div>
+
+                    <!-- Total Points -->
+                    <div class="mb-3">
+                        <label class="form-label">Total Points</label>
+                        <input type="number" class="form-control" id="totalPoints" value="100" min="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-glass" id="saveDraftBtn">Save as Draft</button>
+                <button type="button" class="btn btn-primary" id="publishAssignmentBtn">Publish Assignment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Create Modal -->
+<div class="modal fade" id="bulkCreateModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content modal-glass">
+            <div class="modal-header">
+                <h5 class="modal-title">Bulk Create Assignment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Create the same assignment for multiple classes at once.</p>
+                <div class="mb-3">
+                    <label class="form-label">Select Assignment Template</label>
+                    <select class="form-select" id="bulkTemplateSelect">
+                        <option value="">Choose existing assignment...</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Select Classes</label>
+                    <div id="bulkClassSelection" class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                        <!-- Classes will be populated here -->
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Adjust Due Date (Optional)</label>
+                    <input type="datetime-local" class="form-control" id="bulkDueDate">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="bulkCreateConfirmBtn">Create for Selected Classes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Assignment Analytics Modal -->
+<div class="modal fade" id="assignmentAnalyticsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content modal-glass">
+            <div class="modal-header">
+                <h5 class="modal-title" id="analyticsAssignmentTitle">Assignment Analytics</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <div class="stat-label">Submission Rate</div>
+                                <div class="stat-value" id="analyticsSubmissionRate">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <div class="stat-label">Average Score</div>
+                                <div class="stat-value" id="analyticsAvgScore">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <div class="stat-label">Avg Originality</div>
+                                <div class="stat-value" id="analyticsAvgOriginality">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <div class="stat-label">Integrity Flags</div>
+                                <div class="stat-value" id="analyticsIntegrityFlags">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="glass-card">
+                            <div class="card-header-glass">
+                                <h6 class="mb-0">Score Distribution</h6>
+                            </div>
+                            <div class="card-body-glass">
+                                <canvas id="scoreDistributionChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card">
+                            <div class="card-header-glass">
+                                <h6 class="mb-0">Submission Timeline</h6>
+                            </div>
+                            <div class="card-body-glass">
+                                <canvas id="submissionTimelineChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Approval Gate Management Modal -->
+<div class="modal fade" id="approvalGateModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content modal-glass">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Approval Gates</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Control when students can access solutions for assignments.</p>
+                <div class="table-responsive">
+                    <table class="table table-glass">
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Status</th>
+                                <th>Pending Requests</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approvalGateTableBody">
+                            <!-- Approval gates will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/assignment-management.js"></script>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Common JS -->
+<script src="/assets/js/navigation.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/loader.js"></script>
+<script src="/assets/js/no-data-fallback.js"></script>
+<script src="/assets/js/session-handler.js"></script>
+
+
+<!-- Fix navigation for standalone page -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get teacher ID from URL
+    function getTeacherId() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('teacher_id') || '1';
+    }
+    
+    const teacherId = getTeacherId();
+    
+    // Handle sidebar navigation clicks - redirect to actual pages
+    document.querySelectorAll('[data-navigate]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const page = this.getAttribute('data-navigate');
+            
+            // Map navigation targets to actual page URLs
+            const pageMap = {
+                'teacher-dashboard': `/pages/teacher-dashboard.html?teacher_id=${teacherId}`,
+                'class-analytics': `/pages/class-analytics.html?teacher_id=${teacherId}`,
+                'assignment-management': `/pages/assignment-management.html?teacher_id=${teacherId}`,
+                'interventions': `/pages/interventions.html?teacher_id=${teacherId}`,
+                'integrity-alerts': `/pages/integrity-alerts.html?teacher_id=${teacherId}`,
+                'lumina-dashboard': `/pages/lumina-main.html?teacher_id=${teacherId}`,
+                'beacon-dashboard': `/pages/beacon-dashboard.html?teacher_id=${teacherId}`,
+                'beacon-risk-analytics': `/pages/beacon-risk-analytics.html?teacher_id=${teacherId}`,
+                'beacon-intervention-queue': `/pages/beacon-intervention-queue.html?teacher_id=${teacherId}`,
+                'beacon-student-profile': `/pages/beacon-student-profile.html?teacher_id=${teacherId}`,
+                'safe-rooms-monitor': `/pages/safe-rooms-monitor.html?teacher_id=${teacherId}`,
+                'student-interaction-history': `/pages/student-interaction-history.html?teacher_id=${teacherId}`,
+                'wellbeing-support': `/pages/wellbeing-support.html?teacher_id=${teacherId}`,
+                'landing': '/pages/landing.html'
+            };
+            
+            if (pageMap[page]) {
+                window.location.href = pageMap[page];
+            }
+        });
+    });
+    
+    // Handle mobile sidebar toggle
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('dashboardSidebar');
+    
+    if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('mobile-open');
+        });
+    }
+});
+</script>
+
+</body>
+</html>
